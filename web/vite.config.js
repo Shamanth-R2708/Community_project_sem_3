@@ -30,6 +30,7 @@ export default defineConfig({
         // Students should not pay to download staff screens or the PDF reader.
         // They are kept the first time they are used instead.
         globIgnores: ['**/staff-*', '**/pdf*', '**/*latin-ext*'],
+        clientsClaim: true,
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [{

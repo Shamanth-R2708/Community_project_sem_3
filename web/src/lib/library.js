@@ -43,7 +43,13 @@ async function run() {
     const s = get().saved[item.id];
     if (s && s.version < item.version) await keep(item).catch(() => {});
   }
+  // After an app update the PDF reader is a new file, so fetch that too.
+  if (!readerKept && next.resources.some((x) => x.kind === 'pdf' && get().saved[x.id])) {
+    readerKept = await keepReader().then(() => true, () => false);
+  }
 }
+let readerKept = false;
+const keepReader = () => import('../ui/pdf-view.jsx').then((m) => m.warm());
 
 export async function refreshSaved() {
   const saved = {};
@@ -64,7 +70,7 @@ export async function keep(item) {
     const old = await db.get('items', full.id);
     await db.put('blobs', blob, full.fileId);
     if (old?.fileId && old.fileId !== full.fileId) await db.delete('blobs', old.fileId);
-    if (full.kind === 'pdf') await import('../ui/pdf-view.jsx').then((m) => m.warm()); // the reader must be here too
+    if (full.kind === 'pdf') await keepReader();
   }
   await db.put('items', full);
   set({ saved: { ...get().saved, [full.id]: { version: full.version, bytes: full.size ?? 0 } } });

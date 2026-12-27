@@ -5,8 +5,12 @@ import { Icon } from './icons.jsx';
 import { useLang } from '../lib/i18n.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-/** Fetch the reader's worker once, so that it is kept for offline use. */
-export const warm = () => fetch(workerUrl).then((r) => r.arrayBuffer());
+/** Keeps the PDF reader itself on this device, beside the PDFs it must open. */
+export async function warm() {
+  if (!self.caches) return; // plain http: no offline mode there at all
+  const kept = await caches.open('extra-screens');
+  for (const url of [import.meta.url, new URL(workerUrl, location.href).href]) if (!(await kept.match(url))) await kept.add(url);
+}
 
 // Android browsers cannot show a PDF inside a page, so we draw it ourselves,
 // one page at a time to stay within the memory of a small tablet.
