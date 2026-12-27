@@ -1,0 +1,61 @@
+{
+  "skip": "Skip to the page", "back": "Back", "next": "Next", "prev": "Previous", "close": "Close", "done": "Done", "save": "Save", "saved": "Saved",
+  "class": "Class", "loading": "Opening…", "tryAgain": "Try again", "more": "more", "less": "less", "bigger": "Bigger", "smaller": "Smaller",
+  "signOut": "Sign out", "downloadFile": "Save a copy", "pageOf": "Page {{n}} of {{of}}", "offline": "No internet",
+  "waiting_one": "{{count}} to send", "waiting_other": "{{count}} to send",
+  "credit": "By {{author}}. Licence: {{licence}}.",
+  "missingTitle": "This page is not in the library", "brokenTitle": "This page could not be opened", "needsNet": "This needs the internet once",
+  "firstVisit": "Connect this device once. After that, everything you save opens without internet.",
+  "notSavedText": "Books you save while connected will open here any time.",
+  "updateReady": "A new version of Pustaka is ready.", "updateNow": "Use it now", "staleText": "Please sign in again so your work can be sent.",
+  "nav": { "label": "Main menu", "home": "Home", "library": "Library", "kept": "Saved", "card": "My card", "teach": "Teaching", "admin": "Office", "signIn": "Sign in" },
+  "home": {
+    "title": "Which class are you in?", "sub": "Books, videos and quizzes in Kannada and English. Save them once and read them anywhere.", "pick": "Choose a class",
+    "shelf": "Class {{n}}", "emptyTitle": "The Class {{n}} shelf is still empty", "emptyText": "Teachers can add books here. Look at another class meanwhile.",
+    "carryOn": "Carry on reading", "fromTeacher": "From your teacher", "due": "by {{date}}", "taskDone": "done"
+  },
+  "library": { "search": "Search books and topics", "subjects": "Subjects", "all": "All", "found_one": "{{count}} book found", "found_other": "{{count}} books found", "none": "No book matches", "noneText": "Try a shorter word, or the same word in the other language." },
+  "chapter": {
+    "read": "Read the book", "quiz": "Try the quiz", "questions_one": "{{count}} question", "questions_other": "{{count}} questions", "best": "Best score {{n}}%", "finished": "Finished", "notHere": "Not on this device",
+    "save": "Save for offline ({{size}})", "saving": "Saving {{n}} of {{of}}…", "savedToast": "Saved. It opens without internet now.", "allSaved": "Everything here is on this device", "remove": "Remove from device", "saveLater": "You can save this when the internet is back."
+  },
+  "kind": { "book": "Book", "note": "Notes", "pdf": "PDF", "video": "Video", "audio": "Audio" },
+  "reader": { "language": "Reading language", "both": "Both", "listen": "Listen", "stop": "Stop", "pages": "Pages", "toQuiz": "Try the quiz", "word": "What it means" },
+  "try": {
+    "title": "Try it yourself", "parts": "Parts", "taken": "Coloured", "whole": "one whole", "length": "Length", "breadth": "Breadth", "area": "Area", "perimeter": "Perimeter",
+    "syrup": "Syrup", "water": "Water", "right": "Just right!", "sour": "Too strong. Add water.", "thin": "Too weak. Add syrup.", "start": "Start at", "move": "Move by",
+    "attract": "Unlike poles face each other. They pull together!", "repel": "Like poles face each other. They push apart!", "turnLeft": "Turn the left magnet", "turnRight": "Turn the right magnet"
+  },
+  "quiz": {
+    "progress": "Question {{n}} of {{of}}", "check": "Check my answer", "next": "Next question", "finish": "See how I did", "right": "Yes, that is right!", "wrong": "Not quite.",
+    "allRight": "Every answer right!", "good": "Well done!", "keepGoing": "Good start. Read a little and try again.", "score": "{{n}} right out of {{of}}", "newStamp": "New stamp",
+    "savedHere": "Your score is safe on this device. It will go to your teacher when the internet is back.", "guest": "This score is not kept. To keep your scores,",
+    "lookAgain": "Look at these again", "again": "Try again", "readAgain": "Read the book", "leave": "Back to my books"
+  },
+  "kept": { "sub": "These open without internet.", "using": "Using {{size}} on this device.", "room": "{{size}} free.", "all": "All saved", "some": "{{n}} of {{of}} saved", "remove": "Remove", "none": "Nothing saved yet", "noneText": "Open a book and choose “Save for offline”." },
+  "card": {
+    "title": "Library card", "class": "Class {{n}} · Roll number {{roll}}", "days_one": "You came on {{count}} day", "days_other": "You came on {{count}} days", "noDays": "Read or play a quiz to get your first date stamp.",
+    "stamps": "Stamps", "earned": "You have this stamp", "quizzes": "My quizzes", "tries_one": "{{count}} try", "tries_other": "{{count}} tries", "noQuiz": "No quizzes yet",
+    "pending_one": "{{count}} piece of work is waiting for the internet.", "pending_other": "{{count}} pieces of work are waiting for the internet."
+  },
+  "stamp": {
+    "first-book": { "name": "First book", "how": "Finish one book" }, "first-quiz": { "name": "First quiz", "how": "Finish one quiz" }, "tried-again": { "name": "Tried again", "how": "Beat your own score" },
+    "full-marks": { "name": "Full marks", "how": "Get every answer right" }, "five-books": { "name": "Bookworm", "how": "Finish five books" }, "three-subjects": { "name": "All-rounder", "how": "Pass quizzes in three subjects" }, "five-days": { "name": "Regular reader", "how": "Come on five days" }
+  },
+  "signIn": {
+    "title": "Sign in", "who": "Who are you?", "student": "Student", "staff": "Teacher or office", "code": "Class code", "codeHint": "Ask your teacher. It has 6 letters and numbers.",
+    "name": "Touch your name", "noNames": "No names here yet. Ask your teacher to add you.", "otherClass": "This is not my class", "offlineList": "children who used this device before",
+    "hello": "Hello, {{name}}", "notMe": "I am not {{name}}", "pin": "Touch your 4 secret pictures, in order.", "chosen": "{{n}} of {{of}} pictures chosen", "clear": "Start again", "forgot": "Forgot your pictures? Your teacher can give you new ones.",
+    "username": "Username", "password": "Password", "staffForgot": "Forgot your password? The school office can reset it."
+  },
+  "password": { "title": "Change password", "first": "You were given a temporary password. Choose your own before you begin.", "current": "Present password", "next": "New password", "hint": "At least 8 letters or numbers." },
+  "pic": { "mango": "Mango", "fish": "Fish", "kite": "Kite", "drum": "Drum", "leaf": "Leaf", "lamp": "Lamp", "cow": "Cow", "boat": "Boat", "sun": "Sun", "pot": "Pot", "bell": "Bell", "bird": "Bird" },
+  "error": {
+    "invalid": "Something is missing or not written correctly.", "no_class": "No class has this code. Check it and try again.", "wrong_pin": "Those are not your pictures. Try again.", "wrong_password": "The username or password is not right.", "same_password": "Choose a password different from the present one.",
+    "locked": "Too many wrong tries. Wait 5 minutes and try again.", "slow_down": "Too many tries. Wait a little and try again.", "sign_in": "Please sign in first.", "not_allowed": "You do not have permission for this.", "change_password": "Change your temporary password first.",
+    "bad_origin": "The request was stopped for safety. Reload the page and try again.", "not_found": "This is not in the library any more.", "exists": "This already exists. Use another name.", "not_yourself": "You cannot turn off your own account.", "wrong_state": "Someone changed this a moment ago. Reload the page and look again.",
+    "no_file": "Choose a file first.", "file_type": "This kind of file cannot be used here.", "too_big": "This file is too big.", "file": "This file could not be opened.", "pack_unreadable": "This is not a Pustaka pack, or the copy is damaged.", "pack_altered": "This pack was changed after it was signed. Do not install it.",
+    "unknown_signer": "This library has not met the maker of this pack before.", "server": "Something went wrong at the library. Try again in a little while.", "offline": "The library cannot be reached. Check the connection and try again.", "offline_first_time": "Without internet, only children who have signed in on this device before can sign in.",
+    "not_saved": "This is not saved on this device", "old_browser": "This browser cannot shrink pictures. Use a newer Chrome, Edge or Firefox.", "answer_empty": "Each question needs at least two choices, and the marked right answer cannot be empty."
+  }
+}

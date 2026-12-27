@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+/* The ascent and descent overrides centre the letters in buttons; both fonts
+   leave more room below the line than the text needs. */
+/* Kannada and Latin letters come from the same two families, so mixed lines sit
+   on one baseline. Browsers fetch only the script a page actually uses. */
+@font-face { font-family: 'Tamma'; font-weight: 700; font-display: swap; ascent-override: 112%; descent-override: 54%; line-gap-override: 0%; src: url('@fontsource/baloo-tamma-2/files/baloo-tamma-2-kannada-700-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C80-0CF3, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Tamma'; font-weight: 700; font-display: swap; ascent-override: 112%; descent-override: 54%; line-gap-override: 0%; src: url('@fontsource/baloo-tamma-2/files/baloo-tamma-2-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-200B, U+200E-206F, U+20B9, U+2122, U+2212; }
+@font-face { font-family: 'Anek'; font-weight: 100 800; font-display: swap; ascent-override: 112%; descent-override: 48%; line-gap-override: 0%; src: url('@fontsource-variable/anek-kannada/files/anek-kannada-kannada-wght-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C80-0CF3, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Anek'; font-weight: 100 800; font-display: swap; ascent-override: 112%; descent-override: 48%; line-gap-override: 0%; src: url('@fontsource-variable/anek-kannada/files/anek-kannada-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-200B, U+200E-206F, U+20B9, U+2122, U+2212; }
+
+/* static: subject colours are looked up by name at run time */
+@theme static {
+  --font-display: 'Tamma', 'Noto Sans Kannada', system-ui, sans-serif;
+  --font-body: 'Anek', 'Noto Sans Kannada', system-ui, sans-serif;
+  /* Fountain-pen ink on notebook paper; turmeric to act, kumkum for stamps. */
+  --color-paper: #f4f6fa;
+  --color-ink: #1b2a5b;
+  --color-soft: #525d85;
+  --color-rule: #cdd6e8;
+  --color-wash: #e4ebf7;
+  --color-turmeric: #f2b41b;
+  --color-kumkum: #b81f36;
+  --color-leaf: #23693f;
+  --color-board: #a9713f;
+  /* Binding cloth, one per subject */
+  --color-maths: #b5caf3;
+  --color-science: #a7d8b4;
+  --color-evs: #f7da85;
+  --color-kannada: #f4afa6;
+  --color-english: #cfc3f1;
+  --color-social: #f1c79f;
+}
+
+@layer base {
+  html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-body antialiased; line-height: 1.55; font-weight: 450; }
+  h1, h2, h3 { @apply font-display; line-height: 1.25; text-wrap: balance; }
+  h1 { font-size: clamp(1.7rem, 1.35rem + 1.6vw, 2.4rem); }
+  h2 { font-size: 1.4rem; }
+  h3 { font-size: 1.12rem; }
+  button, a, input, select, textarea, summary { touch-action: manipulation; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-kumkum); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-turmeric); }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 min-h-12 font-semibold text-center leading-tight bg-ink text-white transition-colors; }
+  .btn:hover:not(:disabled) { background: #2b3f80; }
+  .btn:disabled { @apply bg-rule text-soft; }
+  .btn-go { @apply bg-turmeric text-ink; }
+  .btn-go:hover:not(:disabled) { background: #ffc93f; }
+  .btn-line { @apply bg-white text-ink border-2 border-ink; }
+  .btn-line:hover:not(:disabled) { @apply bg-wash; }
+  .btn-line:disabled { @apply border-rule bg-paper; }
+  .btn-plain { @apply bg-transparent text-ink underline underline-offset-4 decoration-rule px-2; }
+  .btn-plain:hover:not(:disabled) { @apply bg-wash; }
+  .btn-small { @apply min-h-10 px-3 text-[0.94rem]; }
+  .field { @apply block w-full rounded-lg border-2 border-rule bg-white px-3 min-h-12; }
+  .field:focus { @apply border-ink outline-none; }
+  textarea.field { @apply py-2; }
+  .sheet { @apply bg-white border border-rule rounded-xl; }
+  .notice { @apply rounded-lg px-4 py-3 border-l-4 bg-white; }
+  .table { @apply w-full text-left; }
+  .table th { @apply font-semibold text-soft text-[0.9rem] py-2 pr-4 align-bottom; }
+  .table td { @apply py-2.5 pr-4 border-t border-rule align-top; }
+}
+
+/* A library book: cloth cover, darker spine, a pasted paper label. */
+.book-cover {
+  --cloth: var(--color-wash);
+  background: linear-gradient(90deg, rgb(27 42 91 / .24) 0 9px, rgb(27 42 91 / .5) 9px 10.5px, transparent 10.5px), var(--cloth);
+  border: 2px solid var(--color-ink);
+  border-radius: 3px 8px 8px 3px;
+}
+.board { height: 12px; background: var(--color-board); box-shadow: inset 0 -4px 0 rgb(27 42 91 / .22); }
+
+/* The reading page: ruled margin of a school notebook. */
+.leaf { @apply bg-white border border-rule rounded-lg relative; }
+.leaf::before { content: ''; position: absolute; inset-block: 0; left: 22px; width: 2px; background: #e58b97; }
+@media (min-width: 640px) { .leaf::before { left: 46px; } }
+
+.term { @apply font-semibold; text-decoration: underline dotted var(--color-kumkum) 2px; text-underline-offset: 5px; }
+
+.date-stamp { font-variant-numeric: tabular-nums; color: var(--color-kumkum); border: 2px solid currentColor; border-radius: 4px; }
+
+@keyframes thump { 0% { transform: scale(1.7) rotate(-14deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.thump { animation: thump .38s cubic-bezier(.2, .9, .3, 1.2) both; }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media print { .no-print { display: none !important; } body { background: #fff; } .pin-slip { break-inside: avoid; } }
