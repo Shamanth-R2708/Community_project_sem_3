@@ -29,7 +29,8 @@ export async function loadRecord() {
 async function queue(row) {
   await (await idb).put('outbox', row);
   await loadRecord();
-  syncSoon();
+  // A score goes at once: the next thing a child does may be to close the tablet.
+  if (row.kind === 'attempt') syncNow(); else syncSoon();
 }
 
 /** Marks a finished quiz here and now, and puts the answers in the post. */

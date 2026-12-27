@@ -51,6 +51,11 @@ export async function device(browser, url, { lang = 'en', ...opts } = {}) {
       await page.getByRole('button', { name }).click();
       for (const p of pin) await button(p).click();
     },
+    /** Waits until nothing on this device is still waiting to be sent. */
+    sent: () => page.waitForFunction(() => new Promise((r) => {
+      const q = indexedDB.open('pustaka');
+      q.onsuccess = () => { const c = q.result.transaction('outbox').objectStore('outbox').count(); c.onsuccess = () => { q.result.close(); r(c.result === 0); }; };
+    }), null, { timeout: 30000, polling: 300 }),
     async staff(username, password = 'pustaka-demo') {
       await page.goto('/sign-in');
       await button('Teacher or office').click();

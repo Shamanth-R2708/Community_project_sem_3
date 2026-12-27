@@ -54,7 +54,7 @@ export default function PdfView({ url, onPage }) {
         <button type="button" className="btn btn-line btn-small" disabled={zoom >= 3} onClick={() => setZoom(zoom + 0.5)} aria-label={t('bigger')}><Icon name="plus" size={18} /></button>
         <a className="btn btn-plain btn-small" href={url} download="pustaka.pdf"><Icon name="down" size={18} />{t('downloadFile')}</a>
       </div>
-      <div className="overflow-auto border border-rule bg-white rounded-lg" tabIndex={0} aria-label={t('kind.pdf')}><canvas ref={canvas} className="block mx-auto" /></div>
+      <div role="region" className="relative overflow-auto border border-rule bg-white rounded-lg" tabIndex={0} aria-label={t('kind.pdf')}><canvas ref={canvas} role="img" aria-label={t('pageOf', { n: num(page), of: num(doc?.numPages ?? 1) })} className="block mx-auto" /></div>
     </div>
   );
 }

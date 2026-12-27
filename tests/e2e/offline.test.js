@@ -2,7 +2,10 @@
 // "No internet" here means the server process is killed, not simulated.
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { makeServer, launch, device } from '../lib/browser.js';
+import { slowLine } from '../lib/line.js';
 import water from '../../content/chapters/evs5-water.js';
 import fractions from '../../content/chapters/maths5-fractions.js';
 
@@ -97,7 +100,7 @@ test('a shared tablet works through a day without the server', async (t) => {
 
   await t.test('when the server is back, both children\'s work is sent by itself', async () => {
     await page.goto('/');
-    await page.waitForFunction(() => new Promise((r) => { const q = indexedDB.open('pustaka'); q.onsuccess = () => { const c = q.result.transaction('outbox').objectStore('outbox').count(); c.onsuccess = () => { q.result.close(); r(c.result === 0); }; }; }), null, { timeout: 30000, polling: 500 });
+    await d.sent();
 
     const desk = await device(browser, server.url, { viewport: { width: 1200, height: 800 } });
     await desk.staff('savitha');
@@ -123,4 +126,25 @@ test('a child who never used the tablet is told why they cannot sign in', async 
   await d.page.getByText('Without internet, only children who have signed in on this device before can sign in.').waitFor();
   await server.on();
   await d.context.close();
+});
+
+test('a video cut off half way carries on from where it stopped', async () => {
+  const line = await slowLine(4315, 4311, { rate: 200_000, delay: 20 });
+  const d = await device(browser, 'http://localhost:4315');
+  const { page } = d;
+  const asked = [];
+  page.on('request', (r) => { if (r.url().includes('/api/files/')) asked.push(r.headers().range ?? 'from the start'); });
+  await page.goto(`/chapter/${water.id}`); await d.installed();
+  await page.getByRole('button', { name: /^Save for offline/ }).click();
+  await page.waitForFunction(() => document.querySelector('progress')?.value > 250_000);
+  line.cut();
+  await new Promise((r) => setTimeout(r, 1500));
+  line.mend();
+  await page.getByText('Everything here is on this device').waitFor({ timeout: 40000 });
+  assert.equal(asked[0], 'from the start');
+  assert.match(asked.at(-1), /^bytes=\d{6,}-$/);
+  // The joined file is byte for byte the one we published.
+  const sum = await page.evaluate(() => new Promise((ok) => { const q = indexedDB.open('pustaka'); q.onsuccess = () => { const g = q.result.transaction('blobs').objectStore('blobs').getAll(); g.onsuccess = async () => ok([...new Uint8Array(await crypto.subtle.digest('SHA-256', await g.result[0].arrayBuffer()))].map((x) => x.toString(16).padStart(2, '0')).join('')); }; }));
+  assert.equal(sum, createHash('sha256').update(readFileSync('content/media/water-cycle.mp4')).digest('hex'));
+  await d.context.close(); line.close();
 });

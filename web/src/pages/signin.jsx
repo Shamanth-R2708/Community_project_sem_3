@@ -5,7 +5,7 @@ import { useLang } from '../lib/i18n.js';
 import { getMeta } from '../lib/db.js';
 import { findClass, signInStudent, signInStaff, changePassword } from '../lib/session.js';
 import { PIN_PICTURES, PIN_LENGTH } from '../../../shared/pins.js';
-import { Title, Field, Problem, Choice, useAction } from '../ui/parts.jsx';
+import { Title, Field, Problem, Choice, Waiting, useAction } from '../ui/parts.jsx';
 import { Icon, Picture } from '../ui/icons.jsx';
 
 export function SignIn() {
@@ -31,7 +31,9 @@ function Student() {
   const act = useAction();
   const look = (c) => act.run(async () => setRoom(await findClass(c)));
   // A classroom tablet remembers its class, so children start at the name list.
-  useEffect(() => { getMeta('classCode').then((c) => { if (c) { setCode(c); look(c); } }); }, []);
+  // Nothing is shown until we know, or the code box would flash up and vanish.
+  const [asking, setAsking] = useState(true);
+  useEffect(() => { getMeta('classCode').then(async (c) => { if (c) { setCode(c); await look(c); } setAsking(false); }); }, []);
 
   const tap = async (p) => {
     const next = [...pin, p];
@@ -41,6 +43,7 @@ function Student() {
     if (ok) go('/'); else setPin([]);
   };
 
+  if (asking) return <Waiting />;
   if (child) return (
     <div>
       <button type="button" className="btn btn-plain -ml-2 mb-2" onClick={() => { setChild(null); setPin([]); act.setError(null); }}><Icon name="left" size={18} />{t('signIn.notMe', { name: child.name })}</button>

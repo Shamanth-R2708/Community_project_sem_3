@@ -83,7 +83,7 @@ function Students({ data, reload }) {
       <div className="mb-4"><Problem error={act.error} /></div>
       <button type="button" className="btn mb-5" onClick={() => setAdding(true)}><Icon name="plus" />{t('staff.addStudents')}</button>
       {data.students.length ? (
-        <div className="sheet px-4 sm:px-5 overflow-x-auto" tabIndex={0} aria-label={t('staff.tab.students')}>
+        <div role="region" className="sheet px-4 sm:px-5 overflow-x-auto relative" tabIndex={0} aria-label={t('staff.tab.students')}>
           <table className="table min-w-[46rem]">
             <thead><tr>{['roll', 'name', 'quizzes', 'books', 'averageShort', 'lastSeen', 'actions'].map((h) => <th key={h} scope="col" className={h === 'actions' ? 'sr-only' : ''}>{t(`staff.col.${h}`)}</th>)}</tr></thead>
             <tbody>

@@ -123,7 +123,7 @@ function People() {
                 <section key={s.id} className="sheet p-4 sm:p-6">
                   <h2>{tx(s.name)}</h2><p className="text-soft mb-4">{s.place}</p>
                   <h3 className="mb-1">{t('admin.classes')}</h3>
-                  <div className="overflow-x-auto mb-5" tabIndex={0} aria-label={t('admin.classes')}><table className="table min-w-[34rem]"><thead><tr><th scope="col">{t('class')}</th><th scope="col">{t('signIn.code')}</th><th scope="col">{t('staff.tab.students')}</th><th scope="col">{t('admin.teachers')}</th><th scope="col"><span className="sr-only">{t('staff.edit')}</span></th></tr></thead>
+                  <div role="region" className="overflow-x-auto relative mb-5" tabIndex={0} aria-label={t('admin.classes')}><table className="table min-w-[34rem]"><thead><tr><th scope="col">{t('class')}</th><th scope="col">{t('signIn.code')}</th><th scope="col">{t('staff.tab.students')}</th><th scope="col">{t('admin.teachers')}</th><th scope="col"><span className="sr-only">{t('staff.edit')}</span></th></tr></thead>
                     <tbody>{d.classes.filter((c) => c.schoolId === s.id).map((c) => {
                       const ids = d.teaching.filter((x) => x.classId === c.id).map((x) => x.userId);
                       return <tr key={c.id}><td className="font-semibold">{num(c.grade)}{c.section}</td><td className="font-display tracking-widest">{c.code}</td><td>{c.students}</td><td>{teachers.filter((u) => ids.includes(u.id)).map((u) => u.name).join(', ') || '–'}</td>
@@ -274,7 +274,7 @@ function Log() {
         const more = async () => { const next = await act.run(() => api(`/admin/audit?before=${rows.at(-1).id}`)); if (next) { setOlder([...older, ...next]); setEnd(next.length < 50); } };
         return (
           <>
-            <div className="sheet px-4 sm:px-5 overflow-x-auto" tabIndex={0} aria-label={t('admin.log')}><table className="table min-w-[40rem]"><thead><tr>{['when', 'who', 'what', 'about'].map((h) => <th key={h} scope="col">{t(`admin.col.${h}`)}</th>)}</tr></thead>
+            <div role="region" className="sheet px-4 sm:px-5 overflow-x-auto relative" tabIndex={0} aria-label={t('admin.log')}><table className="table min-w-[40rem]"><thead><tr>{['when', 'who', 'what', 'about'].map((h) => <th key={h} scope="col">{t(`admin.col.${h}`)}</th>)}</tr></thead>
               <tbody>{rows.map((r) => <tr key={r.id}><td className="whitespace-nowrap">{date(r.at, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</td><td>{r.actor || t('admin.nobody')}</td><td>{t(`audit.${r.action.replace('.', '_')}`, { defaultValue: r.action })}</td><td>{about(r)}</td></tr>)}</tbody></table></div>
             <Problem error={act.error} />
             {rows.length >= 50 && !end && <button type="button" className="btn btn-line mt-4" disabled={act.busy} onClick={more}>{t('admin.older')}</button>}

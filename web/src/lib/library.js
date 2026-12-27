@@ -61,12 +61,11 @@ const isQuiz = (item) => !item.kind;
 const pathOf = (item) => (isQuiz(item) ? `/quizzes/${item.id}` : `/resources/${item.id}`);
 
 /** Puts one item on this device, file included. */
-export async function keep(item) {
+export async function keep(item, onBytes) {
   const full = await api(pathOf(item));
   const db = await idb;
   if (full.fileId) {
-    const res = await api(`/files/${full.fileId}`, { raw: true, timeout: 0 });
-    const blob = await res.blob().catch(() => { throw new ApiError('offline', 0); });
+    const blob = await download(full, onBytes);
     const old = await db.get('items', full.id);
     await db.put('blobs', blob, full.fileId);
     if (old?.fileId && old.fileId !== full.fileId) await db.delete('blobs', old.fileId);
@@ -76,21 +75,57 @@ export async function keep(item) {
   set({ saved: { ...get().saved, [full.id]: { version: full.version, bytes: full.size ?? 0 } } });
   return full;
 }
+// A video on a village connection will be cut off part way. We carry on from
+// the byte where it stopped, now or, if the line stays dead, the next time the
+// child presses Save. A file never changes under its id, so the parts fit.
+async function download({ fileId, size }, onBytes = () => {}) {
+  const db = await idb;
+  const part = `part:${fileId}`;
+  let have = (await db.get('blobs', part)) ?? new Blob([]);
+  for (let misses = 0; have.size < size;) {
+    const chunks = [];
+    let got = have.size, type = have.type, problem = null;
+    try {
+      const res = await api(`/files/${fileId}`, { raw: true, timeout: 0, headers: have.size ? { range: `bytes=${have.size}-` } : {} });
+      if (res.status !== 206) { have = new Blob([]); got = 0; }
+      type = res.headers.get('content-type') ?? type;
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await patient(reader.read());
+        if (done) break;
+        chunks.push(value); got += value.length; onBytes(got);
+      }
+    } catch (e) { problem = e; }
+    if (chunks.length) have = new Blob([have, ...chunks], { type });
+    if (have.size >= size) break;
+    if (chunks.length) misses = 0;
+    if (problem?.status >= 400 || ++misses > 4) { await db.put('blobs', have, part); throw problem?.status >= 400 ? problem : new ApiError('offline', 0); }
+    await new Promise((r) => setTimeout(r, 1000 * misses));
+  }
+  await db.delete('blobs', part);
+  return have;
+}
+/** A dead line often says nothing at all, so silence counts as a break too. */
+const patient = (read) => Promise.race([read, new Promise((_, no) => setTimeout(() => no(new Error('silence')), 20_000))]);
+
 async function forget(id) {
   const db = await idb;
   const x = await db.get('items', id);
   if (!x) return;
-  if (x.fileId) await db.delete('blobs', x.fileId);
+  if (x.fileId) { await db.delete('blobs', x.fileId); await db.delete('blobs', `part:${x.fileId}`); }
   await db.delete('items', id);
 }
 
 export async function saveAll(items, onStep = () => {}) {
   navigator.storage?.persist?.(); // ask the browser not to clear us when space is short
+  const wanted = items.filter((x) => !(get().saved[x.id]?.version >= x.version));
+  const total = wanted.reduce((n, x) => n + x.size, 0);
   let done = 0;
-  for (const item of items) {
-    const s = get().saved[item.id];
-    if (!s || s.version < item.version) await keep(item);
-    onStep(++done, items.length);
+  onStep(0, total);
+  for (const item of wanted) {
+    await keep(item, (n) => onStep(done + n, total));
+    done += item.size;
+    onStep(done, total);
   }
 }
 export async function removeAll(ids) {

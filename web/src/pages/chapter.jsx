@@ -57,12 +57,13 @@ export function Chapter({ id }) {
         </ul>
         {left.length > 0 ? (
           <button type="button" className="btn btn-go w-full sm:w-auto" disabled={act.busy || !online} onClick={save}>
-            <Icon name="down" />{step ? t('chapter.saving', { n: num(step[0]), of: num(step[1]) }) : t('chapter.save', { size: size(need) })}
+            <Icon name="down" />{step ? t('chapter.saving', { n: size(step[0]), of: size(step[1]) }) : t('chapter.save', { size: size(need) })}
           </button>
         ) : (
           <p className="flex flex-wrap items-center gap-x-3"><span className="inline-flex items-center gap-2 font-semibold text-leaf"><Icon name="done" />{t('chapter.allSaved')}</span>
             <button type="button" className="btn btn-plain btn-small" onClick={() => removeAll(all.map((x) => x.id))}>{t('chapter.remove')}</button></p>
         )}
+        {step && <progress className="block w-full max-w-sm h-2 mt-3 accent-ink" value={step[0]} max={step[1] || 1} aria-label={t('chapter.saving', { n: size(step[0]), of: size(step[1]) })} />}
         {!online && left.length > 0 && <p className="text-soft mt-2">{t('chapter.saveLater')}</p>}
         <div className="mt-3"><Problem error={act.error} /></div>
       </div>

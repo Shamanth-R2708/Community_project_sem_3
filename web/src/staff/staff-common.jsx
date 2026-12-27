@@ -40,12 +40,12 @@ export function Tabs({ items, label }) {
 }
 
 /** The same thing asked in every language; at least one must be filled. */
-export function Bi({ label, hint, value, onChange, rows, required, max }) {
+export function Bi({ label, quiet, hint, value, onChange, rows, required, max }) {
   const none = !Object.values(value ?? {}).some((v) => v?.trim());
   const { t } = useLang();
   return (
     <fieldset>
-      <legend className="font-semibold mb-1">{label}</legend>
+      <legend className={quiet ? 'sr-only' : 'font-semibold mb-1'}>{label}</legend>
       {hint && <p className="text-soft text-[0.93rem] mb-1.5">{hint}</p>}
       <div className="grid sm:grid-cols-2 gap-3">
         {LANGUAGES.map((l, i) => {

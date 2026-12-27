@@ -205,7 +205,7 @@ function QuizForm({ lists, item, id }) {
             <div className="space-y-2">{q.options.map((o, j) => (
               <div key={j} className={`flex items-center gap-3 rounded-lg p-2 ${q.answer === j ? 'bg-leaf/10' : ''}`}>
                 <label className="size-11 grid place-items-center shrink-0"><input type="radio" className="size-6 accent-leaf" name={`right-${q.id}`} checked={q.answer === j} onChange={() => put(i, { answer: j })} /><span className="sr-only">{t('staff.thisRight', { n: j + 1 })}</span></label>
-                <div className="grow"><Bi label={<span className="sr-only">{t('staff.optionN', { n: j + 1 })}</span>} value={o} onChange={(x) => put(i, { options: q.options.map((y, k) => (k === j ? x : y)) })} max={200} /></div>
+                <div className="grow"><Bi quiet label={t('staff.optionN', { n: j + 1 })} value={o} onChange={(x) => put(i, { options: q.options.map((y, k) => (k === j ? x : y)) })} max={200} /></div>
               </div>
             ))}</div>
             {q.options.length < 5 && <button type="button" className="btn btn-plain btn-small mt-1" onClick={() => put(i, { options: [...q.options, {}] })}>{t('staff.addOption')}</button>}
