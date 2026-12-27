@@ -66,7 +66,7 @@ function Student() {
   );
   if (room) return (
     <div>
-      <h2>{t('home.shelf', { n: `${num(room.class.grade)}${room.class.section}` })}</h2>
+      <h2>{t('class')} {num(room.class.grade)}{room.class.section}</h2>
       <p className="text-soft mb-4">{tx(room.class.school)}{room.offline && ` · ${t('signIn.offlineList')}`}</p>
       <p className="font-semibold mb-2">{t('signIn.name')}</p>
       {room.students.length === 0 && <p>{t('signIn.noNames')}</p>}

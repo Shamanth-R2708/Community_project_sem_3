@@ -82,7 +82,7 @@ function Top() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 flex items-center gap-3">
           <Link href="/" className="flex items-center gap-2.5 mr-auto focus-visible:!outline-turmeric">
             <img src="/icon.svg" alt="" width="38" height="38" className="rounded-lg ring-1 ring-white/25" />
-            <span className="font-display text-[1.45rem] leading-none pt-1">{lang === 'kn' ? 'ಪುಸ್ತಕ' : 'Pustaka'}</span>
+            <span className={`font-display text-[1.45rem] leading-none pt-1 ${online ? '' : 'max-[359px]:sr-only'}`}>{lang === 'kn' ? 'ಪುಸ್ತಕ' : 'Pustaka'}</span>
           </Link>
           <nav aria-label={t('nav.label')} className="max-md:hidden flex">
             {tabs.map((x) => (
@@ -91,7 +91,7 @@ function Top() {
             ))}
           </nav>
           {!online && (
-            <span className="inline-flex items-center gap-1.5 rounded bg-white/12 px-2 py-1 text-[0.9rem] font-semibold" role="status">
+            <span className="inline-flex items-center gap-1.5 rounded bg-white/12 px-1.5 sm:px-2 py-1 text-[0.8rem] sm:text-[0.9rem] whitespace-nowrap font-semibold" role="status">
               <Icon name="offline" size={18} />{t('offline')}{pending > 0 && <span className="max-sm:sr-only">· {t('waiting', { count: pending })}</span>}
             </span>
           )}

@@ -24,8 +24,8 @@ const FPS = 12;
 const film = (scenes, draw) => ({
   seconds: scenes.reduce((s, x) => s + x.for, 0),
   html: `<style>${fonts}body{margin:0;width:854px;height:480px;background:#f4f6fa;font-family:Anek;color:#1b2a5b;overflow:hidden}svg{display:block}
-    #kn{font:700 25px/1.3 Tamma;margin:7px 24px 0}#en{font:500 19px/1.3 Anek;margin:2px 24px 0;color:#525d85}</style>
-    <svg id="s" width="854" height="376" viewBox="0 0 854 376"></svg><div id="kn"></div><div id="en"></div>
+    /* Words go at the top: the play controls cover the bottom. */#top{height:104px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}#kn{font:700 25px/1.3 Tamma;margin:0 24px}#en{font:500 19px/1.3 Anek;margin:2px 24px 0;color:#525d85}</style>
+    <div id="top"><div id="kn"></div><div id="en"></div></div><svg id="s" width="854" height="376" viewBox="0 0 854 376"></svg>
     <script>const scenes=${JSON.stringify(scenes)};const draw=${draw};
     const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
     window.frame=t=>{let i=0,at=0;while(i<scenes.length-1&&t>=at+scenes[i].for)at+=scenes[i++].for;const u=t-at;

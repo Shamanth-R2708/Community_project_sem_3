@@ -7,6 +7,9 @@ import { percent } from '../../../shared/grading.js';
 import { Cover, Title, Empty, useAction, Problem } from '../ui/parts.jsx';
 import { Icon } from '../ui/icons.jsx';
 
+// Browsers allow a page to work offline only on https (or on this very computer).
+const canKeep = 'serviceWorker' in navigator;
+
 export function Chapter({ id }) {
   const { t, tx, size, num } = useLang();
   const catalog = useApp((s) => s.catalog);
@@ -55,7 +58,7 @@ export function Chapter({ id }) {
             );
           })}
         </ul>
-        {left.length > 0 ? (
+        {!canKeep ? <p className="notice border-turmeric">{t('chapter.noOffline')}</p> : left.length > 0 ? (
           <button type="button" className="btn btn-go w-full sm:w-auto" disabled={act.busy || !online} onClick={save}>
             <Icon name="down" />{step ? t('chapter.saving', { n: size(step[0]), of: size(step[1]) }) : t('chapter.save', { size: size(need) })}
           </button>

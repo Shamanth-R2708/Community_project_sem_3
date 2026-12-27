@@ -17,7 +17,7 @@
   "library": { "search": "Search books and topics", "subjects": "Subjects", "all": "All", "found_one": "{{count}} book found", "found_other": "{{count}} books found", "none": "No book matches", "noneText": "Try a shorter word, or the same word in the other language." },
   "chapter": {
     "read": "Read the book", "quiz": "Try the quiz", "questions_one": "{{count}} question", "questions_other": "{{count}} questions", "best": "Best score {{n}}%", "finished": "Finished", "notHere": "Not on this device",
-    "save": "Save for offline ({{size}})", "saving": "Saving {{n}} of {{of}}…", "savedToast": "Saved. It opens without internet now.", "allSaved": "Everything here is on this device", "remove": "Remove from device", "saveLater": "You can save this when the internet is back."
+    "save": "Save for offline ({{size}})", "saving": "Saving {{n}} of {{of}}…", "savedToast": "Saved. It opens without internet now.", "allSaved": "Everything here is on this device", "remove": "Remove from device", "noOffline": "This address cannot work without internet. Ask your teacher for the address that begins with https.", "saveLater": "You can save this when the internet is back."
   },
   "kind": { "book": "Book", "note": "Notes", "pdf": "PDF", "video": "Video", "audio": "Audio" },
   "reader": { "language": "Reading language", "both": "Both", "listen": "Listen", "stop": "Stop", "pages": "Pages", "toQuiz": "Try the quiz", "word": "What it means" },

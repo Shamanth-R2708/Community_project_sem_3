@@ -1,0 +1,5 @@
+# For a server with a real name, such as library.example.org. Caddy gets and
+# renews a public certificate by itself; the devices need no preparation.
+{$SITE} {
+	reverse_proxy {$APP:localhost:4000}
+}

@@ -1,0 +1,24 @@
+# For a school with no internet name. Browsers allow offline mode only over
+# https, so Caddy makes the school its own certificate. Each device must be
+# told once to trust it: open http://<SITE>/school.crt and install the file.
+{
+	skip_install_trust
+	default_sni {$SITE}
+}
+
+http://{$SITE} {
+	handle /school.crt {
+		root * "{$XDG_DATA_HOME:/data}/caddy/pki/authorities/local"
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+	handle {
+		redir https://{$SITE}{uri}
+	}
+}
+
+https://{$SITE} {
+	tls internal
+	reverse_proxy {$APP:localhost:4000}
+}
