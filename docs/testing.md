@@ -59,7 +59,7 @@ Problems that were real, and are fixed:
 | http test | "Save for offline" was offered at addresses where browsers forbid it | Explains why instead |
 | Screenshots | The player's buttons covered the words in the videos | Words moved to the top |
 
-Some failures were mistakes in the tests themselves, not in the app, and were corrected in the tests.
+Some failures were mistakes in the tests themselves, not in the app, and were corrected there. One matters: the step that waits until a child's work is sent did not really wait, so it proved less than it said. Walking through the demonstration script on a fresh copy showed this. The step now waits, touches nothing, and sees the work leave the tablet about 18 seconds after the server returns.
 
 ## Not tested
 

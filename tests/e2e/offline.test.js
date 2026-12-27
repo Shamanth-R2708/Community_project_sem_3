@@ -96,11 +96,11 @@ test('a shared tablet works through a day without the server', async (t) => {
     await page.getByText('This is not saved on this device').waitFor();
   });
 
-  await server.on();
-
   await t.test('when the server is back, both children\'s work is sent by itself', async () => {
-    await page.goto('/');
-    await d.sent();
+    assert.ok(await d.waiting() >= 2, 'both children have work waiting');
+    await server.on();
+    await d.sent(); // nobody touches the tablet
+    await page.getByRole('status').filter({ hasText: 'No internet' }).waitFor({ state: 'hidden' });
 
     const desk = await device(browser, server.url, { viewport: { width: 1200, height: 800 } });
     await desk.staff('savitha');

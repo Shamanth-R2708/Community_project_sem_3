@@ -51,11 +51,15 @@ export async function device(browser, url, { lang = 'en', ...opts } = {}) {
       await page.getByRole('button', { name }).click();
       for (const p of pin) await button(p).click();
     },
-    /** Waits until nothing on this device is still waiting to be sent. */
-    sent: () => page.waitForFunction(() => new Promise((r) => {
+    /** How much of the children's work on this device has not been sent. */
+    waiting: () => page.evaluate(() => new Promise((r) => {
       const q = indexedDB.open('pustaka');
-      q.onsuccess = () => { const c = q.result.transaction('outbox').objectStore('outbox').count(); c.onsuccess = () => { q.result.close(); r(c.result === 0); }; };
-    }), null, { timeout: 30000, polling: 300 }),
+      q.onsuccess = () => { const c = q.result.transaction('outbox').objectStore('outbox').count(); c.onsuccess = () => { q.result.close(); r(c.result); }; };
+    })),
+    /** Waits until all of it is sent. Asks again from here: waitForFunction takes a promise for a yes. */
+    async sent(limit = 30000) {
+      for (const end = Date.now() + limit; await this.waiting(); await new Promise((r) => setTimeout(r, 200))) if (Date.now() > end) throw new Error('work is still waiting to be sent');
+    },
     async staff(username, password = 'pustaka-demo') {
       await page.goto('/sign-in');
       await button('Teacher or office').click();
