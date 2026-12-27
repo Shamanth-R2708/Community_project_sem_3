@@ -54,7 +54,7 @@ A new quiz reached all 40 open screens well within a second. Logging in is slow 
 
 ## Accessibility and screen sizes
 
-[axe](https://github.com/dequelabs/axe-core) checked every page at 360, 390, 820 and 1366 pixels, in both languages and both colour modes. It finds no faults, and no page is wider than the screen. Tools like this find only part of the problems. Nobody has tried the app with a screen reader yet.
+[axe](https://github.com/dequelabs/axe-core) checked every page in four combinations: 390 pixels in English and light, 360 in Kannada and dark, 820 in Kannada and light, and 1366 in English and dark. It finds no faults, and no page is wider than the screen. Tools like this find only part of the problems. Nobody has tried the app with a screen reader yet.
 
 ## What the tests found
 
