@@ -63,9 +63,8 @@ async function openEmbedded(dataDir) {
   };
 }
 
-// node-postgres would turn a JS array into a Postgres array, but every array we
-// store is JSON. For `= ANY($1::text[])` pass textArray([...]) instead.
-export const textArray = (v) => `{${v.map((s) => `"${String(s).replace(/(["\\])/g, '\\$1')}"`).join(',')}}`;
+// node-postgres would turn a JS array into a Postgres array, but every array
+// we store is JSON.
 const encode = (v) => (v !== null && typeof v === 'object' && !(v instanceof Date) ? JSON.stringify(v) : v);
 
 async function migrate(db) {
