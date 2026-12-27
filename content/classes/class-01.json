@@ -1,0 +1,58 @@
+{ "class": 1, "lessons": [
+  { "subject": "english", "title": "My red ball", "summary": "A girl, a boy and one bouncing ball", "cover": "girl ball",
+    "pages": [
+      { "title": "My ball", "art": "girl ball", "text": ["I have a ball. It is red.", "My ball is big and round."] },
+      { "title": "Up and down", "art": "ball cloud", "text": ["I throw the ball up. The ball comes down.", "It rolls and rolls. Stop, ball, stop!"] },
+      { "title": "My friend", "art": "girl ball boy", "text": ["This is my friend Ravi. We play with the ball.", "First me, then Ravi. Playing together is fun!"] } ],
+    "quiz": [
+      { "q": "What colour is the ball?", "right": "Red", "wrong": ["Blue", "Green"] },
+      { "q": "What shape is the ball?", "right": "Round", "wrong": ["Flat", "Square"] },
+      { "q": "I throw the ball up. Then it comes ...", "right": "down", "wrong": ["in", "big"] },
+      { "q": "Who is my friend?", "right": "Ravi", "wrong": ["The ball", "The cat"] },
+      { "q": "Which word starts with b?", "right": "ball", "wrong": ["red", "up"] } ] },
+  { "subject": "kannada", "title": "ಅಕ್ಷರಗಳ ಆಟ", "summary": "ಅಕ್ಷರ ಹೇಳೋಣ, ಚಿತ್ರ ನೋಡೋಣ", "cover": "'ಅ' elephant",
+    "pages": [
+      { "title": "ಅ, ಆ, ಇ", "art": "granny elephant ant", "text": ["ಅ: ಅಜ್ಜಿ. ಅಜ್ಜಿ ಕಥೆ ಹೇಳುತ್ತಾರೆ.", "ಆ: ಆನೆ. ಆನೆ ದೊಡ್ಡದು.", "ಇ: ಇರುವೆ. ಇರುವೆ ಚಿಕ್ಕದು."] },
+      { "title": "ಎ, ಮ, ಹ", "art": "leaf tree bird", "text": ["ಎ: ಎಲೆ. ಎಲೆ ಹಸಿರು.", "ಮ: ಮರ. ಮರ ಎತ್ತರ.", "ಹ: ಹಕ್ಕಿ. ಹಕ್ಕಿ ಹಾರುತ್ತದೆ."] },
+      { "title": "ಈಗ ನಿಮ್ಮ ಸರದಿ", "art": "girl boy", "text": ["ಅಜ್ಜಿ, ಆನೆ, ಇರುವೆ. ಎಲೆ, ಮರ, ಹಕ್ಕಿ.", "ನಿಮ್ಮ ಹೆಸರಿನ ಮೊದಲ ಅಕ್ಷರ ಯಾವುದು? ಜೋರಾಗಿ ಹೇಳಿ!"] } ],
+    "quiz": [
+      { "q": "‘ಆನೆ’ ಪದದ ಮೊದಲ ಅಕ್ಷರ ಯಾವುದು?", "right": "ಆ", "wrong": ["ಇ", "ಮ"] },
+      { "q": "ಯಾವುದು ಚಿಕ್ಕದು?", "right": "ಇರುವೆ", "wrong": ["ಆನೆ", "ಮರ"] },
+      { "q": "ಯಾವುದು ಹಾರುತ್ತದೆ?", "right": "ಹಕ್ಕಿ", "wrong": ["ಮರ", "ಆನೆ"] },
+      { "q": "ಎಲೆಯ ಬಣ್ಣ ಯಾವುದು?", "right": "ಹಸಿರು", "wrong": ["ನೀಲಿ", "ಕಪ್ಪು"] },
+      { "q": "ಕಥೆ ಹೇಳುವವರು ಯಾರು?", "right": "ಅಜ್ಜಿ", "wrong": ["ಇರುವೆ", "ಎಲೆ"] } ] },
+  { "subject": "sanskrit", "title": "गजः बालः फलम्", "summary": ["First Sanskrit words", "ಮೊದಲ ಸಂಸ್ಕೃತ ಪದಗಳು"], "cover": "elephant 'ग'",
+    "pages": [
+      { "title": "गजः", "art": "elephant", "text": ["एषः गजः।", "गजः महान् अस्ति।"] },
+      { "title": "बालः बालिका च", "art": "boy girl", "text": ["एषः बालः। एषा बालिका।", "बालः क्रीडति। बालिका पठति।"] },
+      { "title": "फलम्", "art": "mango", "text": ["एतत् फलम्। एतत् आम्रम्।", "आम्रं मधुरम् अस्ति।"] } ],
+    "words": [["गजः", "elephant", "ಆನೆ"], ["बालः", "boy", "ಹುಡುಗ"], ["बालिका", "girl", "ಹುಡುಗಿ"], ["फलम्", "fruit", "ಹಣ್ಣು"], ["क्रीडति", "plays", "ಆಡುತ್ತಾನೆ"], ["पठति", "reads", "ಓದುತ್ತಾಳೆ"]],
+    "quiz": [
+      { "q": ["What does गजः mean?", "गजः ಎಂದರೆ ಏನು?"], "right": ["Elephant", "ಆನೆ"], "wrong": [["Fruit", "ಹಣ್ಣು"], ["Boy", "ಹುಡುಗ"]] },
+      { "q": ["Which word means fruit?", "‘ಹಣ್ಣು’ ಎಂಬ ಅರ್ಥದ ಪದ ಯಾವುದು?"], "right": "फलम्", "wrong": ["बालः", "गजः"] },
+      { "q": ["Who reads in the lesson?", "ಪಾಠದಲ್ಲಿ ಓದುವವರು ಯಾರು?"], "right": "बालिका", "wrong": ["गजः", "आम्रम्"] },
+      { "q": ["What does क्रीडति mean?", "क्रीडति ಎಂದರೆ ಏನು?"], "right": ["Plays", "ಆಡುತ್ತಾನೆ"], "wrong": [["Sleeps", "ಮಲಗುತ್ತಾನೆ"], ["Eats", "ತಿನ್ನುತ್ತಾನೆ"]] },
+      { "q": ["Complete: एषा ...", "ಪೂರ್ಣಗೊಳಿಸಿ: एषा ..."], "right": "बालिका", "wrong": ["बालः", "फलम्"] } ] },
+  { "subject": "maths", "title": ["Count to five", "ಐದರವರೆಗೆ ಎಣಿಸೋಣ"], "summary": ["Counting and adding with mangoes", "ಮಾವಿನ ಹಣ್ಣಿನ ಜೊತೆ ಎಣಿಕೆ ಮತ್ತು ಕೂಡಿಕೆ"], "cover": "mango*5",
+    "pages": [
+      { "title": ["One, two, three", "ಒಂದು, ಎರಡು, ಮೂರು"], "art": "mango*3", "text": [["Touch each mango and count: one, two, three.", "ಪ್ರತಿ ಹಣ್ಣನ್ನು ಮುಟ್ಟಿ ಎಣಿಸಿ: ಒಂದು, ಎರಡು, ಮೂರು."], ["There are 3 mangoes.", "ಇಲ್ಲಿ 3 ಮಾವಿನ ಹಣ್ಣುಗಳಿವೆ."]] },
+      { "title": ["Two more come", "ಇನ್ನೂ ಎರಡು ಬಂದವು"], "art": "mango*3 '+' mango*2", "text": [["Two more mangoes fall from the tree.", "ಮರದಿಂದ ಇನ್ನೂ ಎರಡು ಹಣ್ಣು ಬಿದ್ದವು."], ["3 and 2 make 5.", "3 ಮತ್ತು 2 ಸೇರಿದರೆ 5."]] },
+      { "title": ["Give one away", "ಒಂದನ್ನು ಕೊಡೋಣ"], "art": "mango*4 girl", "text": [["Give one mango to your friend. Now 4 are left.", "ಒಂದು ಹಣ್ಣನ್ನು ಗೆಳತಿಗೆ ಕೊಡಿ. ಈಗ 4 ಉಳಿದಿವೆ."], ["5 take away 1 is 4.", "5 ರಲ್ಲಿ 1 ತೆಗೆದರೆ 4."]] } ],
+    "quiz": [
+      { "q": ["What comes after 3?", "3 ರ ನಂತರ ಬರುವ ಸಂಖ್ಯೆ ಯಾವುದು?"], "right": "4", "wrong": ["2", "5"] },
+      { "q": ["3 and 2 make ...", "3 ಮತ್ತು 2 ಸೇರಿದರೆ ..."], "right": "5", "wrong": ["4", "3"] },
+      { "q": ["You have 5 balls. You give away 1. How many are left?", "ನಿಮ್ಮ ಬಳಿ 5 ಚೆಂಡುಗಳಿವೆ. 1 ಕೊಟ್ಟಿರಿ. ಎಷ್ಟು ಉಳಿದವು?"], "right": "4", "wrong": ["5", "1"] },
+      { "q": ["Which is the biggest number?", "ಯಾವುದು ದೊಡ್ಡ ಸಂಖ್ಯೆ?"], "right": "5", "wrong": ["2", "3"] },
+      { "q": ["How many hands do you have?", "ನಿಮಗೆ ಎಷ್ಟು ಕೈಗಳಿವೆ?"], "right": "2", "wrong": ["1", "5"] } ] },
+  { "subject": "evs", "title": ["My five senses", "ನನ್ನ ಐದು ಇಂದ್ರಿಯಗಳು"], "summary": ["How I know the world around me", "ಸುತ್ತಲಿನ ಜಗತ್ತು ನನಗೆ ಹೇಗೆ ಗೊತ್ತಾಗುತ್ತದೆ"], "cover": "eye ear hand",
+    "pages": [
+      { "title": ["I see and I hear", "ನೋಡುತ್ತೇನೆ, ಕೇಳುತ್ತೇನೆ"], "art": "eye bird ear bell", "text": [["I see a bird with my eyes.", "ಕಣ್ಣಿನಿಂದ ಹಕ್ಕಿಯನ್ನು ನೋಡುತ್ತೇನೆ."], ["I hear the school bell with my ears.", "ಕಿವಿಯಿಂದ ಶಾಲೆಯ ಗಂಟೆ ಕೇಳುತ್ತೇನೆ."]] },
+      { "title": ["I smell and I taste", "ವಾಸನೆ ಮತ್ತು ರುಚಿ"], "art": "flower mango", "text": [["I smell the jasmine with my nose.", "ಮೂಗಿನಿಂದ ಮಲ್ಲಿಗೆಯ ಪರಿಮಳ ತಿಳಿಯುತ್ತದೆ."], ["I taste the sweet mango with my tongue.", "ನಾಲಿಗೆಯಿಂದ ಮಾವಿನ ಸಿಹಿ ರುಚಿ ತಿಳಿಯುತ್ತದೆ."]] },
+      { "title": ["I touch", "ಮುಟ್ಟುತ್ತೇನೆ"], "art": "hand cat", "text": [["My skin tells me: the cat is soft, the stone is hard.", "ಬೆಕ್ಕು ಮೆತ್ತಗಿದೆ, ಕಲ್ಲು ಗಟ್ಟಿ. ಇದನ್ನು ಚರ್ಮ ತಿಳಿಸುತ್ತದೆ."], ["I keep my eyes, ears, nose, tongue and skin clean.", "ಕಣ್ಣು, ಕಿವಿ, ಮೂಗು, ನಾಲಿಗೆ, ಚರ್ಮ ಎಲ್ಲವನ್ನೂ ಸ್ವಚ್ಛವಾಗಿಡುತ್ತೇನೆ."]] } ],
+    "quiz": [
+      { "q": ["What do I see with?", "ನಾನು ಯಾವುದರಿಂದ ನೋಡುತ್ತೇನೆ?"], "right": ["Eyes", "ಕಣ್ಣು"], "wrong": [["Ears", "ಕಿವಿ"], ["Nose", "ಮೂಗು"]] },
+      { "q": ["Which one do I hear?", "ಯಾವುದನ್ನು ಕಿವಿಯಿಂದ ಕೇಳುತ್ತೇನೆ?"], "right": ["The bell ringing", "ಗಂಟೆಯ ಸದ್ದು"], "wrong": [["The blue sky", "ನೀಲಿ ಆಕಾಶ"], ["A sweet taste", "ಸಿಹಿ ರುಚಿ"]] },
+      { "q": ["The tongue tells me the ...", "ನಾಲಿಗೆ ಏನನ್ನು ತಿಳಿಸುತ್ತದೆ?"], "right": ["taste", "ರುಚಿ"], "wrong": [["colour", "ಬಣ್ಣ"], ["sound", "ಸದ್ದು"]] },
+      { "q": ["How does a cat feel to touch?", "ಬೆಕ್ಕನ್ನು ಮುಟ್ಟಿದರೆ ಹೇಗಿರುತ್ತದೆ?"], "right": ["Soft", "ಮೆತ್ತಗೆ"], "wrong": [["Hard", "ಗಟ್ಟಿಯಾಗಿ"], ["Wet", "ಒದ್ದೆಯಾಗಿ"]] },
+      { "q": ["How many senses do we have in this lesson?", "ಈ ಪಾಠದಲ್ಲಿ ಎಷ್ಟು ಇಂದ್ರಿಯಗಳಿವೆ?"], "right": ["Five", "ಐದು"], "wrong": [["Two", "ಎರಡು"], ["Ten", "ಹತ್ತು"]] } ] }
+] }

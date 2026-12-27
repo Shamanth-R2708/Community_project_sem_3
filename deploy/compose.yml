@@ -21,10 +21,8 @@ services:
       db: { condition: service_healthy }
     environment:
       DATABASE_URL: postgres://pustaka:${POSTGRES_PASSWORD}@db:5432/pustaka
-      SECURE_COOKIES: "1"
+      HTTPS: "1"
       TRUST_PROXY: "1"
-      ADMIN_USERNAME: ${ADMIN_USERNAME:?set ADMIN_USERNAME in deploy/.env}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in deploy/.env}
     volumes: [files:/data]
 
   web:

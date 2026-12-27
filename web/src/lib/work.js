@@ -4,24 +4,25 @@ import { api, uuid } from './api.js';
 import { grade } from '../../../shared/grading.js';
 import { earnedStamps } from '../../../shared/stamps.js';
 
-const EMPTY = { attempts: [], reading: [], assignments: [], stamps: [] };
+const EMPTY = { attempts: [], reading: [], stamps: [] };
+const isStudent = (u) => u?.role === 'student' && u.status === 'active';
 
 /** What the server last told us, plus what it has not heard yet. */
 export async function loadRecord() {
   const { user } = get();
-  if (user?.role !== 'student') return set({ record: null, pending: 0 });
+  if (!isStudent(user)) return set({ record: null, pending: 0 });
   const db = await idb;
   const base = (await db.get('profiles', user.id))?.record ?? EMPTY;
   const waiting = await db.getAllFromIndex('outbox', 'user', user.id);
   const known = new Set(base.attempts.map((a) => a.id));
   const attempts = [...waiting.filter((x) => x.kind === 'attempt' && !known.has(x.id)).map((x) => x.shown), ...base.attempts]
     .sort((a, b) => new Date(b.at) - new Date(a.at));
-  const reading = new Map(base.reading.map((r) => [r.resourceId, r]));
+  const reading = new Map(base.reading.map((r) => [r.bookId, r]));
   for (const x of waiting.filter((w) => w.kind === 'reading')) {
-    const old = reading.get(x.item.resourceId);
-    reading.set(x.item.resourceId, { ...x.item, done: x.item.done || !!old?.done });
+    const old = reading.get(x.item.bookId);
+    reading.set(x.item.bookId, { ...x.item, done: x.item.done || !!old?.done });
   }
-  const record = { attempts, reading: [...reading.values()], assignments: base.assignments };
+  const record = { attempts, reading: [...reading.values()] };
   if (get().user?.id !== user.id) return;
   set({ record: { ...record, stamps: earnedStamps(record) }, pending: waiting.length });
 }
@@ -34,31 +35,30 @@ async function queue(row) {
 }
 
 /** Marks a finished quiz here and now, and puts the answers in the post. */
-export async function finishQuiz(quiz, answers) {
-  const { correct, total } = grade(quiz.questions, answers);
-  const { user, catalog, record } = get();
-  if (user?.role !== 'student') return { correct, total, stamps: [] };
+export async function finishQuiz(quiz, answers, subject) {
+  const { correct, total, results } = grade(quiz.questions, answers);
+  const { user, record } = get();
+  if (!isStudent(user)) return { correct, total, results, stamps: [] };
   const id = uuid();
   const at = new Date().toISOString();
-  const subject = catalog?.chapters.find((c) => c.id === quiz.chapterId)?.subject;
   const before = record?.stamps ?? [];
   await queue({
     id, userId: user.id, kind: 'attempt',
     item: { kind: 'attempt', id, quizId: quiz.id, version: quiz.version, answers, at },
-    shown: { id, quizId: quiz.id, subject, correct, total, at },
+    shown: { id, quizId: quiz.id, bookId: quiz.bookId, subject, correct, total, at },
   });
-  return { correct, total, stamps: get().record.stamps.filter((s) => !before.includes(s)) };
+  return { correct, total, results, stamps: get().record.stamps.filter((s) => !before.includes(s)) };
 }
 
-export async function notePage(resourceId, page, pages, done) {
+export async function notePage(bookId, page, pages, done) {
   const { user, record } = get();
-  if (user?.role !== 'student') return;
-  const old = record?.reading.find((r) => r.resourceId === resourceId);
+  if (!isStudent(user)) return;
+  const old = record?.reading.find((r) => r.bookId === bookId);
   if (old && old.page === page && (old.done || !done)) return;
-  const id = `read:${user.id}:${resourceId}`; // one row per book: only the latest page matters
+  const id = `read:${user.id}:${bookId}`; // one row per book: only the latest page matters
   await queue({
     id, userId: user.id, kind: 'reading', stamp: uuid(),
-    item: { kind: 'reading', id: id.slice(0, 80), resourceId, page, pages, done: done || !!old?.done, at: new Date().toISOString() },
+    item: { kind: 'reading', id: id.slice(0, 80), bookId, page, pages, done: done || !!old?.done, at: new Date().toISOString() },
   });
 }
 
@@ -72,6 +72,7 @@ async function run() {
   const me = get().user?.id;
   const waiting = await db.getAll('outbox');
   for (const p of await db.getAll('profiles')) {
+    if (!p.syncToken) continue; // a teacher, or not approved yet
     const rows = waiting.filter((x) => x.userId === p.id);
     if (!rows.length && p.id !== me) continue;
     try {
@@ -81,13 +82,13 @@ async function run() {
       if (now && record) await db.put('profiles', { ...now, record });
     } catch (e) {
       if (e.code === 'offline' || e.status >= 500 || e.status === 429) break;
-      // 401: the PIN was changed. The work stays here until that child signs in again.
+      // 401: the password was changed. The work waits here for the next sign-in.
     }
   }
   await loadRecord();
 }
 async function send(db, profile, rows) {
-  const call = (list) => api('/sync', { method: 'POST', body: { items: list.map((r) => r.item) }, headers: { authorization: `Bearer ${profile.syncToken}` }, timeout: 40000 });
+  const call = (list) => api('/sync', { method: 'POST', body: { items: list.map((r) => r.item) }, token: profile.syncToken, timeout: 40000 });
   let out;
   try {
     out = await call(rows);

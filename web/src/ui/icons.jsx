@@ -27,6 +27,17 @@ const P = {
   box: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
   out: 'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9',
   sync: 'M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5',
+  day: 'M12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400',
+  moon: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z',
+  photo: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.500 9.500h.01',
+  play: 'M8 5l11 7-11 7z', pause: 'M8 5v14M16 5v14',
+  key: 'M14.500 14a5 5 0 1 0-4.700-3.300L3 17.500V21h3.500v-2.500H9V16l2-2M16 8.500h.01',
+  eye: 'M2.500 12c5-8 14-8 19 0-5 8-14 8-19 0zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  chart: 'M4 20h16M7 20v-7M12 20V5M17 20v-10',
+  gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.400 3.600-7 8-7s8 2.600 8 7',
+  device: 'M7 3h10v18H7zM11 18h2',
   again: 'M5 12a7 7 0 1 0 2-5L5 9M5 4v5h5',
 };
 export function Icon({ name, size = 22, className = '' }) {
@@ -36,24 +47,6 @@ export function Icon({ name, size = 22, className = '' }) {
     </svg>
   );
 }
-
-const K = '#1b2a5b', Y = '#f2b41b', R = '#c2253b', G = '#2e7d4f', B = '#8ec5e8', M = '#a9713f', W = '#fff';
-const s = { stroke: K, strokeWidth: 2, strokeLinejoin: 'round', strokeLinecap: 'round' };
-const PICTURES = {
-  mango: <><path {...s} fill={Y} d="M30 12c10 4 13 16 6 24S14 42 11 32 20 8 30 12z" /><path {...s} fill={G} d="M29 12c0-6 5-8 11-7-1 6-6 9-11 7z" /></>,
-  fish: <><path {...s} fill={B} d="M6 24c7-11 21-12 29-1l8-8v18l-8-8C27 36 13 35 6 24z" /><circle cx="15" cy="22" r="2" fill={K} /></>,
-  kite: <><path {...s} fill={R} d="M24 5l13 14-13 17L11 19z" /><path {...s} fill="none" d="M24 5v31M11 19h26M24 36c-5 3 5 5 0 9" /></>,
-  drum: <><path {...s} fill={R} d="M8 16v16c0 9 32 9 32 0V16z" /><ellipse {...s} fill={W} cx="24" cy="16" rx="16" ry="6" /><path {...s} fill="none" d="M8 18l8 19 8-15 8 15 8-19" /></>,
-  leaf: <><path {...s} fill={G} d="M9 39C5 19 19 7 41 7c1 21-11 36-32 32z" /><path {...s} fill="none" stroke={W} d="M12 36L32 16M20 28v-9M20 28h9" /></>,
-  lamp: <><path {...s} fill={M} d="M5 28h38c-2 9-9 13-19 13S7 37 5 28z" /><path {...s} fill={Y} d="M24 27c-8-7-2-12 0-21 3 8 8 14 0 21z" /></>,
-  cow: <><path {...s} fill={W} d="M13 14h22v14c0 15-22 15-22 0z" /><path {...s} fill={M} d="M13 16c-6-1-9 2-9 6 4 1 7 0 9-2M35 16c6-1 9 2 9 6-4 1-7 0-9-2M16 31h16c0 11-16 11-16 0z" /><path {...s} fill="none" d="M14 14c-4-3-4-6-3-9M34 14c4-3 4-6 3-9" /><circle cx="19" cy="22" r="2" fill={K} /><circle cx="29" cy="22" r="2" fill={K} /></>,
-  boat: <><path {...s} fill={M} d="M5 31h38l-6 10H11z" /><path {...s} fill={W} d="M23 6v22H9z" /><path {...s} fill={R} d="M27 11l12 17H27z" /></>,
-  sun: <><circle {...s} fill={Y} cx="24" cy="24" r="10" /><path {...s} fill="none" d="M24 5v5M24 38v5M5 24h5M38 24h5M11 11l3 3M34 34l3 3M37 11l-3 3M14 34l-3 3" /></>,
-  pot: <><path {...s} fill={M} d="M17 12c0 4-10 8-10 18 0 14 34 14 34 0 0-10-10-14-10-18z" /><path {...s} fill={M} d="M14 7h20v5H14z" /><path {...s} fill="none" stroke={W} d="M10 27c9 4 19 4 28 0" /></>,
-  bell: <><path {...s} fill={Y} d="M24 8c-10 0-10 12-12 24h24C34 20 34 8 24 8z" /><path {...s} fill={Y} d="M8 32h32v4H8z" /><circle {...s} fill={R} cx="24" cy="40" r="3.500" /><path {...s} fill="none" d="M24 8V4" /></>,
-  bird: <><path {...s} fill={G} d="M8 20c2-10 16-12 20-2l15 12c-8 9-27 11-31-2z" /><path {...s} fill={R} d="M9 17l-6 3 6 4z" /><circle cx="16" cy="18" r="2" fill={K} /><path {...s} fill="none" d="M22 38v5M28 37v5" /></>,
-};
-export const Picture = ({ name, size = 48 }) => <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">{PICTURES[name]}</svg>;
 
 const STAMP_ART = {
   'first-book': P.book, 'first-quiz': P.quiz, 'tried-again': P.again, 'full-marks': 'M12 4l2.500 5.200 5.500.8-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z',

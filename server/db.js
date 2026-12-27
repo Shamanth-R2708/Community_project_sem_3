@@ -9,8 +9,8 @@ const MIGRATIONS = join(dirname(fileURLToPath(import.meta.url)), 'migrations');
  * DATABASE_URL is set, otherwise PGlite (PostgreSQL compiled to WebAssembly,
  * running inside this process). The SQL is the same for both.
  */
-export async function openDb({ databaseUrl, dataDir }) {
-  const db = databaseUrl ? await openServer(databaseUrl) : await openEmbedded(dataDir);
+export async function openDb({ databaseUrl, dataDir, memory, snapshot }) {
+  const db = databaseUrl && !memory ? await openServer(databaseUrl) : await openEmbedded(memory ? null : dataDir, snapshot);
   await migrate(db);
   return db;
 }
@@ -47,11 +47,12 @@ async function openServer(connectionString) {
   };
 }
 
-async function openEmbedded(dataDir) {
+async function openEmbedded(dataDir, snapshot) {
   const { PGlite, types } = await import('@electric-sql/pglite');
   if (dataDir) mkdirSync(dataDir, { recursive: true });
   const lite = await PGlite.create({
     dataDir: dataDir ? join(dataDir, 'db') : undefined,
+    loadDataDir: snapshot,
     parsers: { [types.INT8]: Number, [types.DATE]: (v) => v },
   });
   const run = (c) => async (sql, params = []) => (await c.query(sql, params)).rows;
@@ -59,6 +60,7 @@ async function openEmbedded(dataDir) {
     ...helpers(run(lite)),
     exec: (sql) => lite.exec(sql),
     tx: (fn) => lite.transaction((t) => fn(helpers(run(t)))),
+    dump: () => lite.dumpDataDir('none'),
     close: () => lite.close(),
   };
 }

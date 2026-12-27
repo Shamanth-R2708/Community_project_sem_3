@@ -1,55 +1,51 @@
-// Takes the pictures in docs/screenshots from the real app with the demo school.
+// Takes the pictures in docs/screenshots from the real app.
 //   npm run build && node tools/screenshots.js
-import { makeServer, launch, device } from '../tests/lib/browser.js';
-import water from '../content/chapters/evs5-water.js';
+import { mkdirSync, rmSync } from 'node:fs';
+import { makeServer, launch, school, FILES } from '../tests/lib/browser.js';
 
+const OUT = 'docs/screenshots';
+rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 const server = await makeServer(4350), browser = await launch();
-const shot = async (page, name) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(350); await page.screenshot({ path: `docs/screenshots/${name}.png` }); console.log(name); };
-const PC = { viewport: { width: 1200, height: 780 } }, PHONE = { viewport: { width: 390, height: 800 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true };
+let n = 0;
+const shot = async (page, name) => { await page.bringToFront(); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(900); await page.screenshot({ path: `${OUT}/${String(++n).padStart(2, '0')}-${name}.png` }); };
 
-const v = await device(browser, server.url, { ...PC, lang: 'kn' });
-await v.page.goto('/'); await v.page.locator('.book-cover').first().waitFor(); await shot(v.page, '01-home-kannada');
-await v.page.goto('/library'); await v.page.locator('.book-cover').first().waitFor(); await shot(v.page, '02-library');
+const front = await browser.newPage({ viewport: { width: 1366, height: 768 }, colorScheme: 'light' });
+await front.goto(server.url); await shot(front, 'login-light');
+await front.locator('[data-sim=theme]').click(); await shot(front, 'login-dark');
+await front.close();
 
-const e = await device(browser, server.url, PC);
-await e.page.goto('/item/c5-maths-fractions-book'); await e.button('Both').click(); await e.button('Next').click(); await shot(e.page, '03-reader-both-languages');
-await e.page.locator('.term').first().click(); await shot(e.page, '04-word-meaning');
-await e.page.goto('/item/c5-evs-water-video'); await e.page.locator('video').evaluate((x) => { x.currentTime = 26; return new Promise((r) => { x.onseeked = r; }); }); await shot(e.page, '05-video');
+const { context, teacher, student } = await school(browser, server.url);
+await teacher.page.goto('/'); await shot(teacher.page, 'teacher-home');
+await shot(student.page, 'student-home');
+await student.page.goto('/grade/5'); await shot(student.page, 'class-5-shelves');
+await student.page.goto('/grade/5/maths');
+await teacher.upload({ title: 'Decimals at the market', file: FILES.image }); await shot(teacher.page, 'picture-refused');
+await teacher.page.locator('input[type=file]').setInputFiles(FILES.pdf); await teacher.see('chosen'); await teacher.at('send').click();
+await student.see('book-new'); await shot(student.page, 'new-book-arrives-live');
+await teacher.at('add-quiz').click();
+await teacher.writeQuiz([['ದಶಮಾಂಶ ಎಂದರೇನು?', 'ಹತ್ತನೇ ಭಾಗ', 'ಅರ್ಧ', 'ಕಾಲು'], ['विद्या किं ददाति?', 'विनयम्', 'धनम्', 'फलम्'], ['Ten rupees and fifty paise is', '₹10.50', '₹10.05', '₹105']]);
+await shot(teacher.page, 'quiz-editor'); await teacher.at('save-quiz').click();
+await teacher.at('photos').click(); await teacher.at('add-media').click();
+await teacher.page.locator('dialog input[type=file]').setInputFiles([FILES.video, FILES.image]); await teacher.at('send').click(); await teacher.see('media-new'); await shot(teacher.page, 'photos-and-videos');
+await student.at('book-new').click(); await student.at('save-offline').click(); await student.see('view-offline'); await shot(student.page, 'saved-book');
+await student.at('quiz-new').click(); await student.takeQuiz(3); await shot(student.page, 'quiz-score');
+await teacher.page.goto('/results'); await teacher.page.getByText('Decimals at the market').first().waitFor(); await shot(teacher.page, 'results');
+await student.page.goto('/book/c3-sanskrit/read'); await student.page.locator('article').waitFor(); await shot(student.page, 'sanskrit-chapter');
+await student.page.goto('/book/c1-kannada/photos'); await student.at('media-anim').click(); await student.at('film-play').click(); await student.page.waitForTimeout(1200); await shot(student.page, 'kannada-lesson-film');
+await student.page.goto('/'); await student.at('theme').click(); await student.page.waitForTimeout(700); await shot(student.page, 'student-home-dark');
+await student.page.setViewportSize({ width: 390, height: 844 }); await student.page.goto('/grade/7'); await shot(student.page, 'phone-dark');
+await student.at('theme').click(); await student.page.goto('/book/c5-evs-water/read'); await student.page.locator('article').waitFor(); await shot(student.page, 'phone-reader');
+await student.page.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await server.off();
+await student.page.goto('/grade/5/maths'); await student.at('book-new').click(); await student.at('view-offline').click(); await student.page.locator('main canvas').first().waitFor(); await shot(student.page, 'phone-server-off');
+await context.close(); await server.on();
 
-const s = await device(browser, server.url, { ...PHONE, lang: 'kn' });
-await s.page.goto('/sign-in'); await s.page.locator('form input').fill('KERE5A'); await s.page.locator('form button').click();
-await s.page.locator('main li button').first().waitFor(); await shot(s.page, '06-names');
-await s.page.locator('main li button').nth(2).click(); await shot(s.page, '07-picture-pin');
-for (const i of [0, 1, 2, 3]) await s.page.locator('main button.aspect-square').nth(i).click();
-await s.page.locator('.date-stamp').first().waitFor(); await shot(s.page, '08-student-home');
-await s.page.goto('/chapter/c5-evs-water'); await s.installed();
-await s.page.locator('.btn-go').click(); await s.page.locator('.text-leaf').first().waitFor(); await s.page.waitForTimeout(5200); await shot(s.page, '09-chapter-saved');
-await server.off();
-await s.page.goto('/quiz/c5-evs-water-quiz');
-for (const [i, q] of water.quiz.entries()) {
-  await s.page.locator('form label', { has: s.page.getByText(q.options[i === 1 ? 0 : q.answer].kn, { exact: true }) }).click();
-  await s.page.locator('form [type=submit]').click(); if (i === 1) await shot(s.page, '10-quiz-offline');
-  await s.page.locator('form [type=submit]').click();
+const sim = await browser.newPage({ viewport: { width: 1366, height: 768 }, colorScheme: 'light' });
+await sim.goto(server.url); await sim.locator('[data-sim=simulation]').click();
+for (let i = 1; i <= 7; i++) {
+  await sim.locator('[data-sim=step]').filter({ hasText: new RegExp(`^${i} /`) }).waitFor();
+  await sim.locator('[data-sim=step-next][data-playing=false]').waitFor({ timeout: 90_000 });
+  if (i < 7) await sim.locator('[data-sim=step-next]').click();
 }
-await s.page.locator('.text-6xl').waitFor(); await shot(s.page, '11-result-offline');
-await s.page.goto('/kept'); await s.page.locator('main li').first().waitFor(); await shot(s.page, '12-saved-offline');
-await server.on();
-await s.page.goto('/card'); await s.sent(); await s.page.getByText('ಮುದ್ರೆಗಳು').waitFor(); await shot(s.page, '13-card-and-stamps');
-
-const t = await device(browser, server.url, PC);
-await t.staff('savitha'); await t.page.getByRole('link', { name: /Class 5A/ }).click(); await t.page.locator('details').first().waitFor(); await shot(t.page, '14-teacher-results');
-await t.button('Students').click(); await shot(t.page, '15-teacher-students');
-await t.button('Add students').click(); await t.page.getByLabel('Names').fill('Nagaveni Hosamani\nImran Sheikh\nSwathi Rao\nPrakash Naik'); await t.button('Add 4 students').click(); await t.page.locator('.pin-slip').first().waitFor(); await shot(t.page, '16-picture-slips');
-await t.page.goto('/teach/work/quiz/new'); await t.page.getByLabel('Title, English').fill('Wells and rain'); await t.page.getByLabel('Title, ಕನ್ನಡ').fill('ಬಾವಿ ಮತ್ತು ಮಳೆ'); await t.page.getByLabel('Chapter').selectOption('c5-evs-water');
-await t.page.getByLabel('Question, ಕನ್ನಡ').fill('ಬಾವಿಯ ನೀರು ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ?'); await t.page.getByLabel('Question, English').fill('Where does well water come from?');
-await t.page.getByLabel('Choice 1, ಕನ್ನಡ').fill('ನೆಲದೊಳಗೆ ಇಳಿದ ಮಳೆಯಿಂದ'); await t.page.getByLabel('Choice 1, English').fill('From rain that soaks into the ground');
-await t.page.getByLabel('Choice 2, ಕನ್ನಡ').fill('ಮೋಡದಿಂದ ನೇರವಾಗಿ'); await t.page.getByLabel('Choice 2, English').fill('Straight from the clouds');
-await t.page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 330); }); await shot(t.page, '17-quiz-editor');
-await t.button('Save').click(); await t.button('Publish in my school').click(); await t.button('Share with all schools').click(); await t.page.getByText(/Waiting for the office/).waitFor();
-
-const a = await device(browser, server.url, PC);
-await a.staff('headmaster'); await a.button('Read it').click(); await a.button('Share with all schools').waitFor(); await shot(a.page, '18-office-review');
-await a.page.getByRole('link', { name: 'People' }).click(); await a.page.locator('section').first().waitFor(); await shot(a.page, '19-office-people');
-await a.page.getByRole('link', { name: 'USB packs' }).click(); await a.page.locator('.font-mono').first().waitFor(); await shot(a.page, '20-usb-packs');
-await a.page.getByRole('link', { name: 'Record' }).click(); await a.page.locator('table').waitFor(); await shot(a.page, '21-office-record');
+await shot(sim, 'live-simulation');
 await browser.close(); await server.end();
+console.log(`${n} pictures in ${OUT}`);

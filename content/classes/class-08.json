@@ -1,0 +1,69 @@
+{ "class": 8, "lessons": [
+  { "subject": "english", "title": "Rain on a tin roof", "summary": "A poem, and how poems paint pictures", "cover": "house cloud",
+    "pages": [
+      { "title": "The poem", "art": "house cloud drop*3", "text": ["First a finger, tapping, light. Then a hundred drummers in the night.", "The gutter sings, the bucket fills, the thunder walks across the hills.", "And I, beneath my blanket, dry, am friends with all the noisy sky."] },
+      { "title": "Rain as people", "art": "drum*3", "text": ["Rain has no fingers and thunder has no feet. When a poet gives human actions to things, it is called personification: \"the thunder walks\".", "\"A hundred drummers\" compares the rain to drummers without using 'like' or 'as'. That is a metaphor. \"The rain was like a drum\" would be a simile."] },
+      { "title": "Sound", "art": "ear bell", "text": ["Read the poem aloud. Light and night, fills and hills, dry and sky: words with the same ending sound are rhymes.", "Now try two lines of your own. Choose one sound you hear at home, and say what it is like."] } ],
+    "quiz": [
+      { "q": "\"The thunder walks across the hills\" is an example of ...", "right": "personification", "wrong": ["simile", "a question"], "why": "Walking is a human action, given here to thunder." },
+      { "q": "Which line contains a simile?", "right": "The moon shone like a coin.", "wrong": ["The moon was a coin.", "The moon rose at eight."], "why": "A simile compares using 'like' or 'as'." },
+      { "q": "Which pair of words rhymes?", "right": "fills, hills", "wrong": ["rain, roof", "hand, hundred"] },
+      { "q": "How does the speaker feel under the blanket?", "right": "Safe and happy", "wrong": ["Afraid", "Bored"] },
+      { "q": "\"First a finger, tapping, light\" describes ...", "right": "the first few drops", "wrong": ["a visitor at the door", "the end of the storm"] } ] },
+  { "subject": "kannada", "title": "ಗಾದೆಗಳ ಗಂಟು", "summary": "ಚಿಕ್ಕ ಮಾತಿನಲ್ಲಿ ದೊಡ್ಡ ಅರ್ಥ", "cover": "pot '?'",
+    "pages": [
+      { "title": "ಗಾದೆ ಎಂದರೇನು?", "art": "granny book", "text": ["ನಮ್ಮ ಹಿರಿಯರು ತಮ್ಮ ಅನುಭವವನ್ನು ಚಿಕ್ಕ ಚಿಕ್ಕ ಮಾತುಗಳಲ್ಲಿ ಕಟ್ಟಿಟ್ಟರು. ಅವೇ ಗಾದೆಗಳು. ಅವುಗಳನ್ನು ಬರೆದವರು ಯಾರೆಂದು ಯಾರಿಗೂ ಗೊತ್ತಿಲ್ಲ, ಆದರೆ ಎಲ್ಲರಿಗೂ ಗೊತ್ತಿವೆ.", "‘ಕೈ ಕೆಸರಾದರೆ ಬಾಯಿ ಮೊಸರು’ ಎಂಬ ಗಾದೆ ನೋಡಿ. ಕಷ್ಟಪಟ್ಟು ದುಡಿದರೆ ಒಳ್ಳೆಯ ಫಲ ಸಿಗುತ್ತದೆ ಎಂಬುದು ಇದರ ಅರ್ಥ."] },
+      { "title": "ಇನ್ನೂ ಎರಡು", "art": "drop*3 pot", "text": ["‘ಹನಿ ಹನಿ ಕೂಡಿದರೆ ಹಳ್ಳ’. ಸ್ವಲ್ಪ ಸ್ವಲ್ಪವೇ ಉಳಿಸಿದರೂ, ದಿನವೂ ಸ್ವಲ್ಪ ಓದಿದರೂ ಅದು ದೊಡ್ಡದಾಗುತ್ತದೆ.", "‘ಮಾತು ಬೆಳ್ಳಿ, ಮೌನ ಬಂಗಾರ’. ಅಗತ್ಯವಿಲ್ಲದಾಗ ಸುಮ್ಮನಿರುವುದೂ ಒಂದು ಜಾಣತನ."] },
+      { "title": "ಗಾದೆ ಬಳಸೋಣ", "art": "boy girl", "text": ["ಗಾದೆಯನ್ನು ಸರಿಯಾದ ಸಂದರ್ಭದಲ್ಲಿ ಬಳಸಿದರೆ ಮಾತಿಗೆ ತೂಕ ಬರುತ್ತದೆ. ಸಂದರ್ಭ ತಪ್ಪಿದರೆ ಅದೇ ಮಾತು ನಗೆಪಾಟಲಾಗುತ್ತದೆ.", "ನಿಮ್ಮ ಮನೆಯ ಹಿರಿಯರಿಂದ ಹೊಸ ಗಾದೆಯೊಂದನ್ನು ಕೇಳಿ ಬನ್ನಿ. ಅದು ಯಾವಾಗ ಬಳಕೆಯಾಗುತ್ತದೆ ಎಂಬುದನ್ನೂ ಬರೆದುಕೊಳ್ಳಿ."] } ],
+    "quiz": [
+      { "q": "‘ಕೈ ಕೆಸರಾದರೆ ಬಾಯಿ ಮೊಸರು’ ಗಾದೆಯ ಅರ್ಥವೇನು?", "right": "ದುಡಿದರೆ ಫಲ ಸಿಗುತ್ತದೆ", "wrong": ["ಊಟಕ್ಕೆ ಮೊದಲು ಕೈ ತೊಳೆಯಬೇಕು", "ಮೊಸರು ಆರೋಗ್ಯಕ್ಕೆ ಒಳ್ಳೆಯದು"] },
+      { "q": "ದಿನವೂ ಒಂದು ರೂಪಾಯಿ ಉಳಿಸುವವರಿಗೆ ಯಾವ ಗಾದೆ ಹೊಂದುತ್ತದೆ?", "right": "ಹನಿ ಹನಿ ಕೂಡಿದರೆ ಹಳ್ಳ", "wrong": ["ಮಾತು ಬೆಳ್ಳಿ, ಮೌನ ಬಂಗಾರ", "ಕೈ ಕೆಸರಾದರೆ ಬಾಯಿ ಮೊಸರು"] },
+      { "q": "ಗಾದೆಗಳನ್ನು ರಚಿಸಿದವರು ಯಾರು?", "right": "ನಿರ್ದಿಷ್ಟವಾಗಿ ಗೊತ್ತಿಲ್ಲದ ಹಿರಿಯರು", "wrong": ["ಒಬ್ಬ ರಾಜ", "ಒಬ್ಬ ಕವಿ"] },
+      { "q": "‘ಮೌನ’ ಪದದ ವಿರುದ್ಧ ಪದ ಯಾವುದು?", "right": "ಮಾತು", "wrong": ["ಬಂಗಾರ", "ಜಾಣತನ"] },
+      { "q": "ಗಾದೆಯನ್ನು ಹೇಗೆ ಬಳಸಬೇಕು?", "right": "ಸರಿಯಾದ ಸಂದರ್ಭದಲ್ಲಿ", "wrong": ["ಪ್ರತಿ ಮಾತಿನಲ್ಲೂ", "ಬರೆಯುವಾಗ ಮಾತ್ರ"] } ] },
+  { "subject": "sanskrit", "title": "वृक्षाः मित्राणि", "summary": ["Trees are friends", "ಮರಗಳು ನಮ್ಮ ಮಿತ್ರರು"], "cover": "tree bird",
+    "pages": [
+      { "title": "दातारः", "art": "tree mango flower", "text": ["वृक्षाः अस्माकं मित्राणि सन्ति। ते अस्मभ्यं फलानि पुष्पाणि छायां च यच्छन्ति।", "ते स्वयम् आतपे तिष्ठन्ति, परन्तु अन्येभ्यः छायां यच्छन्ति।"] },
+      { "title": "खगानां गृहम्", "art": "bird*2 tree", "text": ["खगाः वृक्षेषु नीडानि रचयन्ति।", "श्रान्ताः पथिकाः वृक्षस्य अधः विश्रामं कुर्वन्ति।"] },
+      { "title": "अस्माकं वृक्षाः", "art": "boy sprout girl", "text": ["गते वर्षे अस्माकं कक्षायाः छात्राः दश वृक्षान् आरोपितवन्तः।", "छात्राः प्रतिदिनं तेभ्यः जलं यच्छन्ति। अद्य ते वृक्षाः उन्नताः सन्ति।"] } ],
+    "words": [["छाया", "shade", "ನೆರಳು"], ["आतपः", "sunshine, heat", "ಬಿಸಿಲು"], ["नीडम्", "nest", "ಗೂಡು"], ["पथिकः", "traveller", "ದಾರಿಹೋಕ"], ["श्रान्तः", "tired", "ದಣಿದ"], ["आरोपितवन्तः", "planted", "ನೆಟ್ಟರು"], ["उन्नतः", "tall", "ಎತ್ತರವಾದ"]],
+    "quiz": [
+      { "q": "वृक्षाः अस्मभ्यं किं यच्छन्ति?", "right": "फलानि छायां च", "wrong": ["धनं वस्त्रं च", "पुस्तकानि"] },
+      { "q": "खगाः वृक्षेषु कानि रचयन्ति?", "right": "नीडानि", "wrong": ["गृहाणि", "चित्राणि"] },
+      { "q": "के वृक्षस्य अधः विश्रामं कुर्वन्ति?", "right": "पथिकाः", "wrong": ["मत्स्याः", "मेघाः"] },
+      { "q": "छात्राः कति वृक्षान् आरोपितवन्तः?", "right": "दश", "wrong": ["पञ्च", "एकम्"] },
+      { "q": ["What does आतपः mean?", "आतपः ಎಂದರೆ ಏನು?"], "right": ["Sunshine", "ಬಿಸಿಲು"], "wrong": [["Shade", "ನೆರಳು"], ["Rain", "ಮಳೆ"]] } ] },
+  { "subject": "maths", "title": ["Squares and square roots", "ವರ್ಗ ಮತ್ತು ವರ್ಗಮೂಲ"], "summary": ["Numbers you can build into a square", "ಚೌಕವಾಗಿ ಜೋಡಿಸಬಹುದಾದ ಸಂಖ್ಯೆಗಳು"], "cover": "grid:4x4",
+    "pages": [
+      { "title": ["Building squares", "ಚೌಕ ಕಟ್ಟೋಣ"], "art": "grid:3x3 grid:4x4", "text": [["Nine tiles make a perfect square of 3 rows and 3 columns. So 3² = 3 × 3 = 9. Sixteen make a square of side 4.", "ಒಂಬತ್ತು ಹಂಚುಗಳನ್ನು 3 ಸಾಲು, 3 ಕಂಬಸಾಲಿನ ಚೌಕವಾಗಿ ಜೋಡಿಸಬಹುದು. ಹಾಗಾಗಿ 3² = 3 × 3 = 9. ಹದಿನಾರು ಹಂಚುಗಳಿಂದ ಬಾಹು 4 ಇರುವ ಚೌಕ."], ["Try with 12 tiles. You cannot. 12 is not a perfect square.", "12 ಹಂಚುಗಳಿಂದ ಪ್ರಯತ್ನಿಸಿ. ಸಾಧ್ಯವಿಲ್ಲ. 12 ಪೂರ್ಣ ವರ್ಗ ಸಂಖ್ಯೆಯಲ್ಲ."]] },
+      { "title": ["Going backwards", "ಹಿಂದಕ್ಕೆ ಹೋಗೋಣ"], "art": "'√25' '=' '5'", "text": [["A square room has an area of 25 square metres. How long is one side? We ask: which number times itself is 25? It is 5. We write √25 = 5.", "ಒಂದು ಚೌಕಾಕಾರದ ಕೋಣೆಯ ವಿಸ್ತೀರ್ಣ 25 ಚದರ ಮೀಟರ್. ಒಂದು ಬಾಹು ಎಷ್ಟು? ಯಾವ ಸಂಖ್ಯೆಯನ್ನು ಅದರಿಂದಲೇ ಗುಣಿಸಿದರೆ 25? ಅದು 5. ಇದನ್ನು √25 = 5 ಎಂದು ಬರೆಯುತ್ತೇವೆ."], ["Squaring and taking the square root undo each other.", "ವರ್ಗ ಮಾಡುವುದು ಮತ್ತು ವರ್ಗಮೂಲ ತೆಗೆಯುವುದು ಒಂದಕ್ಕೊಂದು ವಿರುದ್ಧ ಕ್ರಿಯೆಗಳು."]] },
+      { "title": ["A hidden pattern", "ಅಡಗಿದ ವಿನ್ಯಾಸ"], "art": "'1+3+5+7' '=' '16'", "text": [["Add odd numbers in order: 1 = 1², 1 + 3 = 4 = 2², 1 + 3 + 5 = 9 = 3², 1 + 3 + 5 + 7 = 16 = 4².", "ಬೆಸ ಸಂಖ್ಯೆಗಳನ್ನು ಕ್ರಮವಾಗಿ ಕೂಡಿ: 1 = 1², 1 + 3 = 4 = 2², 1 + 3 + 5 = 9 = 3², 1 + 3 + 5 + 7 = 16 = 4²."], ["Each new odd number adds an L-shaped border that makes the square one size bigger. Draw it and see!", "ಪ್ರತಿ ಹೊಸ ಬೆಸ ಸಂಖ್ಯೆಯು L ಆಕಾರದ ಅಂಚನ್ನು ಸೇರಿಸಿ ಚೌಕವನ್ನು ಒಂದು ಅಳತೆ ದೊಡ್ಡದು ಮಾಡುತ್ತದೆ. ಬರೆದು ನೋಡಿ!"]] } ],
+    "quiz": [
+      { "q": "7² = ?", "right": "49", "wrong": ["14", "72"], "why": "7 × 7 = 49" },
+      { "q": "√81 = ?", "right": "9", "wrong": ["8", "40.5"], "why": "9 × 9 = 81" },
+      { "q": ["Which is a perfect square?", "ಯಾವುದು ಪೂರ್ಣ ವರ್ಗ ಸಂಖ್ಯೆ?"], "right": "64", "wrong": ["50", "72"], "why": "8 × 8 = 64" },
+      { "q": ["A square field has an area of 144 m². What is its side?", "ಚೌಕಾಕಾರದ ಹೊಲದ ವಿಸ್ತೀರ್ಣ 144 ಮೀ². ಅದರ ಬಾಹು ಎಷ್ಟು?"], "right": ["12 m", "12 ಮೀ"], "wrong": [["36 m", "36 ಮೀ"], ["72 m", "72 ಮೀ"]], "why": "12 × 12 = 144" },
+      { "q": "1 + 3 + 5 + 7 + 9 = ?", "right": "25", "wrong": ["20", "36"], "why": ["The first five odd numbers add up to 5².", "ಮೊದಲ ಐದು ಬೆಸ ಸಂಖ್ಯೆಗಳ ಮೊತ್ತ 5²."] } ] },
+  { "subject": "science", "title": ["Friction: friend and enemy", "ಘರ್ಷಣೆ: ಮಿತ್ರ ಮತ್ತು ಶತ್ರು"], "summary": ["The force that lets you walk", "ನಡೆಯಲು ನೆರವಾಗುವ ಬಲ"], "cover": "wheel stone",
+    "pages": [
+      { "title": ["What is friction?", "ಘರ್ಷಣೆ ಎಂದರೇನು?"], "art": "ball stone", "text": [["Roll a ball on the ground. Nobody touches it, yet it slows down and stops. The force that acts between two touching surfaces and works against sliding is friction.", "ನೆಲದ ಮೇಲೆ ಚೆಂಡು ಉರುಳಿಸಿ. ಯಾರೂ ಮುಟ್ಟದಿದ್ದರೂ ಅದು ನಿಧಾನವಾಗಿ ನಿಲ್ಲುತ್ತದೆ. ಸ್ಪರ್ಶಿಸುವ ಎರಡು ಮೇಲ್ಮೈಗಳ ನಡುವೆ ಚಲನೆಯನ್ನು ವಿರೋಧಿಸುವ ಬಲವೇ ಘರ್ಷಣೆ."], ["Even a smooth surface has tiny bumps. The bumps of the two surfaces lock into each other. Rough surfaces lock more, so friction is greater.", "ನುಣುಪಾದ ಮೇಲ್ಮೈಯಲ್ಲೂ ಸಣ್ಣ ಉಬ್ಬು ತಗ್ಗುಗಳಿರುತ್ತವೆ. ಎರಡೂ ಮೇಲ್ಮೈಗಳ ಉಬ್ಬುಗಳು ಒಂದಕ್ಕೊಂದು ಸಿಕ್ಕಿಕೊಳ್ಳುತ್ತವೆ. ಒರಟು ಮೇಲ್ಮೈಯಲ್ಲಿ ಘರ್ಷಣೆ ಹೆಚ್ಚು."]] },
+      { "title": ["Friend", "ಮಿತ್ರ"], "art": "boy bus pencil", "text": [["Without friction your foot would slip at every step. Brakes would not stop a bus. A pencil would not write.", "ಘರ್ಷಣೆ ಇಲ್ಲದಿದ್ದರೆ ಪ್ರತಿ ಹೆಜ್ಜೆಗೂ ಕಾಲು ಜಾರುತ್ತಿತ್ತು. ಬ್ರೇಕ್ ಹಾಕಿದರೂ ಬಸ್ಸು ನಿಲ್ಲುತ್ತಿರಲಿಲ್ಲ. ಪೆನ್ಸಿಲ್ ಬರೆಯುತ್ತಿರಲಿಲ್ಲ."], ["That is why shoes and tyres have grooves: to increase friction.", "ಅದಕ್ಕಾಗಿಯೇ ಚಪ್ಪಲಿ ಮತ್ತು ಟೈರುಗಳಲ್ಲಿ ಗೆರೆಗಳಿರುತ್ತವೆ: ಘರ್ಷಣೆ ಹೆಚ್ಚಿಸಲು."]] },
+      { "title": ["Enemy", "ಶತ್ರು"], "art": "wheel drop", "text": [["Friction also wears out machine parts and makes them hot. Oil fills the tiny gaps so that the surfaces slide more easily.", "ಘರ್ಷಣೆ ಯಂತ್ರದ ಭಾಗಗಳನ್ನು ಸವೆಸುತ್ತದೆ, ಬಿಸಿ ಮಾಡುತ್ತದೆ. ಎಣ್ಣೆ ಹಾಕಿದರೆ ಸಣ್ಣ ತಗ್ಗುಗಳು ತುಂಬಿ ಮೇಲ್ಮೈಗಳು ಸುಲಭವಾಗಿ ಜಾರುತ್ತವೆ."], ["Rolling makes less friction than sliding. So we put wheels under heavy loads.", "ಜಾರುವುದಕ್ಕಿಂತ ಉರುಳುವಾಗ ಘರ್ಷಣೆ ಕಡಿಮೆ. ಆದ್ದರಿಂದ ಭಾರವಾದ ವಸ್ತುಗಳಿಗೆ ಚಕ್ರ ಜೋಡಿಸುತ್ತೇವೆ."]] } ],
+    "quiz": [
+      { "q": ["In which direction does friction act?", "ಘರ್ಷಣೆ ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ?"], "right": ["Against the sliding", "ಜಾರುವಿಕೆಗೆ ವಿರುದ್ಧವಾಗಿ"], "wrong": [["Along with the sliding", "ಜಾರುವ ದಿಕ್ಕಿನಲ್ಲೇ"], ["Always upwards", "ಯಾವಾಗಲೂ ಮೇಲಕ್ಕೆ"]] },
+      { "q": ["Which floor has the least friction?", "ಯಾವ ನೆಲದಲ್ಲಿ ಘರ್ಷಣೆ ಅತಿ ಕಡಿಮೆ?"], "right": ["Wet, polished tiles", "ಒದ್ದೆಯಾದ ನುಣುಪು ಹಂಚು"], "wrong": [["A mud path", "ಮಣ್ಣಿನ ದಾರಿ"], ["A coir mat", "ನಾರಿನ ಚಾಪೆ"]] },
+      { "q": ["Why do tyres have grooves?", "ಟೈರುಗಳಲ್ಲಿ ಗೆರೆಗಳು ಏಕೆ?"], "right": ["To grip the road better", "ರಸ್ತೆಯನ್ನು ಹಿಡಿಯಲು"], "wrong": [["To look good", "ಚೆನ್ನಾಗಿ ಕಾಣಲು"], ["To make them lighter", "ಹಗುರಾಗಲು"]] },
+      { "q": ["Why do we oil a door hinge?", "ಬಾಗಿಲಿನ ತಿರುಗಣಿಗೆ ಎಣ್ಣೆ ಏಕೆ ಹಾಕುತ್ತೇವೆ?"], "right": ["To reduce friction", "ಘರ್ಷಣೆ ಕಡಿಮೆ ಮಾಡಲು"], "wrong": [["To increase friction", "ಘರ್ಷಣೆ ಹೆಚ್ಚಿಸಲು"], ["To clean it", "ಸ್ವಚ್ಛ ಮಾಡಲು"]] },
+      { "q": ["A heavy box is easier to move on rollers because ...", "ಭಾರವಾದ ಪೆಟ್ಟಿಗೆಯನ್ನು ಉರುಳೆಗಳ ಮೇಲೆ ತಳ್ಳುವುದು ಸುಲಭ, ಏಕೆಂದರೆ ..."], "right": ["rolling friction is less than sliding friction", "ಉರುಳುವ ಘರ್ಷಣೆ ಜಾರುವ ಘರ್ಷಣೆಗಿಂತ ಕಡಿಮೆ"], "wrong": [["the box becomes lighter", "ಪೆಟ್ಟಿಗೆ ಹಗುರಾಗುತ್ತದೆ"], ["there is no friction at all", "ಘರ್ಷಣೆಯೇ ಇರುವುದಿಲ್ಲ"]] } ] },
+  { "subject": "social", "title": ["Our grama panchayat", "ನಮ್ಮ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ"], "summary": ["The government closest to home", "ಮನೆಗೆ ಅತಿ ಹತ್ತಿರದ ಸರ್ಕಾರ"], "cover": "people house",
+    "pages": [
+      { "title": ["Who runs a village?", "ಹಳ್ಳಿಯನ್ನು ನಡೆಸುವವರು ಯಾರು?"], "art": "people house", "text": [["Street lights, drinking water, drains, birth certificates: in a village these are the work of the grama panchayat.", "ಬೀದಿ ದೀಪ, ಕುಡಿಯುವ ನೀರು, ಚರಂಡಿ, ಜನನ ಪ್ರಮಾಣಪತ್ರ: ಹಳ್ಳಿಯಲ್ಲಿ ಇವೆಲ್ಲ ಗ್ರಾಮ ಪಂಚಾಯಿತಿಯ ಕೆಲಸ."], ["Its members are elected by the voters of the village for five years. The members choose a president, called the adhyaksha.", "ಇದರ ಸದಸ್ಯರನ್ನು ಊರಿನ ಮತದಾರರು ಐದು ವರ್ಷಕ್ಕೆ ಆರಿಸುತ್ತಾರೆ. ಸದಸ್ಯರು ತಮ್ಮಲ್ಲಿ ಒಬ್ಬರನ್ನು ಅಧ್ಯಕ್ಷರನ್ನಾಗಿ ಆರಿಸುತ್ತಾರೆ."]] },
+      { "title": ["The grama sabha", "ಗ್ರಾಮ ಸಭೆ"], "art": "people*2 tree", "text": [["The grama sabha is a meeting of all the voters of the village. Here people can ask how money was spent and say what the village needs.", "ಗ್ರಾಮ ಸಭೆ ಎಂದರೆ ಊರಿನ ಎಲ್ಲಾ ಮತದಾರರ ಸಭೆ. ಇಲ್ಲಿ ಹಣ ಹೇಗೆ ಖರ್ಚಾಯಿತು ಎಂದು ಜನ ಕೇಳಬಹುದು, ಊರಿಗೆ ಏನು ಬೇಕು ಎಂದು ಹೇಳಬಹುದು."], ["Some seats are reserved for women, Scheduled Castes and Scheduled Tribes, so that every group is heard. In Karnataka half of the seats are for women.", "ಎಲ್ಲರ ಧ್ವನಿ ಕೇಳಬೇಕೆಂದು ಮಹಿಳೆಯರಿಗೆ, ಪರಿಶಿಷ್ಟ ಜಾತಿ ಮತ್ತು ಪರಿಶಿಷ್ಟ ಪಂಗಡದವರಿಗೆ ಸ್ಥಾನಗಳನ್ನು ಮೀಸಲಿಡಲಾಗಿದೆ. ಕರ್ನಾಟಕದಲ್ಲಿ ಅರ್ಧದಷ್ಟು ಸ್ಥಾನ ಮಹಿಳೆಯರಿಗೆ."]] },
+      { "title": ["Your turn", "ನಿಮ್ಮ ಸರದಿ"], "art": "letter girl", "text": [["You cannot vote until you are 18, but you can still speak up. Children in many villages write to the panchayat about roads, toilets and playgrounds.", "18 ವರ್ಷ ಆಗುವವರೆಗೆ ಮತ ಹಾಕುವಂತಿಲ್ಲ, ಆದರೆ ಮಾತನಾಡಬಹುದು. ರಸ್ತೆ, ಶೌಚಾಲಯ, ಆಟದ ಮೈದಾನದ ಬಗ್ಗೆ ಅನೇಕ ಊರುಗಳ ಮಕ್ಕಳು ಪಂಚಾಯಿತಿಗೆ ಪತ್ರ ಬರೆಯುತ್ತಾರೆ."], ["Write one problem of your village in three sentences: what it is, whom it hurts and what could be done.", "ನಿಮ್ಮೂರಿನ ಒಂದು ಸಮಸ್ಯೆಯನ್ನು ಮೂರು ವಾಕ್ಯಗಳಲ್ಲಿ ಬರೆಯಿರಿ: ಸಮಸ್ಯೆ ಏನು, ಯಾರಿಗೆ ತೊಂದರೆ, ಏನು ಮಾಡಬಹುದು."]] } ],
+    "quiz": [
+      { "q": ["For how many years are panchayat members elected?", "ಪಂಚಾಯಿತಿ ಸದಸ್ಯರನ್ನು ಎಷ್ಟು ವರ್ಷಕ್ಕೆ ಆರಿಸುತ್ತಾರೆ?"], "right": ["Five", "ಐದು"], "wrong": [["Two", "ಎರಡು"], ["Ten", "ಹತ್ತು"]] },
+      { "q": ["Who can take part in the grama sabha?", "ಗ್ರಾಮ ಸಭೆಯಲ್ಲಿ ಯಾರು ಭಾಗವಹಿಸಬಹುದು?"], "right": ["All the voters of the village", "ಊರಿನ ಎಲ್ಲಾ ಮತದಾರರು"], "wrong": [["Only the president", "ಅಧ್ಯಕ್ಷರು ಮಾತ್ರ"], ["Only officers", "ಅಧಿಕಾರಿಗಳು ಮಾತ್ರ"]] },
+      { "q": ["Which of these is a job of the grama panchayat?", "ಇವುಗಳಲ್ಲಿ ಗ್ರಾಮ ಪಂಚಾಯಿತಿಯ ಕೆಲಸ ಯಾವುದು?"], "right": ["Village drinking water", "ಊರಿನ ಕುಡಿಯುವ ನೀರು"], "wrong": [["Printing money", "ನೋಟು ಮುದ್ರಿಸುವುದು"], ["The army", "ಸೈನ್ಯ"]] },
+      { "q": ["Why are some seats reserved?", "ಕೆಲವು ಸ್ಥಾನಗಳನ್ನು ಏಕೆ ಮೀಸಲಿಡಲಾಗಿದೆ?"], "right": ["So that every group is heard", "ಎಲ್ಲರ ಧ್ವನಿ ಕೇಳಲು"], "wrong": [["To save money", "ಹಣ ಉಳಿಸಲು"], ["To finish meetings early", "ಸಭೆ ಬೇಗ ಮುಗಿಸಲು"]] },
+      { "q": ["At what age can an Indian citizen vote?", "ಭಾರತದ ನಾಗರಿಕರು ಯಾವ ವಯಸ್ಸಿನಲ್ಲಿ ಮತ ಹಾಕಬಹುದು?"], "right": "18", "wrong": ["16", "21"] } ] }
+] }

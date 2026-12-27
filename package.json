@@ -1,19 +1,18 @@
 {
   "name": "pustaka",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Offline-first bilingual digital library for government schools",
+  "description": "A digital library for government schools, Classes 1 to 10, that also works without internet",
   "type": "module",
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "node scripts/dev.js",
+    "start": "npm run build && node server/index.js",
+    "serve": "node server/index.js",
     "build": "vite build --config web/vite.config.js",
-    "start": "node server/index.js",
-    "demo": "npm run build && node server/index.js --demo",
-    "seed:demo": "node server/seed-cli.js --demo",
-    "reset": "node server/seed-cli.js --reset",
+    "dev": "node scripts/dev.js",
+    "reset": "node server/clear.js",
     "test": "node --test \"tests/unit/*.test.js\" \"tests/server/*.test.js\"",
     "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.js\""
   },
@@ -22,18 +21,19 @@
     "aws4fetch": "^1.0.20",
     "bcryptjs": "^3.0.3",
     "compression": "^1.8.2",
-    "cookie-parser": "^1.4.7",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
-    "fflate": "^0.8.4",
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
     "pg": "^8.23.1",
+    "ws": "^8.23.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@fontsource-variable/anek-devanagari": "^6.0.0",
     "@fontsource-variable/anek-kannada": "^6.0.0",
+    "@fontsource/baloo-2": "^6.0.1",
     "@fontsource/baloo-tamma-2": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",

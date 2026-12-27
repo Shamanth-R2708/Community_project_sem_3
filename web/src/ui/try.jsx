@@ -28,7 +28,7 @@ function FractionBar({ parts: p0 = 4, taken: t0 = 1 }) {
   const w = 300 / parts;
   return (
     <>
-      <svg viewBox="0 0 304 60" className="w-full max-w-lg" role="img" aria-label={`${taken}/${parts}`}>
+      <svg viewBox="0 0 304 60" className="bg-[#eef3fb] rounded-lg w-full max-w-lg" role="img" aria-label={`${taken}/${parts}`}>
         {Array.from({ length: parts }, (_, i) => <rect key={i} x={2 + i * w} y="4" width={w} height="52" fill={i < taken ? Y : '#fff'} stroke={K} strokeWidth="2.5" onClick={() => setTaken(i + 1 === taken ? i : i + 1)} className="cursor-pointer" />)}
       </svg>
       <div className="flex flex-wrap gap-x-8 gap-y-2 mt-3">
@@ -46,7 +46,7 @@ function AreaGrid({ length: l0 = 5, breadth: b0 = 4 }) {
   const [b, setB] = useState(b0);
   return (
     <>
-      <svg viewBox="-4 -4 368 188" className="w-full max-w-md" role="img" aria-label={`${l} × ${b}`}>
+      <svg viewBox="-4 -4 368 188" className="bg-[#eef3fb] rounded-lg w-full max-w-md" role="img" aria-label={`${l} × ${b}`}>
         {Array.from({ length: l * b }, (_, i) => <rect key={i} x={(i % l) * 30} y={Math.floor(i / l) * 30} width="30" height="30" fill={Y} stroke={K} strokeWidth="1.5" />)}
         <rect width={l * 30} height={b * 30} fill="none" stroke={R} strokeWidth="5" />
       </svg>
@@ -67,7 +67,7 @@ function RatioMixer({ syrup: s0 = 1, water: w0 = 3 }) {
   const cup = (x, fill, k) => <path key={k} d={`M${x} 6h22l-3 28h-16z`} fill={fill} stroke={K} strokeWidth="2" strokeLinejoin="round" />;
   return (
     <>
-      <svg viewBox="0 0 330 82" className="w-full max-w-lg" role="img" aria-label={`${s} : ${w}`}>
+      <svg viewBox="0 0 330 82" className="bg-[#eef3fb] rounded-lg w-full max-w-lg" role="img" aria-label={`${s} : ${w}`}>
         {Array.from({ length: s }, (_, i) => cup(4 + i * 27, Y, i))}
         <g transform="translate(0 42)">{Array.from({ length: w }, (_, i) => cup(4 + i * 27, B, i))}</g>
       </svg>
@@ -89,7 +89,7 @@ function NumberLine({ start: s0 = -4, move: m0 = 3 }) {
   const minus = (n) => String(n).replace('-', '−');
   return (
     <>
-      <svg viewBox="0 0 340 86" className="w-full max-w-2xl" role="img" aria-label={`${a} + ${m} = ${end}`}>
+      <svg viewBox="0 0 340 86" className="bg-[#eef3fb] rounded-lg w-full max-w-2xl" role="img" aria-label={`${a} + ${m} = ${end}`}>
         <path d="M6 58H334" stroke={K} strokeWidth="2.5" />
         {Array.from({ length: 21 }, (_, i) => i - 10).map((n) => (
           <g key={n}><path d={`M${x(n)} 53v10`} stroke={K} strokeWidth={n ? 1.5 : 3} />
@@ -117,7 +117,7 @@ function Magnets() {
   ));
   return (
     <>
-      <svg viewBox="0 0 340 60" className="w-full max-w-lg" role="img" aria-label={t(pull ? 'try.attract' : 'try.repel')}>
+      <svg viewBox="0 0 340 60" className="bg-[#eef3fb] rounded-lg w-full max-w-lg" role="img" aria-label={t(pull ? 'try.attract' : 'try.repel')}>
         <g style={{ transform: `translate(${pull ? 68 : 22}px, 12px)`, transition: 'transform .5s' }}>{bar(flip[0])}</g>
         <g style={{ transform: `translate(${pull ? 171 : 217}px, 12px)`, transition: 'transform .5s' }}>{bar(flip[1])}</g>
       </svg>

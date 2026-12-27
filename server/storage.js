@@ -1,5 +1,5 @@
 import { createReadStream } from 'node:fs';
-import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 
@@ -8,9 +8,7 @@ import { Readable } from 'node:stream';
 const SAFE = /^[A-Za-z0-9_-]{1,80}$/;
 const check = (id) => { if (!SAFE.test(id)) throw new Error('bad file id'); return id; };
 
-export function makeStorage(config) {
-  return config.s3 ? s3Storage(config.s3) : diskStorage(join(config.dataDir, 'files'));
-}
+export const makeStorage = (config) => (config.s3 ? s3Storage(config.s3) : diskStorage(join(config.dataDir, 'files')));
 
 function diskStorage(dir) {
   const ready = mkdir(dir, { recursive: true });
@@ -23,6 +21,18 @@ function diskStorage(dir) {
     },
     read: (id) => readFile(join(dir, check(id))),
     stream: async (id, range) => createReadStream(join(dir, check(id)), range),
+    remove: (id) => rm(join(dir, check(id)), { force: true, maxRetries: 5, retryDelay: 100 }),
+  };
+}
+
+/** For the simulation: nothing it does ever touches the disk. */
+export function memoryStorage() {
+  const all = new Map();
+  return {
+    put: async (id, bytes) => { all.set(check(id), bytes); },
+    read: async (id) => all.get(id),
+    stream: async (id, range) => Readable.from([range ? all.get(id).subarray(range.start, range.end + 1) : all.get(id)]),
+    remove: async (id) => { all.delete(id); },
   };
 }
 
@@ -40,15 +50,21 @@ function s3Storage({ endpoint, bucket, accessKeyId, secretAccessKey, region }) {
     read: async (id) => Buffer.from(await (await call(id)).arrayBuffer()),
     stream: async (id, range) =>
       Readable.fromWeb((await call(id, range ? { headers: { range: `bytes=${range.start}-${range.end}` } } : undefined)).body),
+    remove: async (id) => { await call(id, { method: 'DELETE' }); },
   };
 }
 
+const VIDEO_BRANDS = ['isom', 'iso2', 'iso4', 'iso5', 'iso6', 'mp41', 'mp42', 'avc1', 'M4V ', 'MSNV', 'dash', '3gp4', '3gp5', '3gp6', 'mmp4'];
 /** What the bytes really are, whatever the file was called. */
 export function sniff(b) {
   const at = (o, s) => b.subarray(o, o + s.length).toString('latin1') === s;
   if (at(0, '%PDF-')) return 'application/pdf';
-  if (at(4, 'ftyp')) return 'video/mp4';
-  if (at(0, 'ID3') || (b[0] === 0xff && (b[1] & 0xe6) === 0xe2)) return 'audio/mpeg';
+  if (at(0, '\x89PNG\r\n\x1a\n')) return 'image/png';
+  if (at(0, '\xff\xd8\xff')) return 'image/jpeg';
+  if (at(0, 'GIF87a') || at(0, 'GIF89a')) return 'image/gif';
   if (at(0, 'RIFF') && at(8, 'WEBP')) return 'image/webp';
+  // iPhone photos (HEIC) use the same container as MP4, so look at the brand.
+  if (at(4, 'ftyp') && VIDEO_BRANDS.includes(b.subarray(8, 12).toString('latin1'))) return 'video/mp4';
+  if (at(0, '\x1a\x45\xdf\xa3') && b.subarray(0, 64).includes('webm')) return 'video/webm';
   return null;
 }

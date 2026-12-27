@@ -28,10 +28,10 @@ export default {
     },
   },
   quiz: [
-    ask('q1', t('Which is the smallest?', 'ಯಾವುದು ಅತಿ ಚಿಕ್ಕದು?'), same('−2', '0', '−9', '4'), 2, t('−9 is furthest to the left on the number line.', 'ಸಂಖ್ಯಾರೇಖೆಯಲ್ಲಿ −9 ಅತಿ ಎಡಕ್ಕಿದೆ.')),
-    ask('q2', t('−6 + 4 = ?', '−6 + 4 = ?'), same('−10', '−2', '2', '10'), 1, t('Start at −6 and move 4 steps right to −2.', '−6 ರಿಂದ 4 ಹೆಜ್ಜೆ ಬಲಕ್ಕೆ ಹೋದರೆ −2.')),
-    ask('q3', t('3 − 7 = ?', '3 − 7 = ?'), same('4', '−4', '−10', '10'), 1, t('3 + (−7) = −4.', '3 + (−7) = −4.')),
-    ask('q4', t('5 − (−2) = ?', '5 − (−2) = ?'), same('3', '−3', '7', '−7'), 2, t('Subtracting −2 is the same as adding 2.', '−2 ಅನ್ನು ಕಳೆಯುವುದೂ 2 ಅನ್ನು ಕೂಡುವುದೂ ಒಂದೇ.')),
+    ask('q1', t('Which is the smallest?', 'ಯಾವುದು ಅತಿ ಚಿಕ್ಕದು?'), same('−2', '4', '−9'), 2, t('−9 is furthest to the left on the number line.', 'ಸಂಖ್ಯಾರೇಖೆಯಲ್ಲಿ −9 ಅತಿ ಎಡಕ್ಕಿದೆ.')),
+    ask('q2', t('−6 + 4 = ?', '−6 + 4 = ?'), same('−10', '−2', '2'), 1, t('Start at −6 and move 4 steps right to −2.', '−6 ರಿಂದ 4 ಹೆಜ್ಜೆ ಬಲಕ್ಕೆ ಹೋದರೆ −2.')),
+    ask('q3', t('3 − 7 = ?', '3 − 7 = ?'), same('4', '−4', '−10'), 1, t('3 + (−7) = −4.', '3 + (−7) = −4.')),
+    ask('q4', t('5 − (−2) = ?', '5 − (−2) = ?'), same('3', '−7', '7'), 2, t('Subtracting −2 is the same as adding 2.', '−2 ಅನ್ನು ಕಳೆಯುವುದೂ 2 ಅನ್ನು ಕೂಡುವುದೂ ಒಂದೇ.')),
     ask('q5', t('The temperature in a cold place was −3 °C and fell by 5 degrees. What is it now?', 'ಒಂದು ತಂಪು ಪ್ರದೇಶದ ಉಷ್ಣತೆ −3 °C ಇತ್ತು. ಅದು 5 ಡಿಗ್ರಿ ಇಳಿಯಿತು. ಈಗ ಎಷ್ಟು?'), same('2 °C', '−2 °C', '−8 °C'), 2, t('Falling means moving left: −3 − 5 = −8.', 'ಇಳಿಯುವುದು ಎಂದರೆ ಎಡಕ್ಕೆ: −3 − 5 = −8.')),
   ],
 };

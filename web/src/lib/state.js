@@ -3,16 +3,23 @@ import { useSyncExternalStore, useRef } from 'react';
 let state = {
   ready: false,
   online: navigator.onLine,
+  /** { token, user, fileKey, syncToken } for this window */
+  me: null,
   user: null,
-  /** Signed in on this device, but the server wants the PIN again. */
-  stale: false,
+  /** Opened with no network; the server has not agreed to it yet. */
   catalog: null,
-  /** id -> { version, bytes } for everything kept on this device */
+  /** id -> { version, bytes } for what somebody chose to keep on this device */
   saved: {},
-  /** the child's work: attempts, reading, stamps, assignments */
+  /** the child's work: attempts, reading, stamps */
   record: null,
   pending: 0,
+  /** requests waiting for a teacher */
+  requests: 0,
+  /** goes up when students, requests or results change */
+  people: 0,
   toast: null,
+  /** shown on the login page, for instance after a full reset */
+  notice: null,
   update: null,
 };
 const listeners = new Set();
@@ -34,8 +41,8 @@ export function useApp(select) {
 }
 
 let timer;
-export function toast(message, kind = 'ok') {
+export function toast(message, { kind = 'ok', href } = {}) {
   clearTimeout(timer);
-  set({ toast: { message, kind } });
-  timer = setTimeout(() => set({ toast: null }), 5000);
+  set({ toast: { message, kind, href, n: Date.now() } });
+  timer = setTimeout(() => set({ toast: null }), 6000);
 }

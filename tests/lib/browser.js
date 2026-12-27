@@ -5,15 +5,17 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-if (!existsSync('web/dist/index.html')) throw new Error('Run "npm run build" first: these tests use the built app.');
+if (!existsSync(join(process.env.WEB_DIST || 'web/dist', 'index.html'))) throw new Error('Run "npm run build" first: these tests use the built app.');
+export const FILES = { pdf: 'content/media/fractions-worksheet.pdf', video: 'content/media/fractions.mp4', image: 'web/public/icon-512.png' };
 
 /** A real server process, so that a test can really switch it off. */
-export async function makeServer(port, args = ['--demo']) {
+export async function makeServer(port) {
   const dir = mkdtempSync(join(tmpdir(), 'pustaka-'));
-  let child;
   const url = `http://localhost:${port}`;
+  let child;
   const on = async () => {
-    child = spawn(process.execPath, ['server/index.js', ...args], { env: { ...process.env, PORT: String(port), DATA_DIR: dir, ADMIN_USERNAME: 'office', ADMIN_PASSWORD: 'office-password' }, stdio: ['ignore', 'ignore', 'pipe'] });
+    if (child && child.exitCode === null && !child.signalCode) return;
+    child = spawn(process.execPath, ['server/index.js'], { env: { ...process.env, PORT: String(port), DATA_DIR: dir }, stdio: ['ignore', 'ignore', 'pipe'] });
     let log = '';
     child.stderr.on('data', (d) => { log += d; });
     for (let i = 0; i < 240; i++) {
@@ -30,52 +32,66 @@ export async function makeServer(port, args = ['--demo']) {
 }
 
 export const launch = () => chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
+export const device = (browser, url, opts = {}) => browser.newContext({ viewport: { width: 1366, height: 768 }, colorScheme: 'light', baseURL: url, ...opts });
 
-export const PIN = ['Mango', 'Fish', 'Kite', 'Drum'];
-/** One device: its own storage, its own service worker. Collects page errors. */
-export async function device(browser, url, { lang = 'en', ...opts } = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 800 }, baseURL: url, ...opts });
-  await context.addInitScript((l) => { if (!localStorage.getItem('lang')) localStorage.setItem('lang', l); }, lang);
+const people = {
+  teacher: { name: 'Meera Rao', username: 'meera', password: 'teacher-pass', code: 'MEERA5' },
+  student: { name: 'Asha Gowda', username: 'asha', password: 'kite', code: 'meera5', grade: '5' },
+};
+/** One window of a browser: a teacher or a student sits at it. */
+export async function windowOf(context, role) {
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  const button = (name) => page.getByRole('button', { name, exact: true });
+  const at = (name) => page.locator(`[data-sim=${name}]`);
+  const me = people[role];
   return {
-    context, page, errors, button,
-    installed: () => page.evaluate(() => navigator.serviceWorker.ready.then(() => true)),
-    async student(name, { code = 'KERE5A', pin = PIN } = {}) {
-      await page.goto('/sign-in');
-      await page.getByRole('button', { name }).or(page.getByLabel('Class code')).first().waitFor();
-      if (await page.getByLabel('Class code').isVisible()) { await page.getByLabel('Class code').fill(code); await button('Next').click(); }
-      await page.getByRole('button', { name }).click();
-      for (const p of pin) await button(p).click();
+    page, errors, at, me,
+    see: (name) => at(name).first().waitFor(),
+    async join(more = {}) {
+      const p = { ...me, ...more };
+      await page.goto('/');
+      await at(`role-${role}`).click(); await at('join').click();
+      for (const k of ['name', 'username', 'password', 'code']) await page.locator(`[name=${k}]`).fill(p[k]);
+      if (p.grade) await page.locator('[name=grade]').selectOption(p.grade);
+      await at('submit').click();
     },
-    /** How much of the children's work on this device has not been sent. */
-    waiting: () => page.evaluate(() => new Promise((r) => {
-      const q = indexedDB.open('pustaka');
-      q.onsuccess = () => { const c = q.result.transaction('outbox').objectStore('outbox').count(); c.onsuccess = () => { q.result.close(); r(c.result); }; };
-    })),
-    /** Waits until all of it is sent. Asks again from here: waitForFunction takes a promise for a yes. */
-    async sent(limit = 30000) {
-      for (const end = Date.now() + limit; await this.waiting(); await new Promise((r) => setTimeout(r, 200))) if (Date.now() > end) throw new Error('work is still waiting to be sent');
+    async logIn(more = {}) {
+      const p = { ...me, ...more };
+      await page.goto('/');
+      await at(`role-${role}`).click();
+      await page.locator('[name=username]').fill(p.username); await page.locator('[name=password]').fill(p.password);
+      await at('submit').click();
     },
-    async staff(username, password = 'pustaka-demo') {
-      await page.goto('/sign-in');
-      await button('Teacher or office').click();
-      await page.getByLabel('Username').fill(username);
-      await page.getByLabel('Password').fill(password);
-      await page.locator('form').getByRole('button').click();
+    async logOut() { await page.goto('/account'); await page.getByRole('button', { name: 'Log out' }).click(); await at('submit').waitFor(); },
+    async upload({ grade = '5', subject = 'maths', title, file = FILES.pdf }) {
+      await page.goto('/upload');
+      await page.locator('[name=grade]').selectOption(grade); await page.locator('[name=subject]').selectOption(subject);
+      await page.getByLabel('Document name').fill(title);
+      await page.locator('input[type=file]').setInputFiles(file);
     },
-    /** Answers the quiz on screen; `right` says which questions to get right. */
-    async quiz(answers, right = () => true) {
-      for (let i = 0; i < answers.length; i++) {
-        const options = page.locator('form label');
-        const good = page.locator('form label', { has: page.getByText(answers[i], { exact: true }) });
-        if (right(i)) await good.click(); else await options.filter({ hasNotText: answers[i] }).first().click();
-        await button('Check my answer').click();
-        await button(i + 1 < answers.length ? 'Next question' : 'See how I did').click();
+    async writeQuiz(questions) {
+      for (const [i, [ask, ...choices]] of questions.entries()) {
+        await page.locator(`[name=q${i + 1}]`).fill(ask);
+        for (const j of [0, 1, 2]) await page.locator(`[name=q${i + 1}${'abc'[j]}]`).fill(choices[j]);
+        await page.locator('li').filter({ has: page.locator(`[name=q${i + 1}]`) }).getByRole('radio').first().check();
       }
     },
+    /** Chooses the same row for every question, then finishes. */
+    async takeQuiz(count) {
+      for (let i = 0; i < count; i++) { await at('option-0').click(); if (i < count - 1) await at('next').click(); }
+      await at('finish').click(); await at('score').waitFor();
+    },
   };
+}
+/** Meera has joined, and Asha is approved: where most tests begin. */
+export async function school(browser, url, opts) {
+  const context = await device(browser, url, opts);
+  const teacher = await windowOf(context, 'teacher'), student = await windowOf(context, 'student');
+  await teacher.join(); await teacher.see('my-code');
+  await student.join(); await student.see('pending');
+  await teacher.page.goto('/students'); await teacher.at('approve').click();
+  await student.see('admin');
+  return { context, teacher, student };
 }

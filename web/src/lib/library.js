@@ -1,8 +1,10 @@
-import { idb, getMeta, setMeta } from './db.js';
-import { get, set } from './state.js';
+import { idb, getMeta, setMeta, belongTo } from './db.js';
+import { get, set, toast } from './state.js';
 import { api, ApiError } from './api.js';
+import { BASE } from './env.js';
+import { say, inLang } from './i18n.js';
+import { SUBJECTS, subjectsFor } from '../../../shared/subjects.js';
 
-const scopeOf = (user) => user?.schoolId ?? 'public';
 const byId = (list, changes, gone) => {
   const m = new Map(list.map((x) => [x.id, x]));
   changes.forEach((x) => m.set(x.id, x));
@@ -11,41 +13,57 @@ const byId = (list, changes, gone) => {
 };
 
 export async function loadCatalog() {
-  const catalog = (await getMeta(`catalog:${scopeOf(get().user)}`)) ?? (await getMeta('catalog:public')) ?? null;
-  set({ catalog });
+  set({ catalog: (await getMeta('catalog')) ?? null });
   await refreshSaved();
 }
 
-// One at a time, and never skipped: the viewer may have changed since the last began.
+let cleared = () => {};
+/** What to do when the school turns out to have been reset. */
+export const onCleared = (f) => { cleared = f; };
+export async function checkEpoch() {
+  const { epoch } = await api('/health', { timeout: 6000 });
+  if (await belongTo(epoch)) { cleared(); return true; }
+  return false;
+}
+
+// One at a time, and never skipped: more may have changed since the last began.
 let line = Promise.resolve();
 export const syncCatalog = () => (line = line.then(run, run));
 async function run() {
-  const { user, stale } = get();
-  if (stale) return; // the server would answer as if we were a visitor
-  const scope = scopeOf(user);
-  const have = await getMeta(`catalog:${scope}`);
+  const { user } = get();
+  if (user?.status !== 'active') return;
+  const have = await getMeta('catalog');
   let d;
-  try { d = await api(`/catalog?since=${have?.cursor ?? 0}&scope=${encodeURIComponent(have?.scope ?? '')}`); } catch { return; }
-  if (d.scope !== scope) return; // signed in or out while this was on its way
-  const base = d.full || !have ? { chapters: [], resources: [], quizzes: [] } : have;
-  const next = {
-    scope, cursor: d.cursor, subjects: d.subjects, at: new Date().toISOString(),
-    chapters: byId(base.chapters, d.chapters, []),
-    resources: byId(base.resources, d.resources, d.removed.resources),
-    quizzes: byId(base.quizzes, d.quizzes, d.removed.quizzes),
-  };
-  await setMeta(`catalog:${scope}`, next);
-  if (scopeOf(get().user) === scope) set({ catalog: next });
-  for (const id of [...d.removed.resources, ...d.removed.quizzes]) await forget(id);
+  try { d = await api(`/catalog?since=${have?.cursor ?? 0}&epoch=${encodeURIComponent(have?.epoch ?? '')}`); } catch { return; }
+  if (get().user?.id !== user.id) return;
+  if (await belongTo(d.epoch)) { cleared(); return; }
+  const base = d.full || !have ? { books: [], quizzes: [], media: [] } : have;
+  const next = { epoch: d.epoch, cursor: d.cursor };
+  for (const k of ['books', 'quizzes', 'media']) next[k] = byId(base[k], d[k], d.removed[k] ?? []);
+  await setMeta('catalog', next);
+  set({ catalog: next });
+  if (have && !d.full) announce(have, next, user);
+  if (have) {
+    const live = new Set([...next.books, ...next.quizzes, ...next.media].map((x) => x.id));
+    for (const x of await (await idb).getAll('items')) if (!live.has(x.id)) await forget(x.id);
+  }
   await refreshSaved();
   // Bring saved copies up to date quietly.
-  for (const item of [...next.resources, ...next.quizzes]) {
+  for (const item of [...next.books, ...next.quizzes, ...next.media]) {
     const s = get().saved[item.id];
     if (s && s.version < item.version) await keep(item).catch(() => {});
   }
   // After an app update the PDF reader is a new file, so fetch that too.
-  if (!readerKept && next.resources.some((x) => x.kind === 'pdf' && get().saved[x.id])) {
-    readerKept = await keepReader().then(() => true, () => false);
+  if (!readerKept && next.books.some((x) => x.kind === 'pdf' && get().saved[x.id])) readerKept = await keepReader().then(() => true, () => false);
+}
+/** Names what somebody else has just added, with a way to open it. */
+function announce(before, after, user) {
+  for (const [kind, path] of [['books', (x) => `/book/${x.id}`], ['quizzes', (x) => `/quiz/${x.id}`], ['media', (x) => `/media/${x.id}`]]) {
+    const known = new Set(before[kind].map((x) => x.id));
+    const fresh = after[kind].filter((x) => !known.has(x.id) && x.authorId !== user.id).at(-1);
+    if (!fresh) continue;
+    const book = kind === 'books' ? fresh : after.books.find((b) => b.id === fresh.bookId);
+    if (book) toast(say(`live.${kind}`, { title: inLang(fresh.title), grade: book.grade, subject: inLang(SUBJECTS[book.subject]) }), { href: path(fresh) });
   }
 }
 let readerKept = false;
@@ -53,15 +71,14 @@ const keepReader = () => import('../ui/pdf-view.jsx').then((m) => m.warm());
 
 export async function refreshSaved() {
   const saved = {};
-  for (const x of await (await idb).getAll('items')) saved[x.id] = { version: x.version, bytes: x.size ?? 0 };
+  for (const x of await (await idb).getAll('items')) if (x.kept) saved[x.id] = { version: x.version, bytes: x.size ?? 0 };
   set({ saved });
 }
 
-const isQuiz = (item) => !item.kind;
-const pathOf = (item) => (isQuiz(item) ? `/quizzes/${item.id}` : `/resources/${item.id}`);
+const pathOf = (item) => (item.questions != null ? `/quizzes/${item.id}` : item.grade ? `/books/${item.id}` : `/media/${item.id}`);
 
 /** Puts one item on this device, file included. */
-export async function keep(item, onBytes) {
+async function keep(item, onBytes) {
   const full = await api(pathOf(item));
   const db = await idb;
   if (full.fileId) {
@@ -71,13 +88,12 @@ export async function keep(item, onBytes) {
     if (old?.fileId && old.fileId !== full.fileId) await db.delete('blobs', old.fileId);
     if (full.kind === 'pdf') await keepReader();
   }
-  await db.put('items', full);
+  await db.put('items', { ...full, kept: true });
   set({ saved: { ...get().saved, [full.id]: { version: full.version, bytes: full.size ?? 0 } } });
-  return full;
 }
 // A video on a village connection will be cut off part way. We carry on from
-// the byte where it stopped, now or, if the line stays dead, the next time the
-// child presses Save. A file never changes under its id, so the parts fit.
+// the byte where it stopped, now or, if the line stays dead, the next time
+// somebody presses Save. A file never changes under its id, so the parts fit.
 async function download({ fileId, size }, onBytes = () => {}) {
   const db = await idb;
   const part = `part:${fileId}`;
@@ -115,7 +131,6 @@ async function forget(id) {
   if (x.fileId) { await db.delete('blobs', x.fileId); await db.delete('blobs', `part:${x.fileId}`); }
   await db.delete('items', id);
 }
-
 export async function saveAll(items, onStep = () => {}) {
   navigator.storage?.persist?.(); // ask the browser not to clear us when space is short
   const wanted = items.filter((x) => !(get().saved[x.id]?.version >= x.version));
@@ -133,47 +148,47 @@ export async function removeAll(ids) {
   await refreshSaved();
 }
 
-/** The full book, note or quiz: newest if we can, the saved copy if we cannot. */
+const listedAs = (catalog, id) => catalog && [...catalog.books, ...catalog.quizzes, ...catalog.media].find((x) => x.id === id);
+/** The full lesson, quiz or film: newest if we can, the copy here if we cannot. */
 export async function openItem(id) {
   const { catalog } = get();
-  const listed = catalog?.resources.find((x) => x.id === id) ?? catalog?.quizzes.find((x) => x.id === id);
-  const local = await (await idb).get('items', id);
-  if (local && (!listed || local.version >= listed.version)) return local;
+  const listed = listedAs(catalog, id);
+  const here = await (await idb).get('items', id);
+  if (here && (!listed || here.version >= listed.version)) return { ...here, here: !!here.kept };
   if (!listed) throw new ApiError('not_found', 404);
   try {
-    // Text is tiny, so anything opened once is kept.
-    return listed.fileId ? await api(pathOf(listed)) : await keep(listed);
+    const full = await api(pathOf(listed));
+    // Text is tiny, so anything opened once can be opened again with no network.
+    if (!full.fileId) await (await idb).put('items', { ...full, kept: !!here?.kept });
+    return full;
   } catch (e) {
-    if (local) return local;
+    if (here) return { ...here, here: true };
     throw e.code === 'offline' ? new ApiError('not_saved') : e;
   }
 }
-/** An address for a PDF or video: our own copy when there is one. */
+/** An address for a file: our own copy when there is one. */
 export async function fileUrl(item) {
   const blob = await (await idb).get('blobs', item.fileId);
-  return blob ? URL.createObjectURL(blob) : `/api/files/${item.fileId}`;
+  return blob ? URL.createObjectURL(blob) : linkTo(item);
 }
+export const linkTo = (item) => `${BASE}/files/${item.fileId}?k=${get().me?.fileKey ?? ''}`;
 
-export const itemsOf = (catalog, chapterId) => ({
-  resources: catalog.resources.filter((r) => r.chapterId === chapterId).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)),
-  quizzes: catalog.quizzes.filter((q) => q.chapterId === chapterId),
+const old = (a, b) => (b.builtin - a.builtin) || new Date(a.updatedAt) - new Date(b.updatedAt);
+export const partsOf = (catalog, bookId) => ({
+  quizzes: (catalog?.quizzes ?? []).filter((q) => q.bookId === bookId).sort(old),
+  media: (catalog?.media ?? []).filter((m) => m.bookId === bookId).sort(old),
 });
-const ORDER = ['book', 'video', 'audio', 'note', 'pdf'];
-/** Chapters that have something in them. */
-export function shelf(catalog, grade) {
-  if (!catalog) return [];
-  const full = new Set([...catalog.resources, ...catalog.quizzes].map((x) => x.chapterId));
-  const order = catalog.subjects.map((s) => s.id);
-  return catalog.chapters.filter((c) => full.has(c.id) && (!grade || c.grade === grade))
-    .sort((a, b) => a.grade - b.grade || order.indexOf(a.subject) - order.indexOf(b.subject) || a.number - b.number);
+export const booksOn = (catalog, grade, subject) => (catalog?.books ?? []).filter((b) => b.grade === grade && b.subject === subject).sort(old);
+export const allOf = (catalog, book) => { const p = partsOf(catalog, book.id); return [book, ...p.quizzes, ...p.media]; };
+/** 'none', 'some' (something new was added since) or 'all' */
+export function keptState(saved, items) {
+  if (!saved[items[0].id]) return 'none';
+  return items.every((x) => saved[x.id]) ? 'all' : 'some';
 }
-export function search(catalog, q) {
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = (o) => Object.values(o ?? {}).join(' ');
-  return shelf(catalog).filter((c) => {
-    const { resources, quizzes } = itemsOf(catalog, c.id);
-    const subject = catalog.subjects.find((s) => s.id === c.subject);
-    const hay = [c.title, c.summary, subject?.name, ...resources.map((r) => r.title), ...quizzes.map((r) => r.title)].map(text).join(' ').toLowerCase();
-    return words.every((w) => hay.includes(w));
-  });
+export function find(catalog, { q = '', grade, subject, author }) {
+  const words = q.normalize('NFC').toLowerCase().split(/\s+/).filter(Boolean);
+  const text = (o) => (typeof o === 'string' ? o : Object.values(o ?? {}).join(' '));
+  return (catalog?.books ?? []).filter((b) => (!grade || b.grade === grade) && (!subject || b.subject === subject) && (!author || b.authorId === author)
+    && words.every((w) => [b.title, b.summary, SUBJECTS[b.subject], b.author].map(text).join(' ').toLowerCase().includes(w)))
+    .sort((a, b) => a.grade - b.grade || subjectsFor(a.grade).indexOf(a.subject) - subjectsFor(b.grade).indexOf(b.subject) || old(a, b));
 }

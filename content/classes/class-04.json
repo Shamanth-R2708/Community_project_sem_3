@@ -1,0 +1,58 @@
+{ "class": 4, "lessons": [
+  { "subject": "english", "title": "The library under the tree", "summary": "How a village with no library made one", "cover": "tree book",
+    "pages": [
+      { "title": "One bag of books", "art": "book*3", "text": ["There was no library in Nandi's village. There was only her uncle's old bag, with eleven books inside.", "Nandi had read all eleven. Some of them twice. The one about whales, five times."] },
+      { "title": "A rope and some pegs", "art": "tree book*3", "text": ["One Sunday she tied a rope between two branches of the banyan tree and hung the books on it with clothes pegs.", "On a piece of cardboard she wrote: TAKE ONE. BRING IT BACK. TELL SOMEBODY ABOUT IT."] },
+      { "title": "Twelve", "art": "girl book boy", "text": ["By evening the rope was empty. Nandi worried all night. Would anybody bring the books back?", "Next Sunday she counted them on the rope. There were not eleven. There were twelve. Somebody had added one of their own."] } ],
+    "quiz": [
+      { "q": "How many books were in the bag at first?", "right": "Eleven", "wrong": ["Five", "Twelve"] },
+      { "q": "How did Nandi hang the books?", "right": "With clothes pegs on a rope", "wrong": ["With nails on a wall", "In a glass cupboard"] },
+      { "q": "Why did she worry all night?", "right": "The books might not come back", "wrong": ["It might rain", "She had lost the bag"] },
+      { "q": "What does the twelfth book tell us?", "right": "Somebody wanted to share too", "wrong": ["Nandi had counted wrongly", "The uncle came back"] },
+      { "q": "Which is the past tense of 'write'?", "right": "wrote", "wrong": ["writed", "writes"] } ] },
+  { "subject": "kannada", "title": "ಸಂತೆಯ ದಿನ", "summary": "ಅಪ್ಪನ ಜೊತೆ ವಾರದ ಸಂತೆಗೆ", "cover": "scale mango",
+    "pages": [
+      { "title": "ಸೋಮವಾರದ ಸಂತೆ", "art": "bus pot", "text": ["ನಮ್ಮೂರಿನಲ್ಲಿ ಪ್ರತಿ ಸೋಮವಾರ ಸಂತೆ ನಡೆಯುತ್ತದೆ. ಬೆಳಗಾಗುವ ಮೊದಲೇ ಗಾಡಿಗಳು, ಬಸ್ಸುಗಳು ಬರುತ್ತವೆ.", "ತರಕಾರಿ, ಹೂವು, ಬಳೆ, ಮಡಕೆ, ಬಟ್ಟೆ: ಏನು ಬೇಕಾದರೂ ಅಲ್ಲಿ ಸಿಗುತ್ತದೆ."] },
+      { "title": "ತೂಕದ ಲೆಕ್ಕ", "art": "scale coin*3", "text": ["ಅಪ್ಪ ಎರಡು ಕಿಲೋ ಟೊಮೆಟೊ ಕೊಂಡರು. ಅಂಗಡಿಯವರು ತಕ್ಕಡಿಯಲ್ಲಿ ತೂಗಿ ಕೊಟ್ಟರು.", "‘ಐವತ್ತು ರೂಪಾಯಿ ಕೊಟ್ಟಿದ್ದೇವೆ. ಟೊಮೆಟೊ ನಲವತ್ತು ರೂಪಾಯಿ. ಎಷ್ಟು ವಾಪಸ್ ಬರಬೇಕು?’ ಎಂದು ಅಪ್ಪ ಕೇಳಿದರು. ನಾನು ತಕ್ಷಣ ‘ಹತ್ತು’ ಎಂದೆ."] },
+      { "title": "ಮರೆಯಲಾಗದ ಮಾತು", "art": "granny flower*2", "text": ["ಹೂ ಮಾರುವ ಅಜ್ಜಿ ನನಗೆ ಒಂದು ಗುಲಾಬಿ ಕೊಟ್ಟರು. ಹಣ ಬೇಡ ಎಂದರು.", "‘ನಗು ಕೊಟ್ಟರೆ ಸಾಕು’ ಎಂದ ಅವರ ಮಾತು ನನಗೆ ಇಂದಿಗೂ ನೆನಪಿದೆ."] } ],
+    "quiz": [
+      { "q": "ಸಂತೆ ಯಾವ ದಿನ ನಡೆಯುತ್ತದೆ?", "right": "ಸೋಮವಾರ", "wrong": ["ಭಾನುವಾರ", "ಶುಕ್ರವಾರ"] },
+      { "q": "ತರಕಾರಿ ತೂಗಲು ಏನು ಬಳಸಿದರು?", "right": "ತಕ್ಕಡಿ", "wrong": ["ಮಡಕೆ", "ಗಾಡಿ"] },
+      { "q": "ಎಷ್ಟು ರೂಪಾಯಿ ವಾಪಸ್ ಬರಬೇಕಿತ್ತು?", "right": "ಹತ್ತು", "wrong": ["ಐವತ್ತು", "ನಲವತ್ತು"] },
+      { "q": "ಅಜ್ಜಿ ಏನು ಕೊಟ್ಟರು?", "right": "ಗುಲಾಬಿ", "wrong": ["ಬಳೆ", "ಟೊಮೆಟೊ"] },
+      { "q": "‘ಹೂವು’ ಪದದ ಬಹುವಚನ ಯಾವುದು?", "right": "ಹೂವುಗಳು", "wrong": ["ಹೂವನ್ನು", "ಹೂವಿಗೆ"] } ] },
+  { "subject": "sanskrit", "title": "उद्याने", "summary": ["In the garden", "ಉದ್ಯಾನದಲ್ಲಿ"], "cover": "flower tree",
+    "pages": [
+      { "title": "एतत् उद्यानम्", "art": "tree flower*2", "text": ["एतत् उद्यानम्। अत्र वृक्षाः सन्ति।", "पुष्पाणि विकसन्ति। पुष्पाणि सुन्दराणि सन्ति।"] },
+      { "title": "बालाः क्रीडन्ति", "art": "boy ball girl", "text": ["बालाः उद्याने क्रीडन्ति।", "बालिकाः गीतं गायन्ति।"] },
+      { "title": "वयं रक्षामः", "art": "sprout drop hand", "text": ["वयं पुष्पाणि न त्रोटयामः।", "वयं वृक्षेभ्यः जलं यच्छामः।"] } ],
+    "words": [["उद्यानम्", "garden", "ಉದ್ಯಾನ"], ["पुष्पाणि", "flowers", "ಹೂವುಗಳು"], ["सुन्दराणि", "beautiful", "ಸುಂದರವಾದವು"], ["क्रीडन्ति", "they play", "ಆಡುತ್ತಾರೆ"], ["गीतम्", "song", "ಹಾಡು"], ["यच्छामः", "we give", "ಕೊಡುತ್ತೇವೆ"]],
+    "quiz": [
+      { "q": ["What does उद्यानम् mean?", "उद्यानम् ಎಂದರೆ ಏನು?"], "right": ["Garden", "ಉದ್ಯಾನ"], "wrong": [["Market", "ಸಂತೆ"], ["River", "ನದಿ"]] },
+      { "q": ["What do the girls do?", "ಹುಡುಗಿಯರು ಏನು ಮಾಡುತ್ತಾರೆ?"], "right": "गीतं गायन्ति", "wrong": ["जलं पिबन्ति", "पुस्तकं पठन्ति"] },
+      { "q": ["What must we not do in a garden?", "ಉದ್ಯಾನದಲ್ಲಿ ಏನು ಮಾಡಬಾರದು?"], "right": ["Pluck flowers", "ಹೂವು ಕೀಳುವುದು"], "wrong": [["Water the trees", "ಮರಗಳಿಗೆ ನೀರು ಹಾಕುವುದು"], ["Play", "ಆಡುವುದು"]] },
+      { "q": ["Complete: बालाः उद्याने ...", "ಪೂರ್ಣಗೊಳಿಸಿ: बालाः उद्याने ..."], "right": "क्रीडन्ति", "wrong": ["क्रीडति", "क्रीडामि"] },
+      { "q": ["Which word means flowers?", "‘ಹೂವುಗಳು’ ಎಂಬ ಅರ್ಥದ ಪದ ಯಾವುದು?"], "right": "पुष्पाणि", "wrong": ["वृक्षाः", "जलम्"] } ] },
+  { "subject": "maths", "title": ["Sharing equally", "ಸಮವಾಗಿ ಹಂಚೋಣ"], "summary": ["Division, and what is left over", "ಭಾಗಾಕಾರ ಮತ್ತು ಶೇಷ"], "cover": "mango*6 boy girl",
+    "pages": [
+      { "title": ["Fair shares", "ಸಮಾನ ಪಾಲು"], "art": "mango*6 '÷' '2'", "text": [["Share 6 mangoes between 2 children. Give one each, again and again, until none are left. Each gets 3.", "6 ಮಾವಿನ ಹಣ್ಣುಗಳನ್ನು 2 ಮಕ್ಕಳಿಗೆ ಹಂಚಿ. ಮುಗಿಯುವವರೆಗೆ ಒಬ್ಬೊಬ್ಬರಿಗೆ ಒಂದೊಂದು ಕೊಡಿ. ಪ್ರತಿಯೊಬ್ಬರಿಗೂ 3."], ["We write 6 ÷ 2 = 3.", "ಇದನ್ನು 6 ÷ 2 = 3 ಎಂದು ಬರೆಯುತ್ತೇವೆ."]] },
+      { "title": ["Something left over", "ಏನೋ ಉಳಿಯಿತು"], "art": "mango*7 '÷' '2'", "text": [["Now share 7 mangoes between 2 children. Each gets 3, and 1 is left. That 1 is the remainder.", "ಈಗ 7 ಹಣ್ಣುಗಳನ್ನು 2 ಮಕ್ಕಳಿಗೆ ಹಂಚಿ. ಪ್ರತಿಯೊಬ್ಬರಿಗೂ 3, ಮತ್ತು 1 ಉಳಿಯುತ್ತದೆ. ಆ 1 ಶೇಷ."], ["The remainder is always smaller than the number you divide by.", "ಶೇಷ ಯಾವಾಗಲೂ ಭಾಜಕಕ್ಕಿಂತ ಚಿಕ್ಕದಾಗಿರುತ್ತದೆ."]] },
+      { "title": ["Check your answer", "ಉತ್ತರ ಪರೀಕ್ಷಿಸಿ"], "art": "'2×3' '+' '1' '=' '7'", "text": [["Multiply back and add the remainder: 2 × 3 + 1 = 7. It matches!", "ಮತ್ತೆ ಗುಣಿಸಿ ಶೇಷ ಕೂಡಿಸಿ: 2 × 3 + 1 = 7. ಸರಿ ಹೊಂದಿತು!"], ["If it does not match, look for the mistake and try again.", "ಹೊಂದದಿದ್ದರೆ ತಪ್ಪನ್ನು ಹುಡುಕಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."]] } ],
+    "quiz": [
+      { "q": "12 ÷ 3 = ?", "right": "4", "wrong": ["9", "3"], "why": "3 × 4 = 12" },
+      { "q": ["What is the remainder in 17 ÷ 5?", "17 ÷ 5 ರಲ್ಲಿ ಶೇಷ ಎಷ್ಟು?"], "right": "2", "wrong": ["3", "5"], "why": "5 × 3 = 15, 17 − 15 = 2" },
+      { "q": ["20 children sit in rows of 4. How many rows?", "20 ಮಕ್ಕಳು 4 ರ ಸಾಲಿನಲ್ಲಿ ಕುಳಿತಿದ್ದಾರೆ. ಎಷ್ಟು ಸಾಲು?"], "right": "5", "wrong": ["4", "16"], "why": "20 ÷ 4 = 5" },
+      { "q": ["You divide by 6. Which remainder is not possible?", "6 ರಿಂದ ಭಾಗಿಸಿದಾಗ ಯಾವ ಶೇಷ ಬರಲು ಸಾಧ್ಯವಿಲ್ಲ?"], "right": "7", "wrong": ["0", "5"], "why": ["A remainder is always smaller than 6 here.", "ಇಲ್ಲಿ ಶೇಷ ಯಾವಾಗಲೂ 6 ಕ್ಕಿಂತ ಚಿಕ್ಕದು."] },
+      { "q": ["Which one checks 14 ÷ 4 = 3, remainder 2?", "14 ÷ 4 = 3, ಶೇಷ 2. ಇದನ್ನು ಪರೀಕ್ಷಿಸುವುದು ಹೇಗೆ?"], "right": "4 × 3 + 2 = 14", "wrong": ["4 + 3 + 2 = 9", "4 × 2 + 3 = 11"] } ] },
+  { "subject": "evs", "title": ["From field to plate", "ಹೊಲದಿಂದ ತಟ್ಟೆಗೆ"], "summary": ["The long journey of a ragi mudde", "ರಾಗಿ ಮುದ್ದೆಯ ಉದ್ದ ಪಯಣ"], "cover": "grain plate",
+    "pages": [
+      { "title": ["In the field", "ಹೊಲದಲ್ಲಿ"], "art": "sun grain*3", "text": [["Ragi grows well on dry land with little rain. Farmers sow it when the monsoon begins.", "ರಾಗಿ ಕಡಿಮೆ ಮಳೆಯ ಒಣ ಭೂಮಿಯಲ್ಲೂ ಚೆನ್ನಾಗಿ ಬೆಳೆಯುತ್ತದೆ. ಮಳೆಗಾಲ ಶುರುವಾದಾಗ ರೈತರು ಬಿತ್ತುತ್ತಾರೆ."], ["After about four months the ears turn brown. Then it is time to harvest.", "ಸುಮಾರು ನಾಲ್ಕು ತಿಂಗಳ ನಂತರ ತೆನೆಗಳು ಕಂದು ಬಣ್ಣಕ್ಕೆ ತಿರುಗುತ್ತವೆ. ಆಗ ಕೊಯ್ಲಿನ ಸಮಯ."]] },
+      { "title": ["Many hands", "ಅನೇಕ ಕೈಗಳು"], "art": "hand bus pot", "text": [["The grain is separated, dried in the sun and taken to the mill. The mill grinds it into flour.", "ಕಾಳನ್ನು ಬೇರ್ಪಡಿಸಿ, ಬಿಸಿಲಿನಲ್ಲಿ ಒಣಗಿಸಿ, ಗಿರಣಿಗೆ ಒಯ್ಯುತ್ತಾರೆ. ಗಿರಣಿಯಲ್ಲಿ ಹಿಟ್ಟಾಗುತ್ತದೆ."], ["Farmer, driver, miller, shopkeeper, cook: all of them had a hand in your lunch.", "ರೈತ, ಚಾಲಕ, ಗಿರಣಿಯವರು, ಅಂಗಡಿಯವರು, ಅಡುಗೆಯವರು: ನಿಮ್ಮ ಊಟದಲ್ಲಿ ಇವರೆಲ್ಲರ ಶ್ರಮವಿದೆ."]] },
+      { "title": ["On the plate", "ತಟ್ಟೆಯಲ್ಲಿ"], "art": "plate leaf", "text": [["Ragi gives us energy and has a lot of calcium, which makes bones strong. Eat it with greens and dal.", "ರಾಗಿ ಶಕ್ತಿ ಕೊಡುತ್ತದೆ. ಅದರಲ್ಲಿ ಮೂಳೆಗಳನ್ನು ಗಟ್ಟಿ ಮಾಡುವ ಕ್ಯಾಲ್ಸಿಯಂ ಹೆಚ್ಚಿದೆ. ಸೊಪ್ಪು, ಬೇಳೆಯ ಜೊತೆ ತಿನ್ನಿ."], ["Take only what you can eat. Throwing food away throws away four months of work.", "ತಿನ್ನುವಷ್ಟೇ ಬಡಿಸಿಕೊಳ್ಳಿ. ಅನ್ನ ಎಸೆದರೆ ನಾಲ್ಕು ತಿಂಗಳ ಶ್ರಮವನ್ನೇ ಎಸೆದಂತೆ."]] } ],
+    "quiz": [
+      { "q": ["What kind of land suits ragi?", "ರಾಗಿಗೆ ಎಂಥ ಭೂಮಿ ಹೊಂದುತ್ತದೆ?"], "right": ["Dry land with little rain", "ಕಡಿಮೆ ಮಳೆಯ ಒಣ ಭೂಮಿ"], "wrong": [["The sea", "ಸಮುದ್ರ"], ["Snow", "ಹಿಮ"]] },
+      { "q": ["What comes just after harvest?", "ಕೊಯ್ಲಿನ ನಂತರ ಮೊದಲು ಏನು ಮಾಡುತ್ತಾರೆ?"], "right": ["Separate and dry the grain", "ಕಾಳು ಬೇರ್ಪಡಿಸಿ ಒಣಗಿಸುತ್ತಾರೆ"], "wrong": [["Sow the seeds", "ಬೀಜ ಬಿತ್ತುತ್ತಾರೆ"], ["Cook it", "ಅಡುಗೆ ಮಾಡುತ್ತಾರೆ"]] },
+      { "q": ["Where does grain become flour?", "ಕಾಳು ಎಲ್ಲಿ ಹಿಟ್ಟಾಗುತ್ತದೆ?"], "right": ["At the mill", "ಗಿರಣಿಯಲ್ಲಿ"], "wrong": [["In the field", "ಹೊಲದಲ್ಲಿ"], ["In the well", "ಬಾವಿಯಲ್ಲಿ"]] },
+      { "q": ["Ragi has a lot of calcium. What does that help?", "ರಾಗಿಯಲ್ಲಿ ಕ್ಯಾಲ್ಸಿಯಂ ಹೆಚ್ಚಿದೆ. ಅದು ಯಾವುದಕ್ಕೆ ಒಳ್ಳೆಯದು?"], "right": ["Bones", "ಮೂಳೆಗಳಿಗೆ"], "wrong": [["Hair colour", "ಕೂದಲಿನ ಬಣ್ಣಕ್ಕೆ"], ["Hearing", "ಕೇಳುವುದಕ್ಕೆ"]] },
+      { "q": ["Why should we not waste food?", "ಆಹಾರವನ್ನು ಏಕೆ ವ್ಯರ್ಥ ಮಾಡಬಾರದು?"], "right": ["Many people worked for it", "ಅನೇಕರ ಶ್ರಮ ಅದರಲ್ಲಿದೆ"], "wrong": [["Plates are heavy", "ತಟ್ಟೆ ಭಾರ"], ["It is raining", "ಮಳೆ ಬರುತ್ತಿದೆ"]] } ] }
+] }

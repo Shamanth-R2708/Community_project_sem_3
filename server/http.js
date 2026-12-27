@@ -16,7 +16,5 @@ export function parse(schema, value) {
   return r.data;
 }
 
-export async function audit(q, req, action, target = '', detail = {}) {
-  await q.query('INSERT INTO audit_log (actor_id, actor_name, action, target, detail, ip) VALUES ($1,$2,$3,$4,$5,$6)',
-    [req.user?.id ?? null, req.user?.name ?? '', action, target, detail, req.ip ?? '']);
-}
+export const note = (q, user, action, target = '', detail = {}) =>
+  q.query('INSERT INTO activity (actor_id, actor_name, action, target, detail) VALUES ($1,$2,$3,$4,$5)', [user?.id ?? null, user?.name ?? '', action, target, detail]);

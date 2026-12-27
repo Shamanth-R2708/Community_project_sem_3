@@ -1,0 +1,47 @@
+{ "class": 6, "lessons": [
+  { "subject": "english", "title": "The boy who fixed the bell", "summary": "A story about noticing how things work", "cover": "bell boy",
+    "pages": [
+      { "title": "Silence", "art": "bell school", "text": ["For forty years the school bell had rung at nine. On the first Monday of June it only went *clunk*. The headmaster hit it harder. Clunk.", "\"It is old,\" said everyone. \"We must buy a new one.\" But a new bell cost more than the school had."] },
+      { "title": "Looking closely", "art": "boy bell", "text": ["Somu did not say anything. He sat under the bell at lunch and looked up. He had helped his mother in her cycle shop since he was six, and he had learned one rule there: before you replace a thing, find out what it is trying to do.", "A bell must swing free to sing. This one could not. A wasp had built a mud nest between the bell and its beam, and the metal was touching the mud."] },
+      { "title": "Nine o'clock", "art": "bell sun", "text": ["That evening, when the wasps had long gone, Somu scraped away the dry mud and put a few drops of oil on the hook.", "On Tuesday at nine the bell rang so loudly that the crows left the roof. The headmaster looked at the bell, and then at Somu's oily fingers, and smiled."] } ],
+    "quiz": [
+      { "q": "What did everyone think was wrong with the bell?", "right": "It was too old", "wrong": ["It was stolen", "It was too small"] },
+      { "q": "Why did the bell go 'clunk'?", "right": "A mud nest stopped it from swinging", "wrong": ["The rope had broken", "It was cracked"] },
+      { "q": "Where had Somu learned to look closely?", "right": "In his mother's cycle shop", "wrong": ["In a science book", "From the headmaster"] },
+      { "q": "How did the headmaster know who had fixed it?", "right": "He saw oil on Somu's fingers", "wrong": ["Somu told him", "The crows told him"] },
+      { "q": "Which word means 'to take the place of'?", "right": "replace", "wrong": ["scrape", "swing"] } ] },
+  { "subject": "kannada", "title": "ಅಜ್ಜಿಯ ಗಡಿಯಾರ", "summary": "ನಿಂತ ಗಡಿಯಾರ ಮತ್ತು ಒಂದು ನೆನಪು", "cover": "clock granny",
+    "pages": [
+      { "title": "ನಿಂತ ಮುಳ್ಳುಗಳು", "art": "clock", "text": ["ಅಜ್ಜಿಯ ಕೋಣೆಯ ಗೋಡೆಯ ಮೇಲೆ ಒಂದು ಹಳೆಯ ಗಡಿಯಾರವಿದೆ. ಅದು ಯಾವಾಗಲೂ ನಾಲ್ಕು ಗಂಟೆ ಹತ್ತು ನಿಮಿಷ ತೋರಿಸುತ್ತದೆ. ಏಕೆಂದರೆ ಅದು ನಿಂತು ಇಪ್ಪತ್ತು ವರ್ಷವಾಯಿತು.", "‘ಇದನ್ನು ಏಕೆ ಎಸೆಯುವುದಿಲ್ಲ?’ ಎಂದು ನಾನು ಕೇಳಿದೆ. ಅಜ್ಜಿ ನಕ್ಕು ಸುಮ್ಮನಾದರು."] },
+      { "title": "ತಾತನ ಪತ್ರ", "art": "clock letter", "text": ["ಒಂದು ಮಳೆಯ ದಿನ ಗಡಿಯಾರವನ್ನು ಒರೆಸುವಾಗ ಅದರ ಹಿಂದೆ ಒಂದು ಮಡಚಿದ ಕಾಗದ ಸಿಕ್ಕಿತು. ಅದು ತಾತ ಬರೆದ ಪತ್ರ.", "‘ಈ ಗಡಿಯಾರ ನನ್ನ ಮೊದಲ ಸಂಬಳದಿಂದ ಕೊಂಡದ್ದು. ಅದು ನಿಂತರೂ ಪರವಾಗಿಲ್ಲ, ನೀನು ನಿಲ್ಲಬೇಡ’ ಎಂದು ಅದರಲ್ಲಿತ್ತು."] },
+      { "title": "ಮತ್ತೆ ಟಿಕ್ ಟಿಕ್", "art": "granny clock girl", "text": ["ನಾನು ಗಡಿಯಾರವನ್ನು ಪೇಟೆಗೆ ಒಯ್ದು ರಿಪೇರಿ ಮಾಡಿಸಿದೆ. ಮನೆಯಲ್ಲಿ ಮತ್ತೆ ‘ಟಿಕ್ ಟಿಕ್’ ಸದ್ದು ಕೇಳಿತು.", "ಅಜ್ಜಿಯ ಕಣ್ಣಲ್ಲಿ ನೀರಿತ್ತು, ಆದರೆ ಮುಖದಲ್ಲಿ ನಗುವಿತ್ತು. ಕೆಲವು ವಸ್ತುಗಳು ಸಮಯವನ್ನಲ್ಲ, ಪ್ರೀತಿಯನ್ನು ತೋರಿಸುತ್ತವೆ."] } ],
+    "quiz": [
+      { "q": "ಗಡಿಯಾರ ನಿಂತು ಎಷ್ಟು ವರ್ಷವಾಗಿತ್ತು?", "right": "ಇಪ್ಪತ್ತು", "wrong": ["ಹತ್ತು", "ನಾಲ್ಕು"] },
+      { "q": "ಪತ್ರ ಬರೆದವರು ಯಾರು?", "right": "ತಾತ", "wrong": ["ಅಜ್ಜಿ", "ಅಂಗಡಿಯವರು"] },
+      { "q": "ತಾತ ಗಡಿಯಾರವನ್ನು ಹೇಗೆ ಕೊಂಡರು?", "right": "ಮೊದಲ ಸಂಬಳದಿಂದ", "wrong": ["ಸಾಲ ಮಾಡಿ", "ಉಡುಗೊರೆಯಾಗಿ ಬಂತು"] },
+      { "q": "‘ನೀನು ನಿಲ್ಲಬೇಡ’ ಎಂಬ ಮಾತಿನ ಅರ್ಥವೇನು?", "right": "ಜೀವನದಲ್ಲಿ ಮುಂದೆ ಸಾಗು", "wrong": ["ಕುಳಿತುಕೊ", "ಗಡಿಯಾರ ನೋಡಬೇಡ"] },
+      { "q": "‘ಹಳೆಯ’ ಪದದ ವಿರುದ್ಧ ಪದ ಯಾವುದು?", "right": "ಹೊಸ", "wrong": ["ದೊಡ್ಡ", "ಒಳ್ಳೆಯ"] } ] },
+  { "subject": "sanskrit", "title": "अस्माकं विद्यालयः", "summary": ["Our school", "ನಮ್ಮ ಶಾಲೆ"], "cover": "school bell",
+    "pages": [
+      { "title": "विद्यालयः", "art": "school tree", "text": ["अस्माकं विद्यालयः ग्रामे अस्ति।", "विद्यालयस्य पुरतः एकः विशालः वृक्षः अस्ति।"] },
+      { "title": "प्रातःकाले", "art": "bell boy girl", "text": ["प्रातः घण्टा नदति। छात्राः पङ्क्तौ तिष्ठन्ति।", "ततः ते प्रार्थनां कुर्वन्ति।"] },
+      { "title": "ग्रन्थालयः", "art": "book*4", "text": ["विद्यालये एकः ग्रन्थालयः अस्ति। तत्र बहूनि पुस्तकानि सन्ति।", "वयं प्रतिदिनम् एकां कथां पठामः। सायङ्काले क्रीडाङ्गणे क्रीडामः।"] } ],
+    "words": [["विद्यालयः", "school", "ಶಾಲೆ"], ["पुरतः", "in front of", "ಮುಂದೆ"], ["घण्टा", "bell", "ಗಂಟೆ"], ["पङ्क्तौ", "in a line", "ಸಾಲಿನಲ್ಲಿ"], ["ग्रन्थालयः", "library", "ಗ್ರಂಥಾಲಯ"], ["प्रतिदिनम्", "every day", "ಪ್ರತಿದಿನ"], ["सायङ्काले", "in the evening", "ಸಂಜೆ"]],
+    "quiz": [
+      { "q": "विद्यालयः कुत्र अस्ति?", "right": "ग्रामे", "wrong": ["वने", "नगरे"] },
+      { "q": "विद्यालयस्य पुरतः किम् अस्ति?", "right": "वृक्षः", "wrong": ["नदी", "पर्वतः"] },
+      { "q": "प्रातः का नदति?", "right": "घण्टा", "wrong": ["धेनुः", "वीणा"] },
+      { "q": "ग्रन्थालये कानि सन्ति?", "right": "पुस्तकानि", "wrong": ["फलानि", "पुष्पाणि"] },
+      { "q": "छात्राः कदा क्रीडन्ति?", "right": "सायङ्काले", "wrong": ["प्रातः", "रात्रौ"] } ] },
+  { "subject": "social", "title": ["Reading a map", "ನಕ್ಷೆ ಓದೋಣ"], "summary": ["Directions, scale and signs", "ದಿಕ್ಕು, ಅಳತೆ ಮತ್ತು ಚಿಹ್ನೆಗಳು"], "cover": "map compass",
+    "pages": [
+      { "title": ["The world from above", "ಮೇಲಿನಿಂದ ನೋಡಿದಾಗ"], "art": "map bird", "text": [["A map is a drawing of a place as a bird would see it from high above. It leaves out most things and keeps the useful ones.", "ಎತ್ತರದಲ್ಲಿ ಹಾರುವ ಹಕ್ಕಿಗೆ ಕಾಣುವಂತೆ ಒಂದು ಸ್ಥಳವನ್ನು ಬರೆದ ಚಿತ್ರವೇ ನಕ್ಷೆ. ಅದರಲ್ಲಿ ಬೇಕಾದ ವಿಷಯಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತಾರೆ."], ["Most maps have north at the top. If you face north, east is on your right, west is on your left and south is behind you.", "ಹೆಚ್ಚಿನ ನಕ್ಷೆಗಳಲ್ಲಿ ಉತ್ತರ ದಿಕ್ಕು ಮೇಲಿರುತ್ತದೆ. ನೀವು ಉತ್ತರಕ್ಕೆ ಮುಖ ಮಾಡಿದರೆ ಬಲಕ್ಕೆ ಪೂರ್ವ, ಎಡಕ್ಕೆ ಪಶ್ಚಿಮ, ಹಿಂದೆ ದಕ್ಷಿಣ."]] },
+      { "title": ["Scale", "ಅಳತೆ"], "art": "'1 cm' '=' '2 km'", "text": [["A village cannot fit on paper, so we shrink everything by the same amount. This is the scale.", "ಹಳ್ಳಿಯೊಂದು ಕಾಗದದಲ್ಲಿ ಹಿಡಿಸುವುದಿಲ್ಲ. ಆದ್ದರಿಂದ ಎಲ್ಲವನ್ನೂ ಒಂದೇ ಪ್ರಮಾಣದಲ್ಲಿ ಚಿಕ್ಕದು ಮಾಡುತ್ತೇವೆ. ಇದೇ ಅಳತೆ (ಮಾನಕ)."], ["If 1 cm stands for 2 km, then two places 3 cm apart on the map are 6 km apart on the ground.", "1 ಸೆಂ.ಮೀ = 2 ಕಿ.ಮೀ ಆಗಿದ್ದರೆ, ನಕ್ಷೆಯಲ್ಲಿ 3 ಸೆಂ.ಮೀ ದೂರವಿರುವ ಸ್ಥಳಗಳು ನಿಜವಾಗಿ 6 ಕಿ.ಮೀ ದೂರವಿರುತ್ತವೆ."]] },
+      { "title": ["Signs", "ಚಿಹ್ನೆಗಳು"], "art": "school tree well", "text": [["Small signs stand for real things: blue lines for rivers, a cross for a hospital. The key tells you what each sign means.", "ಚಿಕ್ಕ ಚಿಹ್ನೆಗಳು ನಿಜವಾದ ವಸ್ತುಗಳನ್ನು ಸೂಚಿಸುತ್ತವೆ: ನದಿಗೆ ನೀಲಿ ಗೆರೆ, ಆಸ್ಪತ್ರೆಗೆ ಅಡ್ಡಗುರುತು. ಯಾವ ಚಿಹ್ನೆ ಏನೆಂದು ಸೂಚಿ ಹೇಳುತ್ತದೆ."], ["Try it: draw the way from your home to school. Put north at the top and make your own key.", "ಮಾಡಿ ನೋಡಿ: ಮನೆಯಿಂದ ಶಾಲೆಗೆ ಹೋಗುವ ದಾರಿ ಬರೆಯಿರಿ. ಮೇಲೆ ಉತ್ತರ ಇಟ್ಟು, ನಿಮ್ಮದೇ ಸೂಚಿ ಮಾಡಿ."]] } ],
+    "quiz": [
+      { "q": ["Which direction is usually at the top of a map?", "ನಕ್ಷೆಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಸಾಮಾನ್ಯವಾಗಿ ಯಾವ ದಿಕ್ಕು ಇರುತ್ತದೆ?"], "right": ["North", "ಉತ್ತರ"], "wrong": [["South", "ದಕ್ಷಿಣ"], ["West", "ಪಶ್ಚಿಮ"]] },
+      { "q": ["You face north. What is on your right?", "ನೀವು ಉತ್ತರಕ್ಕೆ ಮುಖ ಮಾಡಿದ್ದೀರಿ. ಬಲಕ್ಕೆ ಯಾವ ದಿಕ್ಕು?"], "right": ["East", "ಪೂರ್ವ"], "wrong": [["West", "ಪಶ್ಚಿಮ"], ["South", "ದಕ್ಷಿಣ"]] },
+      { "q": ["1 cm = 5 km. Two towns are 4 cm apart. How far is that really?", "1 ಸೆಂ.ಮೀ = 5 ಕಿ.ಮೀ. ಎರಡು ಊರುಗಳ ನಡುವೆ 4 ಸೆಂ.ಮೀ ಇದೆ. ನಿಜವಾದ ದೂರ ಎಷ್ಟು?"], "right": ["20 km", "20 ಕಿ.ಮೀ"], "wrong": [["9 km", "9 ಕಿ.ಮೀ"], ["4 km", "4 ಕಿ.ಮೀ"]], "why": "4 × 5 = 20" },
+      { "q": ["What does the key of a map tell us?", "ನಕ್ಷೆಯ ಸೂಚಿ ಏನನ್ನು ಹೇಳುತ್ತದೆ?"], "right": ["What each sign means", "ಪ್ರತಿ ಚಿಹ್ನೆಯ ಅರ್ಥ"], "wrong": [["Who drew it", "ಯಾರು ಬರೆದರು"], ["Its price", "ಅದರ ಬೆಲೆ"]] },
+      { "q": ["What do blue lines usually show?", "ನೀಲಿ ಗೆರೆಗಳು ಸಾಮಾನ್ಯವಾಗಿ ಏನನ್ನು ತೋರಿಸುತ್ತವೆ?"], "right": ["Rivers", "ನದಿಗಳು"], "wrong": [["Roads", "ರಸ್ತೆಗಳು"], ["Forests", "ಕಾಡುಗಳು"]] } ] }
+] }

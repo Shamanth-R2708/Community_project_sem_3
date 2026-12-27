@@ -4,60 +4,62 @@ The full definition, with reasons, is [`server/migrations/001_init.sql`](../serv
 
 ```mermaid
 erDiagram
-  schools ||--o{ classes : has
-  schools ||--o{ users : "staff and students"
-  classes ||--o{ users : "students"
-  classes ||--o{ class_teachers : ""
-  users ||--o{ class_teachers : teaches
-  subjects ||--o{ chapters : ""
-  chapters ||--o{ resources : "books, notes, files"
-  chapters ||--o{ quizzes : ""
-  files ||--o{ resources : ""
-  users ||--o{ resources : writes
+  users ||--o{ users : "approves"
+  users ||--o{ books : uploads
   users ||--o{ quizzes : writes
+  users ||--o{ media : adds
+  books ||--o{ quizzes : ""
+  books ||--o{ media : ""
+  files ||--o{ books : ""
+  files ||--o{ media : ""
   quizzes ||--|{ quiz_versions : "every version kept"
   users ||--o{ attempts : ""
   quizzes ||--o{ attempts : ""
   users ||--o{ reading : ""
-  resources ||--o{ reading : ""
-  classes ||--o{ assignments : ""
-  chapters ||--o{ assignments : ""
+  books ||--o{ reading : ""
 
   users {
     text id PK
-    text role "student, teacher, admin"
-    text class_id FK "students"
-    int roll_no
-    text username "staff"
+    text role "student, teacher"
+    text username UK
     text secret_hash "bcrypt"
-    int token_version "raise it to sign out everywhere"
-    timestamptz locked_until
+    text status "pending, active, rejected"
+    text access_code UK "teachers"
+    int grade "students, 1 to 10"
+    text decided_by FK "who approved"
+    text theme "light, dark"
+    int token_version "raise it to log out everywhere"
   }
-  resources {
+  books {
     text id PK
-    text kind "book, note, pdf, video, audio"
-    jsonb title "one text per language"
-    jsonb body "pages"
-    text scope "school, all"
-    text status "draft, published, pending, hidden"
+    int grade
+    text subject
+    jsonb title "one text, or one per language"
+    text kind "lesson, pdf"
+    text origin "set for the examples"
     int version
     bigint rev "for sync"
+  }
+  media {
+    text id PK
+    text kind "image, video, anim"
+    bigint rev
   }
   attempts {
     text id PK "made on the device"
     int version "of the quiz"
     jsonb answers
     int correct "marked by the server"
-    int total
     timestamptz finished_at
   }
 ```
 
-Two tables stand alone: `trusted_keys` (makers of USB packs) and `audit_log`.
+Two tables stand alone: `school` (one row, with the epoch that changes at a full reset) and `activity` (what teachers did).
 
 Decisions worth explaining:
 
-- **Text is stored by language**, as `{"kn": "…", "en": "…"}`. A new language needs no change to the database.
-- **Every version of a quiz is kept**, because a phone may return after weeks with answers to an old one.
-- **`audit_log` can only grow.** A trigger refuses changes and deletions, even from the application itself.
-- **Deleting hides.** A removed lesson keeps its row, so past results keep their meaning.
+- **The database checks too.** A student without a class or a teacher without a code cannot be stored.
+- **Every version of a quiz is kept**, because a tablet may return after weeks with answers to an old one.
+- **Removing marks the row**, so that devices can be told. The uploaded file itself is deleted.
+- **`activity` can only grow.** A trigger refuses changes, even from the application. Only the full reset empties it.
+- **Text is Unicode, normalised to NFC**, so pasted Kannada, Sanskrit and Hindi compare the same however they were typed.

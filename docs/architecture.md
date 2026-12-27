@@ -5,25 +5,25 @@ Three layers, as in the synopsis.
 ```mermaid
 flowchart TB
   subgraph Device["Client tier: phone, tablet or lab PC"]
-    UI["React app<br>Kannada and English"]
+    UI["React app<br>one session for each window"]
     SW["Service worker (Workbox)<br>keeps the app itself"]
-    IDB[("IndexedDB<br>catalogue, books, files,<br>children, unsent work")]
+    IDB[("IndexedDB<br>catalogue, saved books,<br>unsent work")]
     UI <--> IDB
     UI --> SW
   end
   subgraph Server["Application tier: Node.js and Express"]
-    API["REST API<br>validation, roles, limits"]
-    MARK["Marking and stamps"]
-    PACK["Signed USB packs"]
+    API["REST API<br>validation, roles, file checks"]
+    LIVE["WebSocket<br>something changed"]
+    SIM["Practice schools<br>same API, database in memory"]
   end
   subgraph Data["Data tier"]
     PG[("PostgreSQL")]
     OBJ[("Files: disk, MinIO or R2")]
   end
-  SW -- "https, only when there is a line" --> API
-  API --> MARK & PACK
+  UI -- "asks and sends" --> API
+  LIVE -- "tells" --> UI
+  API --> LIVE
   API --> PG & OBJ
-  USB[/"USB drive"/] <--> PACK
 ```
 
 | Part | Choice | Why |
@@ -32,23 +32,37 @@ flowchart TB
 | Offline app | Workbox service worker | Named in the synopsis. A new version waits until the child agrees, so a quiz is never interrupted |
 | Offline data | IndexedDB | The only browser store that holds large files |
 | API | Express with zod checks on every input | Small and well known |
-| Database | PostgreSQL, or PGlite (PostgreSQL built into the process) | One set of SQL for both. The demonstration needs no installation, a real school gets a real server |
-| Marking and stamps | One module in `shared/`, used by both sides | The device and the server cannot disagree |
+| Live updates | WebSocket (`ws`) in the same process | No extra server to run |
+| Database | PostgreSQL, or PGlite (PostgreSQL built into the process) | One set of SQL for both. One command starts everything, and a larger school can use a real server |
+| Subjects, limits, marking | Modules in `shared/`, used by both sides | The device and the server cannot disagree |
 
-Student pages, staff pages and the PDF reader are separate downloads. A student never pays for the teacher's screens.
+The teacher's screens, the PDF reader and the simulation are separate downloads.
 
-## Offline and sync
+## Sessions
+
+The token of a logged-in person is kept in the window's own storage (`sessionStorage`) and sent with each request. A cookie would be shared by all windows, and a teacher and a student could not work side by side. A new window always begins at the login page.
+
+## Live updates
 
 ```mermaid
-flowchart TD
-  A[Child opens a page] --> B[Service worker gives the app from the device]
-  B --> C{Is this item saved<br>and up to date?}
-  C -- yes --> D[Open it from IndexedDB]
-  C -- no --> E{Does the server answer?}
-  E -- yes --> F[Fetch it. Text is also kept] --> D
-  E -- "no, older copy here" --> D
-  E -- "no, nothing here" --> G["Say: not saved on this device"]
+sequenceDiagram
+  participant T as Teacher's window
+  participant S as Server
+  participant A as Student's window
+  A->>S: opens a live line, says who it is
+  T->>S: uploads a PDF
+  S->>S: checks role and bytes, saves, takes number 412
+  S-->>A: "the catalogue changed"
+  A->>S: what is new since 411?
+  S-->>A: the new book
+  A->>A: puts it on the shelf
 ```
+
+The live message never carries content. The window asks for it in the usual way, with the usual checks. If the line breaks, the window reconnects and asks what it missed.
+
+Every change takes the next number from a counter, so only changes travel. A device always asks from ten numbers back, in case two saves finished out of order.
+
+## Offline
 
 ```mermaid
 sequenceDiagram
@@ -56,40 +70,24 @@ sequenceDiagram
   participant D as Device
   participant S as Server
   C->>D: Finishes a quiz (no internet)
-  D->>D: Marks it, shows why, adds stamps
+  D->>D: Marks it, shows the right answers
   D->>D: Puts the answers in the outbox
   Note over D: closed, switched off, used by another child
-  D->>S: Knocks every 20 seconds while open
+  D->>S: Knocks every few seconds while open
   S-->>D: Answers
   D->>S: Answers, quiz version, unique number, child's token
-  S->>S: Marks again against that version
-  S->>S: Ignores a number it already has
+  S->>S: Marks again. Ignores a number it already has
   S-->>D: The child's whole record
-  D->>D: Empties the outbox
 ```
 
-How it stays correct:
+- **Nothing is counted twice.** Each attempt gets a random number on the device.
+- **Many children, one tablet.** Each child's work carries that child's own token, which can only hand in work.
+- **Logging in offline** works on a device where that person has logged in before. The session is kept locked with a key made from the password (PBKDF2 and AES-GCM).
 
-- **Nothing is counted twice.** Each attempt gets a random number on the device. If the reply is lost and it is sent again, the server files it once.
-- **Many children, one tablet.** Each child's work carries that child's own token, which can only file work. It cannot open the account.
-- **Reading never goes backwards.** The newest page wins, and "finished" stays finished.
-- **Wrong clocks.** A finishing time in the future is pulled back to now.
-- **Only changes travel.** Every change to the catalogue takes the next number from a counter. A device says the last number it saw and gets only what came after, including what was taken away.
-- **Broken downloads carry on.** The part already received is kept, and the next try asks for the rest.
+## Full reset
 
-## USB packs
+The school has an epoch: a random word that changes at every reset. Open windows are told at once. A device that was switched off compares the word at its next contact, deletes its copies and returns to the login page.
 
-A pack is a zip of chapters with a list of every file's SHA-256 hash. The list is signed with the library's own Ed25519 key.
+## The simulation
 
-```mermaid
-flowchart LR
-  A[Choose a pack] --> B{Signature and<br>hashes right?}
-  B -- no --> X[Refuse]
-  B -- yes --> C{Known maker?}
-  C -- yes --> I[Install]
-  C -- no --> D[Show the maker's code] --> E{Office compared it<br>by phone and agrees?}
-  E -- yes --> I
-  E -- no --> X
-```
-
-A pack cannot replace a lesson the library already has from a different maker.
+`/sim/<id>/api` is the same API over another database that lives only in memory. The page shows two frames of the real app, and a script presses the real buttons in them. Nothing is imitated, and there is no way from a practice school to the real one. At most two exist at a time, and an idle one closes after 20 minutes.

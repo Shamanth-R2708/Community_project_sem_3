@@ -17,7 +17,7 @@ cd Community_project_sem_3
 cp .env.example deploy/.env
 ```
 
-Fill in `deploy/.env`: the address, a database password, and the first office account. Then:
+Fill in `deploy/.env`: the address and a database password. Then:
 
 ```
 docker compose -f deploy/compose.yml up -d --build
@@ -38,6 +38,8 @@ A school network has no public name, so the server makes its own certificate and
 
 Without this step the library still opens at the plain `http` address of the server if you publish one, but nothing works offline, and the app says so.
 
+The first person to open the new library chooses **Teacher**, then **Create account**. Do that before you give out the address: anybody who can open it can register as a teacher, and any teacher can approve students or press **Full reset**. Do not put it on the open internet without thinking about that.
+
 Only trust a certificate from your own school's server. Whoever holds its key could imitate other sites to that device, so keep the server in a locked room.
 
 ## On the internet instead
@@ -51,16 +53,16 @@ Point a name at the server, then set `SITE=library.example.org` and `CADDYFILE=C
   docker compose -f deploy/compose.yml exec db pg_dump -U pustaka pustaka > backup.sql
   docker compose -f deploy/compose.yml cp app:/data ./backup-files
   ```
-  `backup-files` holds the uploaded files and the key that signs your USB packs. Keep it private.
+  `backup-files` holds the uploaded files and the key that signs logins. Keep it private.
 - **Update**: `git pull`, then the start command again. Devices offer the new version by themselves.
 - **Power cuts**: the services start again on their own, and work done on the devices waits there until they do.
 
 ## Without Docker
 
-`npm install`, `npm run build`, `npm start` runs everything in one process with the built-in database. This suits one small school. For offline use on other devices, run Caddy in front:
+`npm install`, then `npm start`, runs everything in one process with the built-in database. This suits one small school. For offline use on other devices, run Caddy in front:
 
 ```
 SITE=192.168.1.50 caddy run --config deploy/Caddyfile.lan --adapter caddyfile
 ```
 
-Start Pustaka with `SECURE_COOKIES=1` and `TRUST_PROXY=1` when you do.
+Start Pustaka with `HTTPS=1` and `TRUST_PROXY=1` when you do.

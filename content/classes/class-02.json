@@ -1,0 +1,58 @@
+{ "class": 2, "lessons": [
+  { "subject": "english", "title": "Minu finds a seed", "summary": "A small seed and a lot of waiting", "cover": "seed girl",
+    "pages": [
+      { "title": "A small brown seed", "art": "girl seed", "text": ["Minu found a small brown seed near the well.", "\"What are you?\" she asked. The seed did not say a word."] },
+      { "title": "Waiting", "art": "sprout sun drop", "text": ["Minu put the seed in soft soil. She gave it water every morning.", "One day passed. Two days passed. On the sixth day, a tiny green leaf came up!"] },
+      { "title": "The answer", "art": "flower*3", "text": ["The plant grew and grew. Then it opened a big yellow flower.", "\"Now I know,\" said Minu. \"You are a sunflower!\""] } ],
+    "quiz": [
+      { "q": "Where did Minu find the seed?", "right": "Near the well", "wrong": ["In a shop", "On the bus"] },
+      { "q": "What did she give it every morning?", "right": "Water", "wrong": ["Milk", "Rice"] },
+      { "q": "On which day did a leaf come up?", "right": "The sixth day", "wrong": ["The first day", "The second day"] },
+      { "q": "What did the seed become?", "right": "A sunflower", "wrong": ["A mango tree", "A rose"] },
+      { "q": "Which word means the opposite of big?", "right": "small", "wrong": ["tall", "yellow"] } ] },
+  { "subject": "kannada", "title": "ನಮ್ಮ ಮನೆಯ ಬೆಕ್ಕು", "summary": "ಮಿಟ್ಟು ಎಂಬ ಬೆಕ್ಕಿನ ಕಥೆ", "cover": "cat",
+    "pages": [
+      { "title": "ಮಿಟ್ಟು", "art": "cat house", "text": ["ನಮ್ಮ ಮನೆಯಲ್ಲಿ ಒಂದು ಬೆಕ್ಕು ಇದೆ. ಅದರ ಹೆಸರು ಮಿಟ್ಟು.", "ಮಿಟ್ಟುವಿನ ಬಣ್ಣ ಬಿಳಿ. ಅದರ ಬಾಲ ಉದ್ದ."] },
+      { "title": "ಮಿಟ್ಟು ಎಲ್ಲಿ?", "art": "pot cat", "text": ["ಒಂದು ದಿನ ಮಿಟ್ಟು ಕಾಣಲಿಲ್ಲ. ನಾನು ಮನೆಯೆಲ್ಲಾ ಹುಡುಕಿದೆ.", "ಮಡಕೆಯ ಹಿಂದಿನಿಂದ ‘ಮಿಯಾಂವ್’ ಎಂಬ ಸದ್ದು ಬಂತು!"] },
+      { "title": "ಪುಟ್ಟ ಮರಿಗಳು", "art": "cat*3", "text": ["ಅಲ್ಲಿ ಮಿಟ್ಟುವಿನ ಜೊತೆ ಎರಡು ಪುಟ್ಟ ಮರಿಗಳಿದ್ದವು.", "ಅಮ್ಮ ಒಂದು ಬಟ್ಟಲಿನಲ್ಲಿ ಹಾಲು ಇಟ್ಟರು. ನಮಗೆಲ್ಲ ತುಂಬಾ ಖುಷಿಯಾಯಿತು."] } ],
+    "quiz": [
+      { "q": "ಬೆಕ್ಕಿನ ಹೆಸರೇನು?", "right": "ಮಿಟ್ಟು", "wrong": ["ರಾಜು", "ಗೌರಿ"] },
+      { "q": "ಮಿಟ್ಟುವಿನ ಬಣ್ಣ ಯಾವುದು?", "right": "ಬಿಳಿ", "wrong": ["ಕಪ್ಪು", "ಕಂದು"] },
+      { "q": "ಮಿಟ್ಟು ಎಲ್ಲಿ ಇತ್ತು?", "right": "ಮಡಕೆಯ ಹಿಂದೆ", "wrong": ["ಮರದ ಮೇಲೆ", "ಶಾಲೆಯಲ್ಲಿ"] },
+      { "q": "ಎಷ್ಟು ಮರಿಗಳಿದ್ದವು?", "right": "ಎರಡು", "wrong": ["ನಾಲ್ಕು", "ಐದು"] },
+      { "q": "ಅಮ್ಮ ಏನು ಕೊಟ್ಟರು?", "right": "ಹಾಲು", "wrong": ["ನೀರು", "ಅನ್ನ"] } ] },
+  { "subject": "sanskrit", "title": "मम परिवारः", "summary": ["My family", "ನನ್ನ ಕುಟುಂಬ"], "cover": "granny boy girl",
+    "pages": [
+      { "title": "अहं रमा", "art": "girl", "text": ["मम नाम रमा। अहं बालिका अस्मि।", "एषः मम पिता। एषा मम माता।"] },
+      { "title": "मम भ्राता", "art": "boy ball", "text": ["एषः मम भ्राता। तस्य नाम सोमः।", "सोमः कन्दुकेन क्रीडति।"] },
+      { "title": "मम पितामही", "art": "granny house", "text": ["एषा मम पितामही। सा कथां वदति।", "वयं सर्वे गृहे वसामः।"] } ],
+    "words": [["पिता", "father", "ತಂದೆ"], ["माता", "mother", "ತಾಯಿ"], ["भ्राता", "brother", "ಸಹೋದರ"], ["पितामही", "grandmother", "ಅಜ್ಜಿ"], ["कन्दुकम्", "ball", "ಚೆಂಡು"], ["गृहम्", "house", "ಮನೆ"]],
+    "quiz": [
+      { "q": ["What does माता mean?", "माता ಎಂದರೆ ಯಾರು?"], "right": ["Mother", "ತಾಯಿ"], "wrong": [["Father", "ತಂದೆ"], ["Brother", "ಸಹೋದರ"]] },
+      { "q": ["What is the brother's name?", "ಸಹೋದರನ ಹೆಸರೇನು?"], "right": "सोमः", "wrong": ["रमा", "गजः"] },
+      { "q": ["Who tells stories?", "ಕಥೆ ಹೇಳುವವರು ಯಾರು?"], "right": "पितामही", "wrong": ["सोमः", "पिता"] },
+      { "q": ["What does गृहम् mean?", "गृहम् ಎಂದರೆ ಏನು?"], "right": ["House", "ಮನೆ"], "wrong": [["Ball", "ಚೆಂಡು"], ["School", "ಶಾಲೆ"]] },
+      { "q": ["Complete: मम ... रमा।", "ಪೂರ್ಣಗೊಳಿಸಿ: मम ... रमा।"], "right": "नाम", "wrong": ["गृहे", "कथां"] } ] },
+  { "subject": "maths", "title": ["Tens and ones", "ಹತ್ತುಗಳು ಮತ್ತು ಬಿಡಿಗಳು"], "summary": ["Bundling sticks to count faster", "ಕಡ್ಡಿಗಳ ಕಟ್ಟು ಮಾಡಿ ಬೇಗ ಎಣಿಸೋಣ"], "cover": "'10' '+' '4'",
+    "pages": [
+      { "title": ["A bundle of ten", "ಹತ್ತರ ಕಟ್ಟು"], "art": "stick*10", "text": [["Counting many sticks one by one is slow. So we tie ten sticks into one bundle.", "ಒಂದೊಂದೇ ಕಡ್ಡಿ ಎಣಿಸಿದರೆ ತಡವಾಗುತ್ತದೆ. ಆದ್ದರಿಂದ ಹತ್ತು ಕಡ್ಡಿಗಳನ್ನು ಸೇರಿಸಿ ಒಂದು ಕಟ್ಟು ಮಾಡುತ್ತೇವೆ."], ["One bundle is 10.", "ಒಂದು ಕಟ್ಟು ಎಂದರೆ 10."]] },
+      { "title": ["Fourteen", "ಹದಿನಾಲ್ಕು"], "art": "stick*10 '+' stick*4", "text": [["1 ten and 4 ones make 14.", "1 ಹತ್ತು ಮತ್ತು 4 ಬಿಡಿ ಸೇರಿದರೆ 14."], ["In 14, the 1 means one ten. It does not mean just one stick.", "14 ರಲ್ಲಿರುವ 1 ಎಂದರೆ ಒಂದು ಹತ್ತು. ಅದು ಒಂದೇ ಕಡ್ಡಿ ಅಲ್ಲ."]] },
+      { "title": ["Adding", "ಕೂಡೋಣ"], "art": "'14' '+' '23' '=' '37'", "text": [["14 + 23: add the ones, 4 + 3 = 7. Add the tens, 1 + 2 = 3.", "14 + 23: ಬಿಡಿಗಳನ್ನು ಕೂಡಿ, 4 + 3 = 7. ಹತ್ತುಗಳನ್ನು ಕೂಡಿ, 1 + 2 = 3."], ["3 tens and 7 ones make 37.", "3 ಹತ್ತು ಮತ್ತು 7 ಬಿಡಿ ಸೇರಿ 37."]] } ],
+    "quiz": [
+      { "q": ["How many ones are in one ten?", "ಒಂದು ಹತ್ತರಲ್ಲಿ ಎಷ್ಟು ಬಿಡಿಗಳಿವೆ?"], "right": "10", "wrong": ["1", "100"] },
+      { "q": ["2 tens and 5 ones make ...", "2 ಹತ್ತು ಮತ್ತು 5 ಬಿಡಿ ಸೇರಿದರೆ ..."], "right": "25", "wrong": ["52", "7"], "why": ["2 tens are 20, and 5 more make 25.", "2 ಹತ್ತು ಎಂದರೆ 20. ಇನ್ನೂ 5 ಸೇರಿದರೆ 25."] },
+      { "q": ["In 36, what does the 3 mean?", "36 ರಲ್ಲಿ 3 ಎಂದರೆ ಏನು?"], "right": ["3 tens", "3 ಹತ್ತು"], "wrong": [["3 ones", "3 ಬಿಡಿ"], ["36 tens", "36 ಹತ್ತು"]] },
+      { "q": "21 + 14 = ?", "right": "35", "wrong": ["34", "53"], "why": ["1 + 4 = 5 ones and 2 + 1 = 3 tens.", "1 + 4 = 5 ಬಿಡಿ, 2 + 1 = 3 ಹತ್ತು."] },
+      { "q": ["Which is more?", "ಯಾವುದು ಹೆಚ್ಚು?"], "right": "41", "wrong": ["14", "39"], "why": ["41 has 4 tens.", "41 ರಲ್ಲಿ 4 ಹತ್ತುಗಳಿವೆ."] } ] },
+  { "subject": "evs", "title": ["Water at home", "ಮನೆಯಲ್ಲಿ ನೀರು"], "summary": ["Where it comes from and how we save it", "ನೀರು ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ, ಹೇಗೆ ಉಳಿಸೋಣ"], "cover": "tap pot",
+    "pages": [
+      { "title": ["Where does it come from?", "ನೀರು ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ?"], "art": "well tap", "text": [["Some homes get water from a tap. Some bring it from a well or a borewell.", "ಕೆಲವು ಮನೆಗಳಿಗೆ ನಲ್ಲಿಯಿಂದ ನೀರು ಬರುತ್ತದೆ. ಕೆಲವರು ಬಾವಿ ಅಥವಾ ಕೊಳವೆ ಬಾವಿಯಿಂದ ತರುತ್ತಾರೆ."], ["But all of it first came as rain.", "ಆದರೆ ಆ ನೀರೆಲ್ಲ ಮೊದಲು ಮಳೆಯಾಗಿ ಬಂದದ್ದು."]] },
+      { "title": ["We use it all day", "ದಿನವಿಡೀ ಬೇಕು"], "art": "cup pot sprout", "text": [["We drink, cook, bathe and wash with water. Plants and animals need it too.", "ಕುಡಿಯಲು, ಅಡುಗೆಗೆ, ಸ್ನಾನಕ್ಕೆ, ತೊಳೆಯಲು ನೀರು ಬೇಕು. ಗಿಡಗಳಿಗೂ ಪ್ರಾಣಿಗಳಿಗೂ ಬೇಕು."], ["Drinking water must be clean. We boil it or filter it, and keep it covered.", "ಕುಡಿಯುವ ನೀರು ಶುದ್ಧವಾಗಿರಬೇಕು. ಅದನ್ನು ಕುದಿಸಿ ಅಥವಾ ಶೋಧಿಸಿ, ಮುಚ್ಚಿಡುತ್ತೇವೆ."]] },
+      { "title": ["Save every drop", "ಹನಿ ಹನಿ ಉಳಿಸೋಣ"], "art": "tap drop*3", "text": [["Close the tap tightly. Tell an elder if it drips.", "ನಲ್ಲಿಯನ್ನು ಸರಿಯಾಗಿ ನಿಲ್ಲಿಸಿ. ಸೋರುತ್ತಿದ್ದರೆ ಹಿರಿಯರಿಗೆ ಹೇಳಿ."], ["Water used to wash vegetables can go to the plants.", "ತರಕಾರಿ ತೊಳೆದ ನೀರನ್ನು ಗಿಡಗಳಿಗೆ ಹಾಕಬಹುದು."]] } ],
+    "quiz": [
+      { "q": ["Water in wells first came as ...", "ಬಾವಿಯ ನೀರು ಮೊದಲು ಯಾವುದಾಗಿ ಬಂತು?"], "right": ["rain", "ಮಳೆ"], "wrong": [["milk", "ಹಾಲು"], ["sand", "ಮರಳು"]] },
+      { "q": ["How do we make water safe to drink?", "ಕುಡಿಯುವ ನೀರನ್ನು ಶುದ್ಧ ಮಾಡುವುದು ಹೇಗೆ?"], "right": ["Boil it", "ಕುದಿಸಿ"], "wrong": [["Add mud", "ಮಣ್ಣು ಹಾಕಿ"], ["Keep it open", "ತೆರೆದಿಟ್ಟು"]] },
+      { "q": ["A tap is dripping. What should you do?", "ನಲ್ಲಿ ಸೋರುತ್ತಿದೆ. ಏನು ಮಾಡಬೇಕು?"], "right": ["Close it and tell an elder", "ನಿಲ್ಲಿಸಿ ಹಿರಿಯರಿಗೆ ಹೇಳಬೇಕು"], "wrong": [["Leave it", "ಹಾಗೇ ಬಿಡಬೇಕು"], ["Open it more", "ಇನ್ನೂ ತೆರೆಯಬೇಕು"]] },
+      { "q": ["Who needs water?", "ನೀರು ಯಾರಿಗೆ ಬೇಕು?"], "right": ["People, animals and plants", "ಜನ, ಪ್ರಾಣಿ ಮತ್ತು ಗಿಡಗಳಿಗೆ"], "wrong": [["Only people", "ಜನರಿಗೆ ಮಾತ್ರ"], ["Only fish", "ಮೀನಿಗೆ ಮಾತ್ರ"]] },
+      { "q": ["What can we do with water used to wash vegetables?", "ತರಕಾರಿ ತೊಳೆದ ನೀರನ್ನು ಏನು ಮಾಡಬಹುದು?"], "right": ["Give it to plants", "ಗಿಡಗಳಿಗೆ ಹಾಕಬಹುದು"], "wrong": [["Drink it", "ಕುಡಿಯಬಹುದು"], ["Put it on a book", "ಪುಸ್ತಕದ ಮೇಲೆ ಹಾಕಬಹುದು"]] } ] }
+] }

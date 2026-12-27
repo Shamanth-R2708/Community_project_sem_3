@@ -1,0 +1,36 @@
+{ "class": 5, "lessons": [
+  { "subject": "english", "title": "A letter to the river", "summary": "Reading and writing a letter", "cover": "letter boat",
+    "pages": [
+      { "title": "Dear Tunga", "art": "letter drop", "text": ["Dear River Tunga, my name is Faiz and I am ten. I live in the third house from your bank, the one with the blue door.", "Every morning I hear you before I see you. In August you roar. In April you only whisper."] },
+      { "title": "Something is wrong", "art": "fish boat", "text": ["Last week I saw plastic bags caught in your stones, and a small fish going round and round inside one of them. I lifted the bag and it swam away, but there were too many bags for one boy.", "So I told my class. On Saturday thirty of us came with gloves and sacks. We filled nineteen sacks by noon."] },
+      { "title": "A promise", "art": "girl boy drop", "text": ["We cannot make people stop in one day. But we have painted a sign, and we will come on the first Saturday of every month.", "Please keep talking in the mornings. Your friend, Faiz."] } ],
+    "quiz": [
+      { "q": "Who is the letter written to?", "right": "A river", "wrong": ["A teacher", "A fish"] },
+      { "q": "\"In April you only whisper.\" What does Faiz mean?", "right": "The river has little water in summer", "wrong": ["The river is asleep", "Faiz cannot hear well"] },
+      { "q": "How many sacks did the class fill?", "right": "Nineteen", "wrong": ["Thirty", "Ten"] },
+      { "q": "When will the children come again?", "right": "The first Saturday of every month", "wrong": ["Every morning", "Next August"] },
+      { "q": "How does a friendly letter begin?", "right": "With 'Dear' and a name", "wrong": ["With the date of birth", "With 'Your friend'"] } ] },
+  { "subject": "kannada", "title": "ಕೆರೆಯ ಹಬ್ಬ", "summary": "ಊರಿನವರೆಲ್ಲ ಸೇರಿ ಕೆರೆ ಉಳಿಸಿದ ಕಥೆ", "cover": "boat fish",
+    "pages": [
+      { "title": "ಬತ್ತಿದ ಕೆರೆ", "art": "sun pot", "text": ["ಹೊನ್ನೂರಿನ ಕೆರೆ ಮೂರು ವರ್ಷದಿಂದ ಬತ್ತಿತ್ತು. ಅದರ ತುಂಬ ಹೂಳು, ಕಸ ತುಂಬಿತ್ತು.", "‘ನಾವು ಚಿಕ್ಕವರಿದ್ದಾಗ ಈ ಕೆರೆಯಲ್ಲಿ ಈಜುತ್ತಿದ್ದೆವು’ ಎಂದು ತಾತ ಹೇಳಿದರು. ಮಕ್ಕಳಿಗೆ ನಂಬಲು ಕಷ್ಟವಾಯಿತು."] },
+      { "title": "ಎಲ್ಲರ ಕೈಗಳು", "art": "hand*3", "text": ["ಮಕ್ಕಳು ಮನೆಮನೆಗೆ ಹೋಗಿ ಎಲ್ಲರನ್ನೂ ಕರೆದರು. ಭಾನುವಾರ ಇನ್ನೂರು ಜನ ಗುದ್ದಲಿ, ಬುಟ್ಟಿ ಹಿಡಿದು ಬಂದರು.", "ಎಂಟು ವಾರ ಕೆಲಸ ನಡೆಯಿತು. ತೆಗೆದ ಹೂಳನ್ನು ರೈತರು ತಮ್ಮ ಹೊಲಗಳಿಗೆ ಹಾಕಿದರು. ಅದು ಒಳ್ಳೆಯ ಗೊಬ್ಬರ."] },
+      { "title": "ಮೊದಲ ಮಳೆ", "art": "cloud drop*3 boat", "text": ["ಜೂನ್ ತಿಂಗಳಲ್ಲಿ ಜೋರು ಮಳೆ ಬಂತು. ಬೆಳಿಗ್ಗೆ ಎದ್ದು ನೋಡಿದರೆ ಕೆರೆಯಲ್ಲಿ ನೀರು ಮಿನುಗುತ್ತಿತ್ತು!", "ಅಂದಿನಿಂದ ಊರಿನವರು ಪ್ರತಿ ವರ್ಷ ಕೆರೆಯ ಹಬ್ಬ ಮಾಡುತ್ತಾರೆ. ಹಬ್ಬದ ದಿನ ಮೊದಲ ಕೆಲಸ: ಕೆರೆಯ ಸುತ್ತ ಸ್ವಚ್ಛ ಮಾಡುವುದು."] } ],
+    "quiz": [
+      { "q": "ಕೆರೆ ಎಷ್ಟು ವರ್ಷದಿಂದ ಬತ್ತಿತ್ತು?", "right": "ಮೂರು", "wrong": ["ಎಂಟು", "ಹತ್ತು"] },
+      { "q": "ತೆಗೆದ ಹೂಳನ್ನು ಏನು ಮಾಡಿದರು?", "right": "ಹೊಲಗಳಿಗೆ ಹಾಕಿದರು", "wrong": ["ರಸ್ತೆಗೆ ಎಸೆದರು", "ಮಾರಿದರು"] },
+      { "q": "ಕೆರೆ ಯಾವಾಗ ತುಂಬಿತು?", "right": "ಜೂನ್ ತಿಂಗಳ ಮಳೆಯಲ್ಲಿ", "wrong": ["ಬೇಸಿಗೆಯಲ್ಲಿ", "ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ"] },
+      { "q": "‘ಬತ್ತಿತ್ತು’ ಎಂದರೆ ಏನು?", "right": "ಒಣಗಿತ್ತು", "wrong": ["ತುಂಬಿತ್ತು", "ಹರಿಯುತ್ತಿತ್ತು"] },
+      { "q": "ಈ ಕಥೆಯ ಮುಖ್ಯ ಸಂದೇಶ ಯಾವುದು?", "right": "ಒಟ್ಟಾಗಿ ಕೆಲಸ ಮಾಡಿದರೆ ದೊಡ್ಡ ಕೆಲಸವೂ ಸಾಧ್ಯ", "wrong": ["ಮಳೆ ಬಂದರೆ ಶಾಲೆಗೆ ರಜೆ", "ಮಕ್ಕಳು ಈಜಬಾರದು"] } ] },
+  { "subject": "sanskrit", "title": "सङ्ख्याः", "summary": ["Numbers in Sanskrit", "ಸಂಸ್ಕೃತದಲ್ಲಿ ಸಂಖ್ಯೆಗಳು"], "cover": "'१' '२' '३'",
+    "pages": [
+      { "title": "एकं द्वे त्रीणि", "art": "book mango*2 flower*3", "text": ["एकं पुस्तकम्। द्वे फले। त्रीणि पुष्पाणि।", "चत्वारि पत्राणि। पञ्च फलानि।"] },
+      { "title": "षट् तः दश", "art": "'६' '७' '८' '९' '१०'", "text": ["षट्, सप्त, अष्ट, नव, दश।", "वयं मिलित्वा गणयामः।"] },
+      { "title": "मम शरीरे", "art": "eye*2 hand", "text": ["मम एका नासिका अस्ति। मम द्वे नेत्रे स्तः।", "मम हस्ते पञ्च अङ्गुल्यः सन्ति।"] } ],
+    "words": [["एकम्", "one", "ಒಂದು"], ["द्वे", "two", "ಎರಡು"], ["त्रीणि", "three", "ಮೂರು"], ["चत्वारि", "four", "ನಾಲ್ಕು"], ["पञ्च", "five", "ಐದು"], ["दश", "ten", "ಹತ್ತು"], ["नेत्रे", "two eyes", "ಎರಡು ಕಣ್ಣುಗಳು"], ["नासिका", "nose", "ಮೂಗು"]],
+    "quiz": [
+      { "q": ["What does पञ्च mean?", "पञ्च ಎಂದರೆ ಎಷ್ಟು?"], "right": ["Five", "ಐದು"], "wrong": [["Four", "ನಾಲ್ಕು"], ["Six", "ಆರು"]] },
+      { "q": ["Which comes after सप्त?", "सप्त ನಂತರ ಯಾವುದು ಬರುತ್ತದೆ?"], "right": "अष्ट", "wrong": ["षट्", "दश"] },
+      { "q": ["How many eyes: मम ... नेत्रे स्तः।", "ಪೂರ್ಣಗೊಳಿಸಿ: मम ... नेत्रे स्तः।"], "right": "द्वे", "wrong": ["एका", "पञ्च"] },
+      { "q": ["What does नासिका mean?", "नासिका ಎಂದರೆ ಏನು?"], "right": ["Nose", "ಮೂಗು"], "wrong": [["Hand", "ಕೈ"], ["Eye", "ಕಣ್ಣು"]] },
+      { "q": ["Which is ten?", "ಹತ್ತು ಯಾವುದು?"], "right": "दश", "wrong": ["नव", "त्रीणि"] } ] }
+] }

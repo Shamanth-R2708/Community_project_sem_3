@@ -1,0 +1,58 @@
+{ "class": 3, "lessons": [
+  { "subject": "english", "title": "The bus that waited", "summary": "A driver, a late boy and a kind village", "cover": "bus",
+    "pages": [
+      { "title": "Every day at eight", "art": "bus tree", "text": ["The green bus came to Hosahalli at eight o'clock every morning. Seven children stood under the neem tree and climbed in.", "The driver, Mr Basappa, always counted them. \"One, two, three, four, five, six, seven. Good! Let us go.\""] },
+      { "title": "Only six", "art": "bus clock", "text": ["One Monday there were only six. \"Where is Imran?\" asked the driver. Nobody knew.", "The bus waited. Five minutes went by. Then they saw Imran running, with one slipper in his hand."] },
+      { "title": "The slipper", "art": "boy bus", "text": ["\"My slipper broke,\" said Imran, out of breath. Mr Basappa took out a pin and a bit of string and fixed it.", "\"A bus is only full when everybody is in it,\" he said. All seven children laughed, and off they went."] } ],
+    "quiz": [
+      { "q": "At what time did the bus come?", "right": "Eight o'clock", "wrong": ["Seven o'clock", "Nine o'clock"] },
+      { "q": "Why was Imran late?", "right": "His slipper broke", "wrong": ["He was asleep", "He missed the road"] },
+      { "q": "How did the driver know a child was missing?", "right": "He counted them", "wrong": ["He called their homes", "The bell rang"] },
+      { "q": "Which word describes Mr Basappa best?", "right": "kind", "wrong": ["angry", "lazy"] },
+      { "q": "Choose the right word: The children ___ in the bus.", "right": "are", "wrong": ["is", "am"] } ] },
+  { "subject": "kannada", "title": "ಮಾವಿನ ಮರದ ನೆರಳು", "summary": "ಮರ ಕಡಿಯಬೇಡಿ ಎಂದ ಮಕ್ಕಳ ಕಥೆ", "cover": "tree mango",
+    "pages": [
+      { "title": "ಶಾಲೆಯ ಮರ", "art": "school tree", "text": ["ನಮ್ಮ ಶಾಲೆಯ ಅಂಗಳದಲ್ಲಿ ಒಂದು ದೊಡ್ಡ ಮಾವಿನ ಮರವಿದೆ. ಮಧ್ಯಾಹ್ನ ನಾವು ಅದರ ನೆರಳಿನಲ್ಲಿ ಕುಳಿತು ಊಟ ಮಾಡುತ್ತೇವೆ.", "ಮರದ ಮೇಲೆ ಗಿಳಿ, ಅಳಿಲು, ಇರುವೆಗಳು ಇವೆ. ಅವೂ ನಮ್ಮ ಗೆಳೆಯರೇ."] },
+      { "title": "ಒಂದು ಸುದ್ದಿ", "art": "tree boy girl", "text": ["ಒಂದು ದಿನ ಹೊಸ ಕೋಣೆ ಕಟ್ಟಲು ಮರ ಕಡಿಯಬೇಕು ಎಂಬ ಸುದ್ದಿ ಬಂತು. ಮಕ್ಕಳಿಗೆ ಬೇಸರವಾಯಿತು.", "ಸುಮಾ ಒಂದು ಚಿತ್ರ ಬರೆದಳು. ಕೋಣೆಯನ್ನು ಮರದ ಪಕ್ಕದಲ್ಲಿ ಕಟ್ಟಬಹುದು ಎಂದು ಅದರಲ್ಲಿ ತೋರಿಸಿದಳು."] },
+      { "title": "ಮರ ಉಳಿಯಿತು", "art": "tree mango*3", "text": ["ಮುಖ್ಯ ಶಿಕ್ಷಕರು ಚಿತ್ರ ನೋಡಿ ನಕ್ಕರು. ‘ಇದು ಒಳ್ಳೆಯ ಉಪಾಯ’ ಎಂದರು.", "ಈಗ ಹೊಸ ಕೋಣೆಯೂ ಇದೆ, ಮರವೂ ಇದೆ. ಬೇಸಿಗೆಯಲ್ಲಿ ಎಲ್ಲರಿಗೂ ಮಾವಿನ ಹಣ್ಣು!"] } ],
+    "quiz": [
+      { "q": "ಶಾಲೆಯ ಅಂಗಳದಲ್ಲಿ ಯಾವ ಮರವಿದೆ?", "right": "ಮಾವಿನ ಮರ", "wrong": ["ತೆಂಗಿನ ಮರ", "ಬೇವಿನ ಮರ"] },
+      { "q": "ಮರ ಕಡಿಯಬೇಕು ಎಂದು ಹೇಳಿದ್ದು ಏಕೆ?", "right": "ಹೊಸ ಕೋಣೆ ಕಟ್ಟಲು", "wrong": ["ಹಣ್ಣು ಕೀಳಲು", "ಆಟ ಆಡಲು"] },
+      { "q": "ಚಿತ್ರ ಬರೆದವರು ಯಾರು?", "right": "ಸುಮಾ", "wrong": ["ಮುಖ್ಯ ಶಿಕ್ಷಕರು", "ಗಿಳಿ"] },
+      { "q": "‘ನೆರಳು’ ಪದದ ವಿರುದ್ಧ ಪದ ಯಾವುದು?", "right": "ಬಿಸಿಲು", "wrong": ["ಮಳೆ", "ಮರ"] },
+      { "q": "ಕಥೆಯ ಕೊನೆಯಲ್ಲಿ ಏನಾಯಿತು?", "right": "ಮರ ಉಳಿಯಿತು", "wrong": ["ಮರ ಬಿತ್ತು", "ಶಾಲೆ ಮುಚ್ಚಿತು"] } ] },
+  { "subject": "sanskrit", "title": "पशवः पक्षिणः च", "summary": ["Animals and birds", "ಪ್ರಾಣಿಗಳು ಮತ್ತು ಪಕ್ಷಿಗಳು"], "cover": "cow bird",
+    "pages": [
+      { "title": "धेनुः", "art": "cow", "text": ["एषा धेनुः। धेनुः तृणं खादति।", "धेनुः दुग्धं ददाति।"] },
+      { "title": "खगः", "art": "bird tree", "text": ["एषः खगः। खगः आकाशे उत्पतति।", "खगः वृक्षे वसति।"] },
+      { "title": "मत्स्यः", "art": "fish drop", "text": ["एषः मत्स्यः। मत्स्यः जले तरति।", "पशवः पक्षिणः च अस्माकं मित्राणि।"] } ],
+    "words": [["धेनुः", "cow", "ಹಸು"], ["तृणम्", "grass", "ಹುಲ್ಲು"], ["दुग्धम्", "milk", "ಹಾಲು"], ["खगः", "bird", "ಹಕ್ಕಿ"], ["वृक्षः", "tree", "ಮರ"], ["मत्स्यः", "fish", "ಮೀನು"], ["जलम्", "water", "ನೀರು"]],
+    "quiz": [
+      { "q": ["What does the cow give?", "ಹಸು ಏನು ಕೊಡುತ್ತದೆ?"], "right": "दुग्धम्", "wrong": ["तृणम्", "जलम्"] },
+      { "q": ["Where does the bird live?", "ಹಕ್ಕಿ ಎಲ್ಲಿ ವಾಸಿಸುತ್ತದೆ?"], "right": "वृक्षे", "wrong": ["जले", "गृहे"] },
+      { "q": ["What does मत्स्यः mean?", "मत्स्यः ಎಂದರೆ ಏನು?"], "right": ["Fish", "ಮೀನು"], "wrong": [["Cow", "ಹಸು"], ["Bird", "ಹಕ್ಕಿ"]] },
+      { "q": ["Complete: धेनुः तृणं ...", "ಪೂರ್ಣಗೊಳಿಸಿ: धेनुः तृणं ..."], "right": "खादति", "wrong": ["तरति", "उत्पतति"] },
+      { "q": ["What does जलम् mean?", "जलम् ಎಂದರೆ ಏನು?"], "right": ["Water", "ನೀರು"], "wrong": [["Milk", "ಹಾಲು"], ["Sky", "ಆಕಾಶ"]] } ] },
+  { "subject": "maths", "title": ["Groups that are equal", "ಸಮಾನ ಗುಂಪುಗಳು"], "summary": ["What multiplication really means", "ಗುಣಾಕಾರ ಎಂದರೆ ನಿಜವಾಗಿ ಏನು"], "cover": "grid:3x4",
+    "pages": [
+      { "title": ["Adding the same number", "ಒಂದೇ ಸಂಖ್ಯೆಯನ್ನು ಕೂಡುವುದು"], "art": "flower*4 '·' flower*4 '·' flower*4", "text": [["Lakshmi makes 3 garlands. Each has 4 flowers. 4 + 4 + 4 = 12.", "ಲಕ್ಷ್ಮಿ 3 ಹಾರ ಮಾಡುತ್ತಾಳೆ. ಪ್ರತಿ ಹಾರದಲ್ಲಿ 4 ಹೂಗಳಿವೆ. 4 + 4 + 4 = 12."], ["There is a shorter way to write it: 3 × 4 = 12. We say: 3 groups of 4.", "ಇದನ್ನು ಚಿಕ್ಕದಾಗಿ ಹೀಗೆ ಬರೆಯಬಹುದು: 3 × 4 = 12. ಅಂದರೆ 4 ರ 3 ಗುಂಪು."]] },
+      { "title": ["Rows and columns", "ಸಾಲು ಮತ್ತು ಕಂಬಸಾಲು"], "art": "grid:3x4", "text": [["Here are 3 rows with 4 in each row. Count them: 12.", "ಇಲ್ಲಿ 3 ಸಾಲುಗಳಿವೆ. ಪ್ರತಿ ಸಾಲಿನಲ್ಲಿ 4. ಎಣಿಸಿ: 12."], ["Turn the page sideways. Now it is 4 rows of 3. Still 12! So 3 × 4 is the same as 4 × 3.", "ಪುಟವನ್ನು ಅಡ್ಡ ತಿರುಗಿಸಿ. ಈಗ 3 ರ 4 ಸಾಲು. ಆಗಲೂ 12! ಹಾಗಾಗಿ 3 × 4 ಮತ್ತು 4 × 3 ಒಂದೇ."]] },
+      { "title": ["Groups must be equal", "ಗುಂಪುಗಳು ಸಮ ಇರಬೇಕು"], "art": "mango*2 '·' mango*3", "text": [["2 mangoes in one bag and 3 in another are not equal groups. Here we add: 2 + 3.", "ಒಂದು ಚೀಲದಲ್ಲಿ 2, ಇನ್ನೊಂದರಲ್ಲಿ 3 ಹಣ್ಣು ಇದ್ದರೆ ಅವು ಸಮಾನ ಗುಂಪಲ್ಲ. ಇಲ್ಲಿ ಕೂಡುತ್ತೇವೆ: 2 + 3."], ["We multiply only when every group has the same number.", "ಪ್ರತಿ ಗುಂಪಿನಲ್ಲೂ ಒಂದೇ ಸಂಖ್ಯೆ ಇದ್ದಾಗ ಮಾತ್ರ ಗುಣಿಸುತ್ತೇವೆ."]] } ],
+    "quiz": [
+      { "q": ["5 + 5 + 5 is the same as ...", "5 + 5 + 5 ಯಾವುದಕ್ಕೆ ಸಮ?"], "right": "3 × 5", "wrong": ["5 × 5", "3 + 5"], "why": ["There are 3 groups of 5.", "5 ರ 3 ಗುಂಪುಗಳಿವೆ."] },
+      { "q": ["4 bicycles. How many wheels?", "4 ಸೈಕಲ್‌ಗಳು. ಎಷ್ಟು ಚಕ್ರಗಳು?"], "right": "8", "wrong": ["6", "4"], "why": ["4 groups of 2 make 8.", "2 ರ 4 ಗುಂಪು ಸೇರಿ 8."] },
+      { "q": ["6 × 2 is the same as ...", "6 × 2 ಯಾವುದಕ್ಕೆ ಸಮ?"], "right": "2 × 6", "wrong": ["6 + 2", "2 × 2"] },
+      { "q": ["Which can be written with ×?", "ಯಾವುದನ್ನು × ಬಳಸಿ ಬರೆಯಬಹುದು?"], "right": "3 + 3 + 3", "wrong": ["3 + 4 + 5", "1 + 2"], "why": ["All the groups are equal.", "ಎಲ್ಲಾ ಗುಂಪುಗಳೂ ಸಮಾನ."] },
+      { "q": ["5 rows of chairs with 4 in each row. How many chairs?", "5 ಸಾಲು ಕುರ್ಚಿ, ಪ್ರತಿ ಸಾಲಿನಲ್ಲಿ 4. ಒಟ್ಟು ಎಷ್ಟು?"], "right": "20", "wrong": ["9", "16"], "why": "5 × 4 = 20" } ] },
+  { "subject": "evs", "title": ["What a plant does", "ಗಿಡದ ಕೆಲಸ"], "summary": ["Roots, stem, leaves, flowers and fruit", "ಬೇರು, ಕಾಂಡ, ಎಲೆ, ಹೂವು ಮತ್ತು ಹಣ್ಣು"], "cover": "sprout sun",
+    "pages": [
+      { "title": ["Under the ground", "ನೆಲದ ಕೆಳಗೆ"], "art": "sprout drop", "text": [["Roots hold the plant in the soil. They drink water from it too.", "ಬೇರುಗಳು ಗಿಡವನ್ನು ಮಣ್ಣಿನಲ್ಲಿ ಹಿಡಿದಿಡುತ್ತವೆ. ಮಣ್ಣಿನಿಂದ ನೀರನ್ನೂ ಹೀರುತ್ತವೆ."], ["We eat some roots. Carrot and radish are roots.", "ಕೆಲವು ಬೇರುಗಳನ್ನು ನಾವು ತಿನ್ನುತ್ತೇವೆ. ಗಜ್ಜರಿ ಮತ್ತು ಮೂಲಂಗಿ ಬೇರುಗಳು."]] },
+      { "title": ["Up in the light", "ಬೆಳಕಿನ ಕಡೆಗೆ"], "art": "sun leaf", "text": [["The stem stands straight and carries water up to the leaves.", "ಕಾಂಡ ನೇರವಾಗಿ ನಿಂತು ಎಲೆಗಳಿಗೆ ನೀರನ್ನು ಸಾಗಿಸುತ್ತದೆ."], ["Leaves use sunlight, air and water to make food for the whole plant.", "ಎಲೆಗಳು ಬೆಳಕು, ಗಾಳಿ ಮತ್ತು ನೀರನ್ನು ಬಳಸಿ ಇಡೀ ಗಿಡಕ್ಕೆ ಆಹಾರ ತಯಾರಿಸುತ್ತವೆ."]] },
+      { "title": ["Flower to fruit", "ಹೂವಿನಿಂದ ಹಣ್ಣು"], "art": "flower mango seed", "text": [["Many flowers slowly turn into fruit. Inside the fruit are seeds.", "ಅನೇಕ ಹೂವುಗಳು ನಿಧಾನವಾಗಿ ಹಣ್ಣಾಗುತ್ತವೆ. ಹಣ್ಣಿನೊಳಗೆ ಬೀಜಗಳಿರುತ್ತವೆ."], ["A seed can grow into a new plant. So the story starts again.", "ಬೀಜದಿಂದ ಹೊಸ ಗಿಡ ಬೆಳೆಯುತ್ತದೆ. ಹೀಗೆ ಕಥೆ ಮತ್ತೆ ಶುರುವಾಗುತ್ತದೆ."]] } ],
+    "quiz": [
+      { "q": ["Which part drinks water from the soil?", "ಮಣ್ಣಿನಿಂದ ನೀರು ಹೀರುವ ಭಾಗ ಯಾವುದು?"], "right": ["Root", "ಬೇರು"], "wrong": [["Flower", "ಹೂವು"], ["Fruit", "ಹಣ್ಣು"]] },
+      { "q": ["Where does a plant make its food?", "ಗಿಡ ಆಹಾರವನ್ನು ಎಲ್ಲಿ ತಯಾರಿಸುತ್ತದೆ?"], "right": ["In the leaves", "ಎಲೆಗಳಲ್ಲಿ"], "wrong": [["In the roots", "ಬೇರಿನಲ್ಲಿ"], ["In the seeds", "ಬೀಜದಲ್ಲಿ"]] },
+      { "q": ["Which of these is a root we eat?", "ನಾವು ತಿನ್ನುವ ಬೇರು ಯಾವುದು?"], "right": ["Carrot", "ಗಜ್ಜರಿ"], "wrong": [["Mango", "ಮಾವು"], ["Spinach", "ಪಾಲಕ್"]] },
+      { "q": ["What is found inside a fruit?", "ಹಣ್ಣಿನೊಳಗೆ ಏನಿರುತ್ತದೆ?"], "right": ["Seeds", "ಬೀಜ"], "wrong": [["Roots", "ಬೇರು"], ["Soil", "ಮಣ್ಣು"]] },
+      { "q": ["What does a leaf need to make food?", "ಆಹಾರ ತಯಾರಿಸಲು ಎಲೆಗೆ ಏನು ಬೇಕು?"], "right": ["Sunlight, air and water", "ಬೆಳಕು, ಗಾಳಿ, ನೀರು"], "wrong": [["Only soil", "ಮಣ್ಣು ಮಾತ್ರ"], ["Darkness", "ಕತ್ತಲೆ"]] } ] }
+] }

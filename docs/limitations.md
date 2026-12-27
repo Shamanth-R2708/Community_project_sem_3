@@ -2,32 +2,33 @@
 
 ## Not done, or not proved
 
-- **No fluent reader has checked the Kannada.** It must be read by a Kannada teacher before children use it.
-- **No school has used it yet.** There has been no pilot with real students or teachers.
-- **Tested only on a Windows laptop** with Microsoft Edge, including at phone sizes and with the processor slowed four times. Not on a real Android phone, a 2 GB lab PC, or a Raspberry Pi. Safari and Firefox are untested.
-- **The Docker files have not been run.** The https configuration has.
-- **S3 storage** was tested against a stand-in, not against MinIO or R2.
-- **There are eight chapters**, for Classes 5 to 7, in Mathematics, Science and Environmental Studies. They are original and follow common topics for these classes, but nobody has checked them against the Karnataka textbooks chapter by chapter. The other classes are empty until teachers add lessons.
-- **The videos are silent**, with words on screen in both languages.
+- **No fluent reader has checked the Kannada and Sanskrit.** A teacher of each must read them before children do.
+- **No school has used it yet.** There has been no pilot.
+- **Tested only on a Windows laptop** with Microsoft Edge, including at phone and tablet sizes. Not on a real phone, a 2 GB lab PC or a Raspberry Pi. Safari and Firefox are untested, and so is a screen reader.
+- **The Docker files have not been run.**
+- **The example lessons are short**, one for each subject in each class (Mathematics and EVS in Class 5 have two). They are original and follow common topics, but nobody has checked them against the Karnataka textbooks.
+- **The example videos** are animated lessons shown by the app. Two are real video files. Reading aloud uses the device's own voices, and many devices have none for Kannada or Sanskrit; then the words are shown without sound.
 
 ## Limits by design
 
-- Teachers need a connection for the staff pages. Only text they are typing is kept through a break.
-- Uploads are not shrunk on the device, except pictures. A teacher must compress a video first.
+- Saving for offline needs https, or the computer the server runs on. Browsers insist on this. At a plain `http://192.168…` address everything else works.
+- The first login on a device needs the server.
+- Teachers need a connection to upload, write quizzes and approve.
+- Videos are not shrunk before sending. A teacher must compress a very large one first.
 - PDFs are drawn as pictures, so a screen reader cannot read them inside the app. The file can be downloaded.
-- Read-aloud needs a voice on the device. Many have English and no Kannada; the button is then hidden for Kannada.
-- Questions have one right answer among 2 to 5 choices. No other kinds.
-- One administrator level covers all schools in a library.
-- An uploaded file cannot be edited. Delete it and upload again.
-- If two people save lessons in the same instant on a busy server, a device could in theory miss one of them until it is next changed. This has not been seen.
+- Questions have one right answer among three.
+- One library is one school.
+
+## Left out of the second version
+
+The first version had picture PINs, an office account, set work with dates, bilingual notes and USB packs. The new brief replaced the accounts and the navigation, and these did not fit it any more. They are in the Git history at commit `9afebe1`.
 
 ## What could come next
 
-1. A pilot in one school, with the Kannada checked first
-2. Hindi, Tamil, Telugu and Urdu. Urdu also needs the layout turned right to left
-3. Recorded voices for lessons, since many devices have no Kannada voice
-4. More kinds of question: match, order, fill in
-5. An administrator for each school
-6. Moving a class up to the next year with its records
-7. Lessons mapped to the official learning outcomes
-8. A parents' consent form
+1. A pilot in one school, with the Kannada and Sanskrit checked first
+2. An invitation or approval for new teachers
+3. Recorded voices for lessons
+4. Moving a class up to the next year with its records
+5. More kinds of question: match, order, fill in
+6. Lessons mapped to the official learning outcomes
+7. A parents' consent form

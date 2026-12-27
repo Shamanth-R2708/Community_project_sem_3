@@ -1,0 +1,47 @@
+{ "class": 7, "lessons": [
+  { "subject": "english", "title": "The missing last page", "summary": "A mystery in the school library", "cover": "book magnifier",
+    "pages": [
+      { "title": "Page 212", "art": "book girl", "text": ["Zoya turned page 211 with shaking hands. The captain had found the cave, the tide was rising, and the lamp was going out. She turned the page. There was nothing. Somebody had torn out page 212.", "She checked the card inside the cover. Four names. One of them had the answer."] },
+      { "title": "Four readers", "art": "magnifier letter", "text": ["The first reader had moved to Mysuru. The second said the page was there when she returned it. The third had never got past chapter two, and blushed when he admitted it.", "The fourth was the watchman, Mr Pinto. \"I do not read stories,\" he said, a little too quickly."] },
+      { "title": "In the drawer", "art": "lamp letter", "text": ["Zoya noticed a frame on his desk. Behind the glass was a torn page. \"My son drew that ship on the back of it before he went to sea,\" Mr Pinto said quietly. \"I should have asked. I am sorry.\"", "Zoya read the page through the glass and learned how the story ended. Then she copied it out neatly, pasted the copy into the book, and left the frame where it was."] } ],
+    "quiz": [
+      { "q": "What was wrong with the book?", "right": "The last page was torn out", "wrong": ["It was wet", "It had no cover"] },
+      { "q": "How did Zoya find the names of earlier readers?", "right": "From the card inside the cover", "wrong": ["From the watchman", "From a newspaper"] },
+      { "q": "\"A little too quickly\" suggests that Mr Pinto was ...", "right": "hiding something", "wrong": ["very busy", "telling a joke"] },
+      { "q": "Why had he kept the page?", "right": "His son had drawn on it", "wrong": ["He liked the ending", "He wanted to sell it"] },
+      { "q": "What kind of person is Zoya at the end?", "right": "Understanding", "wrong": ["Careless", "Boastful"] } ] },
+  { "subject": "kannada", "title": "ಊರಿನ ಗ್ರಂಥಾಲಯ", "summary": "ಒಂದು ಖಾಲಿ ಕೋಣೆ ಗ್ರಂಥಾಲಯವಾದ ಬಗೆ", "cover": "house book*2",
+    "pages": [
+      { "title": "ಖಾಲಿ ಕೋಣೆ", "art": "house", "text": ["ನಮ್ಮೂರ ಹಳೆಯ ಅಂಚೆ ಕಚೇರಿ ಹಲವು ವರ್ಷಗಳಿಂದ ಖಾಲಿಯಾಗಿತ್ತು. ಕಿಟಕಿಯ ಗಾಜು ಒಡೆದಿತ್ತು, ಬಾಗಿಲಿಗೆ ಜೇಡರ ಬಲೆ ಕಟ್ಟಿತ್ತು.", "‘ಈ ಕೋಣೆಯನ್ನು ಪುಸ್ತಕಗಳಿಗೆ ಕೊಡಿ’ ಎಂದು ಏಳನೇ ತರಗತಿಯ ಮಕ್ಕಳು ಗ್ರಾಮ ಪಂಚಾಯಿತಿಗೆ ಅರ್ಜಿ ಬರೆದರು."] },
+      { "title": "ಪುಸ್ತಕಗಳು ಬಂದವು", "art": "book*5", "text": ["ಪಂಚಾಯಿತಿ ಒಪ್ಪಿಗೆ ಕೊಟ್ಟಿತು. ಬಡಗಿ ರಾಮಣ್ಣ ಕಪಾಟು ಮಾಡಿಕೊಟ್ಟರು. ಪ್ರತಿ ಮನೆಯಿಂದ ಒಂದೊಂದು ಪುಸ್ತಕ ಬಂತು.", "ಯಾರೋ ಅಡುಗೆಯ ಪುಸ್ತಕ ಕೊಟ್ಟರು, ಯಾರೋ ಕಾದಂಬರಿ ಕೊಟ್ಟರು. ನಿವೃತ್ತ ಶಿಕ್ಷಕಿ ಸರೋಜಮ್ಮ ತಮ್ಮ ನೂರು ಪುಸ್ತಕಗಳನ್ನೂ ಕೊಟ್ಟರು."] },
+      { "title": "ಬೆಳಕಿನ ಕೋಣೆ", "art": "lamp book granny", "text": ["ಈಗ ಸಂಜೆ ಆರಕ್ಕೆ ಅಲ್ಲಿ ದೀಪ ಹೊತ್ತಿಕೊಳ್ಳುತ್ತದೆ. ಮಕ್ಕಳು ಕಥೆ ಓದುತ್ತಾರೆ, ಹಿರಿಯರು ಪತ್ರಿಕೆ ಓದುತ್ತಾರೆ.", "ಓದಲು ಬಾರದ ನಂಜಜ್ಜನಿಗೆ ಐದನೇ ತರಗತಿಯ ದೀಪಾ ದಿನವೂ ಓದಿ ಹೇಳುತ್ತಾಳೆ. ‘ನನಗೆ ಎಂಬತ್ತು ವರ್ಷ. ಈಗ ನನ್ನ ಶಾಲೆ ಶುರುವಾಯಿತು’ ಎನ್ನುತ್ತಾರೆ ಅವರು."] } ],
+    "quiz": [
+      { "q": "ಖಾಲಿ ಕೋಣೆ ಮೊದಲು ಏನಾಗಿತ್ತು?", "right": "ಅಂಚೆ ಕಚೇರಿ", "wrong": ["ಆಸ್ಪತ್ರೆ", "ಅಂಗಡಿ"] },
+      { "q": "ಮಕ್ಕಳು ಯಾರಿಗೆ ಅರ್ಜಿ ಬರೆದರು?", "right": "ಗ್ರಾಮ ಪಂಚಾಯಿತಿಗೆ", "wrong": ["ಮುಖ್ಯಮಂತ್ರಿಗೆ", "ಅಂಚೆಯವರಿಗೆ"] },
+      { "q": "ಕಪಾಟು ಮಾಡಿಕೊಟ್ಟವರು ಯಾರು?", "right": "ರಾಮಣ್ಣ", "wrong": ["ನಂಜಜ್ಜ", "ಸರೋಜಮ್ಮ"] },
+      { "q": "‘ಈಗ ನನ್ನ ಶಾಲೆ ಶುರುವಾಯಿತು’ ಎಂಬ ಮಾತಿನ ಅರ್ಥವೇನು?", "right": "ಕಲಿಯಲು ವಯಸ್ಸಿನ ಮಿತಿ ಇಲ್ಲ", "wrong": ["ಅವರು ಶಿಕ್ಷಕರಾದರು", "ಶಾಲೆಗೆ ಹೊಸ ಕಟ್ಟಡ ಬಂತು"] },
+      { "q": "‘ನಿವೃತ್ತ’ ಎಂದರೆ ಏನು?", "right": "ಕೆಲಸದ ಅವಧಿ ಮುಗಿಸಿದವರು", "wrong": ["ಹೊಸದಾಗಿ ಸೇರಿದವರು", "ಓದಲು ಬಾರದವರು"] } ] },
+  { "subject": "sanskrit", "title": "जलस्य महत्त्वम्", "summary": ["Why water matters", "ನೀರಿನ ಮಹತ್ವ"], "cover": "drop pot",
+    "pages": [
+      { "title": "जलं जीवनम्", "art": "drop sprout fish", "text": ["जलं जीवनस्य आधारः अस्ति। जलं विना न मनुष्याः जीवन्ति, न पशवः, न वृक्षाः।", "वयं जलं पिबामः। वयं जलेन स्नानं कुर्मः।"] },
+      { "title": "वर्षाकालः", "art": "cloud drop*3", "text": ["वर्षाकाले मेघाः वर्षन्ति। तदा नद्यः तडागाः च जलेन पूर्णाः भवन्ति।", "कृषकाः जलेन क्षेत्राणि सिञ्चन्ति।"] },
+      { "title": "जलं रक्षामः", "art": "tap hand", "text": ["ग्रीष्मकाले जलं न्यूनं भवति। अतः जलस्य अपव्ययः न करणीयः।", "यदि वयं जलं रक्षामः, तर्हि जलम् अस्मान् रक्षति।"] } ],
+    "words": [["आधारः", "support, basis", "ಆಧಾರ"], ["विना", "without", "ಇಲ್ಲದೆ"], ["मेघाः", "clouds", "ಮೋಡಗಳು"], ["तडागाः", "lakes", "ಕೆರೆಗಳು"], ["कृषकाः", "farmers", "ರೈತರು"], ["न्यूनम्", "less", "ಕಡಿಮೆ"], ["अपव्ययः", "waste", "ವ್ಯರ್ಥ"]],
+    "quiz": [
+      { "q": "जीवनस्य आधारः किम् अस्ति?", "right": "जलम्", "wrong": ["धनम्", "वस्त्रम्"] },
+      { "q": "मेघाः कदा वर्षन्ति?", "right": "वर्षाकाले", "wrong": ["ग्रीष्मकाले", "रात्रौ एव"] },
+      { "q": "के क्षेत्राणि सिञ्चन्ति?", "right": "कृषकाः", "wrong": ["मेघाः", "मत्स्याः"] },
+      { "q": "ग्रीष्मकाले जलं कीदृशं भवति?", "right": "न्यूनम्", "wrong": ["अधिकम्", "मधुरम्"] },
+      { "q": ["What does अपव्ययः mean?", "अपव्ययः ಎಂದರೆ ಏನು?"], "right": ["Waste", "ವ್ಯರ್ಥ"], "wrong": [["Rain", "ಮಳೆ"], ["Garden", "ಉದ್ಯಾನ"]] } ] },
+  { "subject": "social", "title": ["Stones that speak", "ಮಾತನಾಡುವ ಕಲ್ಲುಗಳು"], "summary": ["How inscriptions tell us about the past", "ಶಾಸನಗಳು ಇತಿಹಾಸವನ್ನು ಹೇಳುವ ಬಗೆ"], "cover": "stone",
+    "pages": [
+      { "title": ["Writing that lasts", "ಅಳಿಯದ ಬರಹ"], "art": "stone sun", "text": [["Paper rots and palm leaves break. So kings and villages who wanted to be remembered cut their words into stone or copper. These are called inscriptions.", "ಕಾಗದ ಕೊಳೆಯುತ್ತದೆ, ತಾಳೆಗರಿ ಮುರಿಯುತ್ತದೆ. ಆದ್ದರಿಂದ ನೆನಪಿನಲ್ಲಿ ಉಳಿಯಬೇಕೆಂದ ರಾಜರು ಮತ್ತು ಊರಿನವರು ಕಲ್ಲು ಅಥವಾ ತಾಮ್ರದ ಮೇಲೆ ಬರೆಸಿದರು. ಇವೇ ಶಾಸನಗಳು."], ["The Halmidi inscription, found in Hassan district, is among the oldest known inscriptions in Kannada. It is about 1,500 years old.", "ಹಾಸನ ಜಿಲ್ಲೆಯಲ್ಲಿ ಸಿಕ್ಕ ಹಲ್ಮಿಡಿ ಶಾಸನವು ಕನ್ನಡದ ಅತ್ಯಂತ ಹಳೆಯ ಶಾಸನಗಳಲ್ಲಿ ಒಂದು. ಅದಕ್ಕೆ ಸುಮಾರು 1,500 ವರ್ಷ."]] },
+      { "title": ["What do they say?", "ಅವು ಏನು ಹೇಳುತ್ತವೆ?"], "art": "stone coin*2 grain", "text": [["Some praise a king. Some record a gift of land, a tax, or a new lake. A hero stone remembers a person who died protecting the village.", "ಕೆಲವು ರಾಜನನ್ನು ಹೊಗಳುತ್ತವೆ. ಕೆಲವು ಭೂಮಿ ದಾನ, ತೆರಿಗೆ ಅಥವಾ ಹೊಸ ಕೆರೆಯ ಬಗ್ಗೆ ಹೇಳುತ್ತವೆ. ಊರನ್ನು ಕಾಪಾಡಲು ಪ್ರಾಣ ಕೊಟ್ಟವರ ನೆನಪಿಗೆ ವೀರಗಲ್ಲು ನಿಲ್ಲಿಸುತ್ತಿದ್ದರು."], ["From these we learn what people grew, what they paid and what they cared about.", "ಜನ ಏನು ಬೆಳೆಯುತ್ತಿದ್ದರು, ಎಷ್ಟು ತೆರಿಗೆ ಕೊಡುತ್ತಿದ್ದರು, ಯಾವುದಕ್ಕೆ ಬೆಲೆ ಕೊಡುತ್ತಿದ್ದರು ಎಂಬುದು ಇವುಗಳಿಂದ ತಿಳಿಯುತ್ತದೆ."]] },
+      { "title": ["Think like a historian", "ಇತಿಹಾಸಕಾರರಂತೆ ಯೋಚಿಸಿ"], "art": "magnifier stone", "text": [["A king paid for his own praise. Should we believe every word? Historians compare many sources before they decide.", "ರಾಜ ತನ್ನ ಹೊಗಳಿಕೆಯನ್ನು ತಾನೇ ಬರೆಸಿದ. ಪ್ರತಿ ಮಾತನ್ನೂ ನಂಬಬೇಕೇ? ಇತಿಹಾಸಕಾರರು ಹಲವು ಆಧಾರಗಳನ್ನು ಹೋಲಿಸಿ ನಿರ್ಧರಿಸುತ್ತಾರೆ."], ["Is there an old stone near your village temple or lake? Look, but do not scratch or paint it. It is a page of history.", "ನಿಮ್ಮೂರ ದೇವಸ್ಥಾನ ಅಥವಾ ಕೆರೆಯ ಬಳಿ ಹಳೆಯ ಕಲ್ಲಿದೆಯೇ? ನೋಡಿ, ಆದರೆ ಗೀಚಬೇಡಿ, ಬಣ್ಣ ಬಳಿಯಬೇಡಿ. ಅದು ಇತಿಹಾಸದ ಒಂದು ಪುಟ."]] } ],
+    "quiz": [
+      { "q": ["What is an inscription?", "ಶಾಸನ ಎಂದರೆ ಏನು?"], "right": ["Writing cut into stone or metal", "ಕಲ್ಲು ಅಥವಾ ಲೋಹದ ಮೇಲೆ ಕೆತ್ತಿದ ಬರಹ"], "wrong": [["A kind of coin", "ಒಂದು ಬಗೆಯ ನಾಣ್ಯ"], ["A song", "ಒಂದು ಹಾಡು"]] },
+      { "q": ["In which district was the Halmidi inscription found?", "ಹಲ್ಮಿಡಿ ಶಾಸನ ಯಾವ ಜಿಲ್ಲೆಯಲ್ಲಿ ಸಿಕ್ಕಿತು?"], "right": ["Hassan", "ಹಾಸನ"], "wrong": [["Bidar", "ಬೀದರ್"], ["Kodagu", "ಕೊಡಗು"]] },
+      { "q": ["What does a hero stone remember?", "ವೀರಗಲ್ಲು ಯಾರ ನೆನಪಿಗೆ?"], "right": ["A person who died protecting others", "ಇತರರನ್ನು ಕಾಪಾಡಲು ಪ್ರಾಣ ಕೊಟ್ಟವರ"], "wrong": [["A rich trader", "ಶ್ರೀಮಂತ ವ್ಯಾಪಾರಿಯ"], ["A good harvest", "ಒಳ್ಳೆಯ ಬೆಳೆಯ"]] },
+      { "q": ["Why do historians compare many sources?", "ಇತಿಹಾಸಕಾರರು ಹಲವು ಆಧಾರಗಳನ್ನು ಏಕೆ ಹೋಲಿಸುತ್ತಾರೆ?"], "right": ["One source may be one-sided", "ಒಂದೇ ಆಧಾರ ಏಕಪಕ್ಷೀಯವಾಗಿರಬಹುದು"], "wrong": [["Stones are heavy", "ಕಲ್ಲು ಭಾರವಾಗಿರುತ್ತದೆ"], ["To make books longer", "ಪುಸ್ತಕ ಉದ್ದವಾಗಲು"]] },
+      { "q": ["What should you do with an old inscribed stone?", "ಹಳೆಯ ಶಾಸನದ ಕಲ್ಲು ಸಿಕ್ಕರೆ ಏನು ಮಾಡಬೇಕು?"], "right": ["Leave it unharmed and tell a teacher", "ಹಾನಿ ಮಾಡದೆ ಶಿಕ್ಷಕರಿಗೆ ಹೇಳಬೇಕು"], "wrong": [["Paint it", "ಬಣ್ಣ ಬಳಿಯಬೇಕು"], ["Break off a piece", "ಒಂದು ತುಂಡು ಮುರಿಯಬೇಕು"]] } ] }
+] }

@@ -8,23 +8,23 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 /** Keeps the PDF reader itself on this device, beside the PDFs it must open. */
 export async function warm() {
   if (!self.caches) return; // plain http: no offline mode there at all
-  const kept = await caches.open('extra-screens');
+  const kept = await caches.open('extra-screens-2');
   for (const url of [import.meta.url, new URL(workerUrl, location.href).href]) if (!(await kept.match(url))) await kept.add(url);
 }
 
 // Android browsers cannot show a PDF inside a page, so we draw it ourselves,
 // one page at a time to stay within the memory of a small tablet.
-export default function PdfView({ url, onPage }) {
+export default function PdfView({ url, title, start = 1, onPage }) {
   const { t, num } = useLang();
   const canvas = useRef();
   const [doc, setDoc] = useState(null);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(start);
   const [zoom, setZoom] = useState(1);
   const [bad, setBad] = useState(false);
 
   useEffect(() => {
     const job = pdfjs.getDocument({ url, isEvalSupported: false });
-    job.promise.then(setDoc, () => setBad(true));
+    job.promise.then((d) => { setPage((n) => Math.min(n, d.numPages)); setDoc(d); }, () => setBad(true));
     return () => { job.destroy(); };
   }, [url]);
   useEffect(() => {
@@ -52,9 +52,8 @@ export default function PdfView({ url, onPage }) {
         <button type="button" className="btn btn-line btn-small" disabled={!doc || page >= doc.numPages} onClick={() => setPage(page + 1)}>{t('next')}<Icon name="right" size={18} /></button>
         <button type="button" className="btn btn-line btn-small" disabled={zoom <= 1} onClick={() => setZoom(zoom - 0.5)} aria-label={t('smaller')}><Icon name="minus" size={18} /></button>
         <button type="button" className="btn btn-line btn-small" disabled={zoom >= 3} onClick={() => setZoom(zoom + 0.5)} aria-label={t('bigger')}><Icon name="plus" size={18} /></button>
-        <a className="btn btn-plain btn-small" href={url} download="pustaka.pdf"><Icon name="down" size={18} />{t('downloadFile')}</a>
       </div>
-      <div role="region" className="relative overflow-auto border border-rule bg-white rounded-lg" tabIndex={0} aria-label={t('kind.pdf')}><canvas ref={canvas} role="img" aria-label={t('pageOf', { n: num(page), of: num(doc?.numPages ?? 1) })} className="block mx-auto" /></div>
+      <div role="region" className="relative overflow-auto border border-rule bg-white rounded-2xl" tabIndex={0} aria-label={title}><canvas ref={canvas} role="img" aria-label={t('pageOf', { n: num(page), of: num(doc?.numPages ?? 1) })} className="block mx-auto" /></div>
     </div>
   );
 }
