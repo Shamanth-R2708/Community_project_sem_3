@@ -20,6 +20,8 @@ let state = {
   toast: null,
   /** shown on the login page, for instance after a full reset */
   notice: null,
+  /** this library asks new teachers for an invite code */
+  invite: false,
   update: null,
 };
 const listeners = new Set();

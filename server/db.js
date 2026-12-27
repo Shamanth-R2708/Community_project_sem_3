@@ -15,16 +15,32 @@ export async function openDb({ databaseUrl, dataDir, memory, snapshot }) {
   return db;
 }
 
+const PRACTICE = /^practice_[0-9a-f]+$/;
+/** An empty school of its own inside the same PostgreSQL server: other tables, other files, gone when closed. */
+export async function openPractice(databaseUrl, main, id) {
+  const schema = `practice_${id}`;
+  if (!PRACTICE.test(schema)) throw new Error('bad practice id');
+  await main.exec(`CREATE SCHEMA ${schema}`);
+  const db = await openServer(databaseUrl, schema);
+  await migrate(db);
+  return { ...db, close: async () => { await db.close(); await main.exec(`DROP SCHEMA ${schema} CASCADE`); } };
+}
+/** After a power cut some may be left over. */
+export async function dropPractices(main) {
+  for (const { name } of await main.query("SELECT nspname AS name FROM pg_namespace WHERE nspname LIKE 'practice%'")) if (PRACTICE.test(name)) await main.exec(`DROP SCHEMA ${name} CASCADE`);
+}
+
 const helpers = (query) => ({
   query,
   one: async (sql, params) => (await query(sql, params))[0] ?? null,
 });
 
-async function openServer(connectionString) {
+async function openServer(connectionString, schema) {
   const { default: pg } = await import('pg');
   pg.types.setTypeParser(20, Number); // bigint -> number: counts and revs only
   pg.types.setTypeParser(1082, (v) => v); // keep DATE as 'YYYY-MM-DD'
-  const pool = new pg.Pool({ connectionString, max: 10 });
+  const pool = new pg.Pool({ connectionString, max: schema ? 3 : 10, ...(schema ? { options: `-c search_path=${schema}` } : {}) });
+  pool.on('error', (e) => console.error('database connection lost:', e.message)); // the pool opens another
   const run = (client) => async (sql, params = []) => (await client.query(sql, params.map(encode))).rows;
   return {
     ...helpers(run(pool)),
@@ -67,7 +83,7 @@ async function openEmbedded(dataDir, snapshot) {
 
 // node-postgres would turn a JS array into a Postgres array, but every array
 // we store is JSON.
-const encode = (v) => (v !== null && typeof v === 'object' && !(v instanceof Date) ? JSON.stringify(v) : v);
+const encode = (v) => (v !== null && typeof v === 'object' && !(v instanceof Date) && !ArrayBuffer.isView(v) ? JSON.stringify(v) : v);
 
 async function migrate(db) {
   await db.exec('CREATE TABLE IF NOT EXISTS migrations (name text PRIMARY KEY, at timestamptz NOT NULL DEFAULT now())');

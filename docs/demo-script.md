@@ -27,7 +27,7 @@ Use two browser windows side by side, and keep the terminal in view.
 
 **Why not use DIKSHA?** It is far larger, but it is built around central content. Here the school's own teachers put material on the shelf the same minute, and the library can run inside a school with no internet.
 
-**Who stops a stranger from registering as a teacher?** Nobody, in this version: the brief lets any teacher register. The app is meant for the school's own network. An invitation is the first thing to add.
+**Who stops a stranger from registering as a teacher?** On the school's own network, nobody: the brief lets any teacher register. On the internet, the library asks for an invite code that only teachers are given.
 
 **Can a student cheat?** They could find the answers on the device, because marking must work offline. They cannot send a false score, because the server marks the answers again.
 

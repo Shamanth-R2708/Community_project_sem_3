@@ -13,13 +13,13 @@
 | A stolen token | A new password cancels it. The token in the address of a picture or video can only read files |
 | Changed results | The server marks the answers itself and ignores any score it is sent |
 | SQL injection | Every value is a parameter |
-| The simulation reaching real data | It runs on a separate database in memory and is given no way to the real one |
+| The simulation reaching real data | It runs on tables of its own and is given no way to the real one |
 
 ## Accepted risks
 
 These are choices, not oversights. Say them openly if asked.
 
-- **Anybody who can open the app can register as a teacher**, as the project brief asks. Such a person could approve students or press Full reset. Keep the app on the school's network, and back it up. A teacher's invitation would be the first thing to add before wider use.
+- **Anybody who can open the app can register as a teacher**, as the project brief asks. Such a person could approve students or press Full reset. Keep the app on the school's network, and back it up. On the internet, set `TEACHER_INVITE`: teachers must then type that secret word to register.
 - **Any teacher can do the full reset.** Typing RESET guards against accidents, not against ill will.
 - **The token is in the window's storage, where a script could read it.** This is the price of two people side by side in one browser. The content security policy is what keeps foreign scripts out.
 - **Quiz answers are on the device**, because marks must appear without internet. These are practice quizzes, not exams.

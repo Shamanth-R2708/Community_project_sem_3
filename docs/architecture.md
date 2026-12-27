@@ -90,4 +90,4 @@ The school has an epoch: a random word that changes at every reset. Open windows
 
 ## The simulation
 
-`/sim/<id>/api` is the same API over another database that lives only in memory. The page shows two frames of the real app, and a script presses the real buttons in them. Nothing is imitated, and there is no way from a practice school to the real one. At most two exist at a time, and an idle one closes after 20 minutes.
+`/sim/<id>/api` is the same API over another database that is thrown away afterwards: in memory, or in a separate schema where there is a PostgreSQL server. The page shows two frames of the real app, and a script presses the real buttons in them. Nothing is imitated, and there is no way from a practice school to the real one. At most two exist at a time, and an idle one closes after 20 minutes.

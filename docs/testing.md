@@ -4,7 +4,7 @@ Run on 27 and 28 December 2026 on a Windows 11 laptop with Node.js 24.20 and Mic
 
 | Set | Command | Result |
 |---|---|---|
-| Rules and server | `npm test` | 29 of 29 pass |
+| Rules and server | `npm test` | 31 of 31 pass |
 | The server tests on a real PostgreSQL 19 | `TEST_DATABASE_URL=… node --test tests/server/<file>`, with an empty database for each file | 22 of 22 pass |
 | The real app in a real browser | `npm run test:e2e` | 18 of 18 pass |
 

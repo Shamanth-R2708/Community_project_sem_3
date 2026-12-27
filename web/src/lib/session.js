@@ -114,8 +114,10 @@ export async function confirmSession() {
     if (before.status !== 'active' && me.user.status === 'active') { await loadCatalog(); await loadRecord(); syncCatalog(); syncNow(); }
   } catch { /* offline: carry on with what we know */ }
 }
+let asked = 0;
 export async function countRequests() {
-  try { set({ requests: (await api('/teach/people')).requests.length }); } catch { /* next time */ }
+  const mine = ++asked;
+  try { const n = (await api('/teach/people')).requests.length; if (mine === asked) set({ requests: n }); } catch { /* next time */ }
 }
 
 export async function restore() {

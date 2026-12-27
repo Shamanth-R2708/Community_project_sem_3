@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { timingSafeEqual, createHash } from 'node:crypto';
 import { z } from 'zod';
 import { parse, fail, note, newId } from '../http.js';
 import { hashSecret, need } from '../auth.js';
@@ -8,7 +9,10 @@ const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 3)
   // The first whole letter, so that a Kannada vowel sign stays with its consonant.
   .map((w) => [...new Intl.Segmenter().segment(w)][0].segment.toUpperCase()).join('');
 
-export function authRoutes({ db, auth, live, limits }) {
+const digest = (s) => createHash('sha256').update(s.trim()).digest();
+const same = (a, b) => timingSafeEqual(digest(a), digest(b));
+
+export function authRoutes({ db, config, auth, live, limits }) {
   const r = Router();
 
   const profile = async (u) => {
@@ -26,7 +30,8 @@ export function authRoutes({ db, auth, live, limits }) {
   const ownerOf = async (code) => (await db.one('SELECT id FROM users WHERE access_code = $1', [code])) ?? fail(404, 'no_code');
 
   r.post('/signup', limits.login, async (req, res) => {
-    const { role } = parse(z.object({ role: z.enum(['student', 'teacher']) }), req.body);
+    const { role, invite } = parse(z.object({ role: z.enum(['student', 'teacher']), invite: z.string().max(200).optional() }), req.body);
+    if (role === 'teacher' && config.teacherInvite && !same(invite ?? '', config.teacherInvite)) fail(403, 'bad_invite');
     const b = parse(role === 'teacher'
       ? z.object({ name: S.personName, username: S.username, password: S.teacherPassword, code: S.accessCode })
       : z.object({ name: S.personName, username: S.username, password: S.studentPassword, code: S.accessCode, grade: S.grade }), req.body);

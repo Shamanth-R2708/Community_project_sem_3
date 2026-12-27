@@ -28,7 +28,7 @@ export function makeApi({ db, config, storage, limit = true }) {
 
   const api = express.Router();
   api.use(limiter(60_000, 2000), (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
-  api.get('/health', async (_req, res) => { const s = await db.one('SELECT epoch FROM school'); res.json({ ok: true, epoch: s.epoch }); });
+  api.get('/health', async (_req, res) => { const s = await db.one('SELECT epoch FROM school'); res.json({ ok: true, epoch: s.epoch, invite: Boolean(config.teacherInvite) }); });
   api.use(express.json({ limit: '1mb' }), auth.session);
   api.use('/auth', authRoutes(ctx));
   api.use('/teach', teachRoutes(ctx));
@@ -40,7 +40,7 @@ export function makeApi({ db, config, storage, limit = true }) {
 export function makeApp({ db, config, storage, limit = true }) {
   const app = express();
   const main = makeApi({ db, config, storage, limit });
-  const sandboxes = makeSandboxes({ makeApi });
+  const sandboxes = makeSandboxes({ makeApi, most: config.practiceSchools, databaseUrl: config.databaseUrl, main: db });
 
   app.set('trust proxy', config.trustProxy);
   app.disable('x-powered-by');

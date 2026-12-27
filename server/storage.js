@@ -8,7 +8,27 @@ import { Readable } from 'node:stream';
 const SAFE = /^[A-Za-z0-9_-]{1,80}$/;
 const check = (id) => { if (!SAFE.test(id)) throw new Error('bad file id'); return id; };
 
-export const makeStorage = (config) => (config.s3 ? s3Storage(config.s3) : diskStorage(join(config.dataDir, 'files')));
+export const makeStorage = (config, db) => (config.s3 ? s3Storage(config.s3) : config.filesInDb ? dbStorage(db) : diskStorage(join(config.dataDir, 'files')));
+
+const PIECE = 1024 * 1024;
+/** Files as rows, read a piece at a time so that a video never fills the memory. */
+export function dbStorage(db) {
+  const part = async (id, from, count) => (await db.one('SELECT substring(bytes FROM $2::int FOR $3::int) AS b FROM file_bytes WHERE id = $1', [check(id), from + 1, count]))?.b;
+  async function* pieces(id, start, end) {
+    for (let at = start; at <= end; at += PIECE) {
+      const b = await part(id, at, Math.min(PIECE, end - at + 1));
+      if (!b?.length) return;
+      yield Buffer.from(b);
+    }
+  }
+  return {
+    // Inside the caller's transaction, if there is one: all of an upload is kept, or none.
+    put: async (id, bytes, q = db) => { await q.query('INSERT INTO file_bytes VALUES ($1,$2) ON CONFLICT (id) DO UPDATE SET bytes = EXCLUDED.bytes', [check(id), bytes]); },
+    read: async (id) => Buffer.from((await db.one('SELECT bytes FROM file_bytes WHERE id = $1', [check(id)])).bytes),
+    stream: async (id, range) => Readable.from(pieces(id, range?.start ?? 0, range?.end ?? Infinity), { objectMode: false }),
+    remove: async (id) => { await db.query('DELETE FROM file_bytes WHERE id = $1', [check(id)]); },
+  };
+}
 
 function diskStorage(dir) {
   const ready = mkdir(dir, { recursive: true });

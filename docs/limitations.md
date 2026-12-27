@@ -26,7 +26,7 @@ The first version had picture PINs, an office account, set work with dates, bili
 ## What could come next
 
 1. A pilot in one school, with the Kannada and Sanskrit checked first
-2. An invitation or approval for new teachers
+2. Approval of new teachers by a head teacher
 3. Recorded voices for lessons
 4. Moving a class up to the next year with its records
 5. More kinds of question: match, order, fill in

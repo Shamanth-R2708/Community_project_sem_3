@@ -1,0 +1,34 @@
+# Render's free plan: https://dashboard.render.com/blueprint/new
+# The free disk is wiped at every restart, so uploads are kept in the database.
+# The free database is deleted some weeks after it is made: see deploy/README.md.
+services:
+  - type: web
+    name: pustaka
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.20.0
+      - key: DATABASE_URL
+        fromDatabase: { name: pustaka-db, property: connectionString }
+      - key: FILES
+        value: database
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TEACHER_INVITE # Render asks for it once. Teachers type it to register.
+        sync: false
+      - key: PRACTICE_SCHOOLS # the free server has 512 MB of memory
+        value: "1"
+      - key: HTTPS
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+databases:
+  - name: pustaka-db
+    plan: free
+    region: singapore
+    ipAllowList: []

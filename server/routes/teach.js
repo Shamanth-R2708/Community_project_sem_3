@@ -77,7 +77,7 @@ export function teachRoutes({ db, storage, live }) {
   const bump = `version = version + 1, updated_at = now(), rev = nextval('catalog_rev')`;
   const keepFile = async (q, file, mime) => {
     const id = newId();
-    await storage.put(id, file.buffer);
+    await storage.put(id, file.buffer, q);
     await q.query('INSERT INTO files (id, mime, size, sha256) VALUES ($1,$2,$3,$4)', [id, mime, file.size, createHash('sha256').update(file.buffer).digest('hex')]);
     return id;
   };

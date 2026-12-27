@@ -42,7 +42,7 @@ The app is in English and Kannada, with a light and a dark mode that each person
 | `npm start` | Builds the app and starts it |
 | `npm run serve` | Starts it without building again |
 | `npm run dev` | For changing the code: page at port 5173, server at port 4000 |
-| `npm test` | Server and rules: 29 tests |
+| `npm test` | Server and rules: 31 tests |
 | `npm run test:e2e` | The real app in Microsoft Edge: 18 tests, about 9 minutes. Run `npm run build` first. `BROWSER_CHANNEL=chrome` uses Chrome |
 | `npm run reset` | Empties the library on this computer. Stop the app first. The red button inside the app does the same |
 
@@ -50,7 +50,7 @@ Data is kept in a folder called `.pustaka-school` in your home folder, not in th
 
 ## Put it in a school
 
-Other devices on the same Wi-Fi can open `http://<this computer's address>:4000` straight away and get live updates. **Save for offline** on those devices needs https, because browsers insist on it. [deploy/README.md](deploy/README.md) shows how.
+Other devices on the same Wi-Fi can open `http://<this computer's address>:4000` straight away and get live updates. **Save for offline** on those devices needs https, because browsers insist on it. [deploy/README.md](deploy/README.md) shows how, and also how to put it on the internet with Render.
 
 ## Documents
 

@@ -7,7 +7,7 @@ import { seedLibrary } from './seed.js';
 
 const config = loadConfig();
 const db = await openDb(config);
-const storage = makeStorage(config);
+const storage = makeStorage(config, db);
 await seedLibrary(db, storage);
 
 const { app, upgrade, close } = makeApp({ db, config, storage });

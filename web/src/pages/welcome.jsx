@@ -95,16 +95,17 @@ const suggest = (name) => {
 };
 function Join({ role, typed }) {
   const { t, why, num } = useLang();
-  const [f, setF] = useState({ name: '', username: typed.username ?? '', password: typed.password ?? '', code: '', grade: '' });
+  const [f, setF] = useState({ name: '', username: typed.username ?? '', password: typed.password ?? '', code: '', grade: '', invite: '' });
+  const invited = useApp((s) => s.invite);
   const { busy, error, run } = useAction();
   const on = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const teacher = role === 'teacher';
   const at = (field, ...codes) => (codes.includes(error?.code) || (error?.code === 'invalid' && error.detail?.fields?.some((x) => x.path === field))) && why(error?.code === 'invalid' ? { code: 'invalid', detail: { fields: error.detail.fields.filter((x) => x.path === field) } } : error);
   const go = (e) => {
     e.preventDefault();
-    run(() => signUp({ role, name: f.name, username: f.username, password: f.password, code: f.code, ...(teacher ? {} : { grade: Number(f.grade) }) }));
+    run(() => signUp({ role, name: f.name, username: f.username, password: f.password, code: f.code, ...(teacher ? { invite: f.invite } : { grade: Number(f.grade) }) }));
   };
-  const shown = { name: at('name'), username: at('username', 'username_taken'), password: at('password'), code: at('code', 'no_code', 'code_taken') };
+  const shown = { name: at('name'), username: at('username', 'username_taken'), password: at('password'), code: at('code', 'no_code', 'code_taken'), invite: at('invite', 'bad_invite') };
   return (
     <form onSubmit={go} className="space-y-3.5">
       <Field label={t('front.name')} error={shown.name}>{(p) => <input {...p} name="name" value={f.name} onChange={on('name')} autoComplete="name" required maxLength={60} />}</Field>
@@ -127,6 +128,7 @@ function Join({ role, typed }) {
           </span>
         )}
       </Field>
+      {teacher && invited && <Field label={t('front.invite')} hint={t('front.inviteHint')} error={shown.invite}>{(p) => <input {...p} name="invite" value={f.invite} onChange={on('invite')} autoComplete="off" spellCheck="false" required maxLength={200} />}</Field>}
       {error && !Object.values(shown).some(Boolean) && <Problem error={error} />}
       <button className="btn w-full" disabled={busy || (teacher && f.code && !CODE.test(cleanCode(f.code)))} data-sim="submit">{t(busy ? 'front.wait' : teacher ? 'front.makeTeacher' : 'front.askTeacher')}</button>
     </form>

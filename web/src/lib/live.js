@@ -23,7 +23,7 @@ export function connect() {
   line.onopen = () => line.send(JSON.stringify({ token: get().me?.token }));
   line.onmessage = (m) => {
     const { type } = JSON.parse(m.data);
-    if (type === 'hello') { if (tries) refresh(); tries = 0; set({ online: true }); } else heard[type]?.();
+    if (type === 'hello') { tries = 0; set({ online: true }); refresh(); /* what happened before the line was open */ } else heard[type]?.();
   };
   line.onclose = (e) => {
     if (line !== ws) return;

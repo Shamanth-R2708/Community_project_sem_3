@@ -21,7 +21,8 @@ let cleared = () => {};
 /** What to do when the school turns out to have been reset. */
 export const onCleared = (f) => { cleared = f; };
 export async function checkEpoch() {
-  const { epoch } = await api('/health', { timeout: 6000 });
+  const { epoch, invite } = await api('/health', { timeout: 6000 });
+  if (Boolean(invite) !== get().invite) set({ invite: Boolean(invite) });
   if (await belongTo(epoch)) { cleared(); return true; }
   return false;
 }

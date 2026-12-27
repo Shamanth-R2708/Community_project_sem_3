@@ -3,12 +3,12 @@ import { createServer } from 'node:http';
 import { WebSocket } from 'ws';
 import { openDb } from '../../server/db.js';
 import { seedLibrary } from '../../server/seed.js';
-import { memoryStorage } from '../../server/storage.js';
+import { memoryStorage, dbStorage } from '../../server/storage.js';
 import { makeApp } from '../../server/app.js';
 
 let shot;
-export async function makeWorld() {
-  const storage = memoryStorage();
+export async function makeWorld({ filesInDb, ...more } = {}) {
+  let storage = memoryStorage();
   const db = await openDb(process.env.TEST_DATABASE_URL ? { databaseUrl: process.env.TEST_DATABASE_URL } : { memory: true, snapshot: shot?.db });
   if (shot) for (const [id, b] of shot.files) await storage.put(id, b);
   else {
@@ -16,7 +16,8 @@ export async function makeWorld() {
     await seedLibrary(db, { ...storage, put: (id, b) => { files.push([id, b]); return storage.put(id, b); } });
     if (db.dump) shot = { db: await db.dump(), files };
   }
-  const config = { jwtSecret: 'a secret for tests only', trustProxy: false };
+  if (filesInDb) storage = dbStorage(db);
+  const config = { jwtSecret: 'a secret for tests only', trustProxy: false, ...more };
   const { app, upgrade, close } = makeApp({ db, config, storage, limit: false });
   const server = createServer(app).on('upgrade', upgrade);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));

@@ -13,6 +13,9 @@ export function loadConfig(env = process.env) {
     host: env.HOST || '0.0.0.0',
     dataDir,
     databaseUrl: env.DATABASE_URL || null,
+    filesInDb: env.FILES === 'database', // for hosts with no lasting disk
+    teacherInvite: env.TEACHER_INVITE?.trim() || null, // needed to register as a teacher
+    practiceSchools: Number(env.PRACTICE_SCHOOLS || 2),
     secure: env.HTTPS === '1', // behind an https proxy
     trustProxy: env.TRUST_PROXY === '1' ? 1 : false,
     jwtSecret: env.JWT_SECRET || secretFile(join(dataDir, 'jwt.secret'), () => randomBytes(48).toString('base64url')),

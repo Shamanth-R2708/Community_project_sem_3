@@ -23,6 +23,7 @@ services:
       DATABASE_URL: postgres://pustaka:${POSTGRES_PASSWORD}@db:5432/pustaka
       HTTPS: "1"
       TRUST_PROXY: "1"
+      TEACHER_INVITE: ${TEACHER_INVITE:-}
     volumes: [files:/data]
 
   web:
